@@ -47,9 +47,9 @@ export const ACTIVITIES: Activity[] = [
       { key: "strategy-1", text: "Strategy is choosing where to compete." },
       { key: "strategy-2", text: "At Rabbit Invest, rivals out-spent us on consumers." },
       { key: "strategy-3", text: "I proposed B2B2C: sell to fund distributors instead." },
-      { key: "strategy-4", text: "I backed it with a cost and revenue model." },
+      { key: "strategy-4", text: "I backed it with a cost and revenue model. It went live in May 2025." },
     ],
-    result: ["B2C → B2B2C", "the pivot I proposed and modelled"],
+    result: ["₹2,000 Cr", "AUM on the B2B2C platform: 55 distributors, 5,000 investors"],
     fit: {
       founders: "I argue strategy with numbers, right next to the founder.",
       strategy: "I turn a big question into a model and a clear call.",

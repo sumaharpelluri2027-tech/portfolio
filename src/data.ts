@@ -3,7 +3,7 @@ export const EMAIL = "sumahar.pelluri2027@mastersunion.org";
 /** WhatsApp number with country code, digits only (e.g. "919876543210"). Empty hides the WhatsApp button. */
 export const WHATSAPP = "918331957491";
 export const LINKS = {
-  linkedin: "https://www.linkedin.com/in/sumahar-pelluri-53025b170/",
+  linkedin: "https://www.linkedin.com/in/sumaharpelluri",
   github: "https://github.com/sumaharpelluri2027-tech",
   boardiq: "https://investment-analysis-engine.onrender.com",
   wing: "https://ai-analytics-club-mu.onrender.com/",
@@ -21,10 +21,10 @@ export const LOGOS = [
 ] as const;
 
 export const NUMBERS = [
+  { n: "2,000", pre: "₹", suf: " Cr", label: "AUM on the B2B2C platform", from: "55 distributors · 5,000 investors" },
   { n: 95, pre: "", suf: "%", label: "Data accuracy at Rabbit Invest", from: "up from 50%" },
   { n: 80, pre: "", suf: "%", label: "Recurring manual ops automated", from: "Python, Scripts, APIs" },
   { n: 5, pre: "", suf: "×", label: "Sales conversion", from: "10% → 50%" },
-  { n: 3, pre: "₹", suf: "L", label: "Decco Store revenue", from: "first 30 days" },
 ];
 
 export const SERVICES = [
@@ -61,7 +61,7 @@ export const ROLES: Role[] = [
     challenge: "Investor data arrived fragmented across registrars. Accuracy hovered at 50–60%, and the ops team absorbed the uncertainty by hand.",
     built: "Ingestion, validation and QC across CAMS, KFin and AMFI; reconciliation scripts; KPI dashboards; SOPs; founder-level operating reviews.",
     pipeline: true, matrix: true, scale: "Grey is where it started",
-    bars: [ { l: "Data accuracy", was: 50, v: 95, b: "50→95%" }, { l: "Sales conversion", was: 10, v: 50, b: "10→50%" }, { l: "Execution efficiency", v: 100, b: "+200%" } ],
+    big: "₹2,000 Cr", bigNote: "AUM on the B2B2C platform I made the case for: 55 distributors, 5,000 investors", bars: [ { l: "Data accuracy", was: 50, v: 95, b: "50→95%" }, { l: "Sales conversion", was: 10, v: 50, b: "10→50%" }, { l: "Execution efficiency", v: 100, b: "+200%" } ],
     quote: "Automation only earns trust after the exception paths are designed.",
   },
   {
@@ -154,6 +154,6 @@ export const JOURNEY: Stop[] = [
   { when: "→ 2022", where: "VIT, Vellore", logo: "vit", place: "Vellore", role: "B.Tech, Mechanical Engineering", line: "Designed the hybrid braking system for our BAJA SAE buggy. That's the car in this garage.", stats: [["8.39", "CGPA"], ["AIR 8", "BAJA SAE India"]] },
   { when: "Jan – Jun 2022", where: "Myntra", logo: "myntra", place: "Remote · final semester", role: "Data Analyst Intern", line: "Built a conversion-funnel analysis from scratch that informed a CEO-level budget call.", stats: [["CEO-level", "budget reallocation"]] },
   { when: "Jul 2022 – Jan 2024", where: "Wipro", logo: "wipro", place: "Hyderabad", role: "Project Engineer", line: "Rebuilt CRM reporting and funnel analysis across 100+ SMB accounts.", stats: [["+40%", "pipeline visibility"], ["+50%", "retention funnel"]] },
-  { when: "Jan 2024 – Jun 2026", where: "Rabbit Invest", logo: "rabbit-invest", place: "Delhi · about the 2nd hire", role: "Senior Associate → Lead, Operations & Automation", line: "Joined a week after it started, built operations from zero, and was promoted to lead after about 18 months.", stats: [["50→95%", "data accuracy"], ["80%", "manual ops automated"], ["5×", "sales conversion"]] },
+  { when: "Jan 2024 – Jun 2026", where: "Rabbit Invest", logo: "rabbit-invest", place: "Delhi · about the 2nd hire", role: "Senior Associate → Lead, Operations & Automation", line: "Joined a week after it started, built operations from zero, and was promoted to lead after about 18 months.", stats: [["₹2,000 Cr", "AUM on the B2B2C platform"], ["50→95%", "data accuracy"], ["5×", "sales conversion"]] },
   { when: "Now · class of 2027", where: "Masters' Union", logo: "masters-union", place: "Gurugram", role: "PGP, Technology & Business Management · VP, AI & Analytics Wing", line: "Shipping products, competing in national cases and leading the Wing.", stats: [["4", "live AI builds"], ["R2", "The Ken case"], ["₹3L", "Decco in 30 days"]] },
 ];

@@ -115,7 +115,7 @@ WINDOW w AS (ORDER BY stage_order);`,
     where: "Rabbit Invest · founding team",
     complaint: "A B2C investing app growing slowly against well-funded competitors.",
     work: "Proposed and analysed the shift from B2C to B2B2C: offering the platform to mutual fund distributors for a fixed fee. I compared competitor products and modelled cost against revenue.",
-    result: { big: "B2C → B2B2C", label: "the shift I proposed and analysed" },
+    result: { big: "₹2,000 Cr", label: "AUM on the B2B2C platform after the pivot went live (May 2025): 55 distributors, 5,000 investors" },
     tools: ["Competitor teardown", "Unit economics", "Cost vs revenue model", "Memo"],
     wiring: {
       pipeline: ["Competitors", "Cost model", "Revenue model", "Scenarios", "Recommendation"],

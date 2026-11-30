@@ -58,7 +58,7 @@ export default function Specs() {
           {ROLES.map((r) => (
             <div key={r.co} className={row}>
               <div className={k}>{r.when.toUpperCase()}</div>
-              <div><div className="font-cond text-[19px] font-semibold text-black">{r.co} · <span className="font-normal">{r.role}</span></div><p className="text-[15px] text-black/80">{r.built}</p><p className="mt-1 text-sm italic text-black/60">"{r.quote}"</p></div>
+              <div><div className="font-cond text-[19px] font-semibold text-black">{r.co} · <span className="font-normal">{r.role}</span></div>{r.big && <p className="text-[15px]"><b className="text-rust">{r.big}</b> <span className="text-black/75">{r.bigNote}</span></p>}<p className="text-[15px] text-black/80">{r.built}</p><p className="mt-1 text-sm italic text-black/60">"{r.quote}"</p></div>
             </div>
           ))}
           {EDU.map((e) => (<div key={e.t} className={row}><div className={k}>EDUCATION</div><div><div className="font-cond text-[19px] font-semibold text-black">{e.t}</div><p className="text-[15px] text-black/75">{e.d}</p></div></div>))}

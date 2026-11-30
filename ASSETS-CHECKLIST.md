@@ -35,7 +35,7 @@ One list for everything the site can use. Tick items off as you send them. Each 
 | [ ] | `story-2` | Mechanical engineer from VIT. Our BAJA buggy ranked eighth in India. |
 | [ ] | `story-3` | Then Myntra. My funnel analysis reached a CEO-level budget call. |
 | [ ] | `story-4` | At Wipro, I rebuilt CRM reporting for over a hundred accounts. |
-| [ ] | `story-5` | At Rabbit Invest, I built ops from zero. Data accuracy went from fifty to ninety-five percent. |
+| [ ] | `story-5` | At Rabbit Invest, I built ops from zero and made the case for B2B2C. The platform grew to two thousand crore in assets. |
 | [ ] | `story-6` | Now at Masters' Union: shipping AI products, and leading the AI Wing. |
 | [ ] | `story-7` | This garage is my career. Look around, or take it for a drive. |
 

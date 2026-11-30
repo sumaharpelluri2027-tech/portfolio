@@ -366,7 +366,7 @@ export function createGarage(opt: GarageOptions): GarageAPI {
         const up = i % 2 === 1; const ty = up ? y - 130 : y + 60;
         g.fillStyle = "#f4efe2"; g.font = `42px ${STENCIL}`; g.fillText(t, x, ty); g.font = `500 24px ${MONO}`; g.fillStyle = "#9fb4c8"; g.fillText(d, x, ty + 36);
       });
-      g.fillStyle = "#ff6a5a"; g.font = `40px ${STENCIL}`; g.textAlign = "right"; g.fillText("NEXT: YOUR TEAM →", 1560, 260);
+      g.fillStyle = "#ff6a5a"; g.font = `40px ${STENCIL}`; g.textAlign = "right"; g.fillText("NEXT: YOUR TEAM →", 1560, 112);
     });
     const mapG = new THREE.Group();
     const mapFrame = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.75, 0.05), new THREE.MeshStandardMaterial({ color: 0x2b2017, roughness: 0.7 }));
@@ -736,7 +736,10 @@ export function createGarage(opt: GarageOptions): GarageAPI {
       if (node.style.opacity === "0") node.style.opacity = "";
       tmp.copy(p).project(camera);
       const vis = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1;
-      node.style.transform = `translate3d(${((tmp.x + 1) / 2) * w}px, ${((1 - tmp.y) / 2) * h}px, 0)`;
+      let sx = ((tmp.x + 1) / 2) * w; const sy = ((1 - tmp.y) / 2) * h;
+      // on narrow screens keep tags fully on screen instead of half cut off at the edge
+      if (w < 760 && !id.startsWith("wire-")) { const m = Math.min(96, w / 2); sx = Math.max(m, Math.min(w - m, sx)); }
+      node.style.transform = `translate3d(${sx}px, ${sy}px, 0)`;
       node.dataset.vis = vis ? "1" : "0";
     });
   }

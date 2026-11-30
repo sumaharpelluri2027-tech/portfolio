@@ -159,10 +159,10 @@ export default function Drive({ onExit }: { onExit: () => void }) {
         </>
       )}
 
-      {started && (phase === "drive" || phase === "ask") && !overlay && (
-        <div className="absolute bottom-4 right-4 z-[36] flex overflow-hidden rounded-full border border-white/20 bg-black/60 p-1 backdrop-blur md:bottom-6 md:right-6" role="radiogroup" aria-label="Camera">
-          {([["chase", "🏎️ CAR"], ["driver", "🪖 DRIVER"], ["wide", "🛰️ WIDE"]] as const).map(([v, l]) => (
-            <button key={v} type="button" role="radio" aria-checked={view === v} onClick={() => arena.current?.setView(v)} className={`rounded-full px-3 py-2 font-mono text-[11px] font-bold tracking-wider ${view === v ? "bg-hazard text-ink" : "text-paper/75 hover:text-paper"}`}>{l}</button>
+      {started && (phase === "drive" || (phase === "ask" && !coarse.current)) && !overlay && (
+        <div className={`absolute z-[36] flex overflow-hidden rounded-full border border-white/20 bg-black/60 p-1 backdrop-blur ${coarse.current ? "bottom-[max(22px,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2" : "bottom-4 right-4 md:bottom-6 md:right-6"}`} role="radiogroup" aria-label="Camera">
+          {([["chase", "🏎️", "CAR"], ["driver", "🪖", "DRIVER"], ["wide", "🛰️", "WIDE"]] as const).map(([v, e, l]) => (
+            <button key={v} type="button" role="radio" aria-checked={view === v} aria-label={`${l.toLowerCase()} camera`} onClick={() => arena.current?.setView(v)} className={`rounded-full px-3 py-2 font-mono text-[11px] font-bold tracking-wider ${view === v ? "bg-hazard text-ink" : "text-paper/75 hover:text-paper"}`}>{e}{coarse.current ? (view === v ? ` ${l}` : "") : ` ${l}`}</button>
           ))}
         </div>
       )}
@@ -196,13 +196,6 @@ export default function Drive({ onExit }: { onExit: () => void }) {
           </div>
         )}
       </AnimatePresence>
-      {started && phase === "ask" && coarse.current && !overlay && (
-        <div className="absolute inset-x-0 bottom-[150px] z-30 flex justify-between px-4">
-          <button type="button" aria-label="Steer into the left road" onPointerDown={() => arena.current?.setSteer(-1)} className="grid h-16 w-16 place-items-center rounded-full border border-white/30 bg-black/55 text-2xl active:bg-hazard active:text-ink">◀</button>
-          {act.choices.length === 3 && <button type="button" aria-label="Take the middle road" onPointerDown={() => arena.current?.pick(1)} className="grid h-16 w-16 place-items-center rounded-full border border-white/30 bg-black/55 text-2xl active:bg-hazard active:text-ink">▲</button>}
-          <button type="button" aria-label="Steer into the right road" onPointerDown={() => arena.current?.setSteer(1)} className="grid h-16 w-16 place-items-center rounded-full border border-white/30 bg-black/55 text-2xl active:bg-hazard active:text-ink">▶</button>
-        </div>
-      )}
       {driving && (coarse.current ? (
         <div className="absolute inset-x-0 bottom-0 z-10 flex justify-between p-4" style={{ paddingBottom: "max(18px, env(safe-area-inset-bottom))" }}>
           {([-1, 1] as const).map((v) => (
@@ -214,7 +207,7 @@ export default function Drive({ onExit }: { onExit: () => void }) {
 
       <AnimatePresence>
         {!started && (
-          <motion.div exit={{ opacity: 0 }} className="absolute inset-0 z-40 grid place-items-center overflow-y-auto bg-black/45 p-4 backdrop-blur-[2px]">
+          <motion.div exit={{ opacity: 0 }} className="absolute inset-0 z-40 flex flex-col items-center overflow-y-auto bg-black/45 p-4 backdrop-blur-[2px] [&>*]:my-auto [&>*]:shrink-0">
             <motion.div initial={{ scale: 0.9, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 200, damping: 18 }}
               className="w-full max-w-[600px] rounded-2xl border-2 border-hazard bg-oil/95 p-5 text-center shadow-[0_0_60px_rgba(242,183,5,.3)] md:p-6">
               <div className="font-mono text-[11px] font-bold tracking-[0.25em] text-hazard">THINK LIKE A FOUNDER</div>
@@ -288,6 +281,7 @@ function ForkBanner({ a, talk, arena, onChoose }: { a: Activity; talk: boolean; 
     return () => { alive = false; };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const keys = a.choices.length === 3 ? ["←", "↑", "→"] : ["←", "→"];
+  const touch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
   return (
     <motion.div className="pointer-events-none absolute inset-x-0 bottom-4 z-30 flex justify-center px-4" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}>
       <div role="dialog" aria-label={`${a.vertical}: your call`} className="pointer-events-auto w-full max-w-[680px] rounded-2xl bg-black/65 px-4 py-3 text-center backdrop-blur-md" style={{ boxShadow: `0 0 0 2px ${a.color}, 0 0 50px ${a.color}44` }}>
@@ -295,13 +289,14 @@ function ForkBanner({ a, talk, arena, onChoose }: { a: Activity; talk: boolean; 
         <p className="mx-auto mt-1.5 max-w-[34ch] font-cond text-[clamp(19px,2.8vw,25px)] font-semibold leading-tight">{a.question.text}</p>
         <div className={`mt-2.5 grid gap-1.5 ${a.choices.length === 3 ? "grid-cols-3" : "grid-cols-2"}`} aria-live="polite">
           {a.choices.map((c, k) => (
-            <div key={c.id} className={`rounded-xl border px-2 py-1.5 transition-opacity ${open ? "border-white/20 bg-white/[.06]" : "border-white/10 opacity-50"}`}>
+            <div key={c.id} role={touch ? "button" : undefined} tabIndex={touch ? 0 : undefined} aria-label={touch ? `Steer into ${c.label}` : undefined} onClick={touch && open ? () => arena?.pick(k) : undefined}
+              className={`rounded-xl border px-2 py-1.5 transition-opacity ${open ? "border-white/20 bg-white/[.06]" : "border-white/10 opacity-50"} ${touch && open ? "active:bg-hazard/30" : ""}`}>
               <kbd className="mr-1.5 rounded bg-hazard px-1.5 font-mono text-[12px] font-bold text-ink">{keys[k]}</kbd><span className="text-[13.5px] font-semibold">{c.label}</span>
               <div className="text-[11.5px] leading-tight text-paper/55">{c.sub}</div>
             </div>
           ))}
         </div>
-        <div className="mt-2 font-mono text-[10.5px] tracking-wider text-paper/55">{open ? "STEER INTO A ROAD · THE OTHER ROADS RACE BESIDE YOU · CAMERA: BOTTOM RIGHT" : "GATES OPENING…"}</div>
+        <div className="mt-2 font-mono text-[10.5px] tracking-wider text-paper/55">{open ? (touch ? "TAP A ROAD AND THE BUGGY STEERS INTO IT · THE OTHER ROADS RACE BESIDE YOU" : "STEER INTO A ROAD · THE OTHER ROADS RACE BESIDE YOU · CAMERA: BOTTOM RIGHT") : "GATES OPENING…"}</div>
       </div>
     </motion.div>
   );
@@ -320,7 +315,7 @@ function ExplainCard({ a, c, s, rows, role, talk, nx, onNext, onMore }: { a: Act
     : (c.best ? `You grew assets to ${cr(s.aum)} and reached the oasis.` : `Flooring it ran the tank dry ${Math.round(s.prog * 100)}% of the way. I grew what we managed.`);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Enter" && done) { e.preventDefault(); onNext(); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [done, onNext]);
   return (
-    <motion.div className="absolute inset-0 z-30 grid place-items-center overflow-y-auto bg-black/55 p-4 pt-[70px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div className="absolute inset-0 z-30 flex flex-col items-center overflow-y-auto bg-black/55 p-4 pt-[124px] md:pt-[118px] [&>*]:my-auto [&>*]:shrink-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <motion.div role="dialog" aria-label={`${a.vertical}: what I did`} initial={{ scale: 0.9, y: 24, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 220, damping: 20 }}
         className="w-full max-w-[580px] overflow-hidden rounded-3xl bg-oil" style={{ boxShadow: `0 0 0 2px ${a.color}, 0 0 80px ${a.color}55` }}>
         <div className="p-5 md:p-6" style={{ background: `radial-gradient(circle at 50% 0%, ${a.color}40, transparent 70%)` }}>
@@ -343,12 +338,12 @@ function ExplainCard({ a, c, s, rows, role, talk, nx, onNext, onMore }: { a: Act
           <div className="mt-4 rounded-2xl bg-white/[.04] p-4">
             <div className="font-mono text-[10px] font-bold tracking-[0.22em]" style={{ color: a.color }}>THE LESSON</div>
             <p className="mt-0.5 font-cond text-[21px] font-semibold leading-tight">{a.explain[0].text}</p>
-            <div className="mt-3 flex items-end gap-4">
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
               <div className="min-w-0 flex-1">
                 <div className="font-mono text-[10px] font-bold tracking-[0.22em] text-paper/55">WHAT I DID</div>
                 <ul className="mt-1 space-y-1">{a.explain.slice(1).map((l, k) => <motion.li key={l.key} animate={{ opacity: i >= k + 1 ? 1 : 0.35 }} className="flex gap-2 text-[14.5px] leading-snug"><span style={{ color: a.color }}>▸</span>{l.text}</motion.li>)}</ul>
               </div>
-              <div className="shrink-0 text-right"><div className="font-stencil text-[clamp(30px,5vw,42px)] leading-none" style={{ color: a.color }}>{a.result[0]}</div><div className="max-w-[16ch] text-[11.5px] leading-tight text-paper/60">{a.result[1]}</div></div>
+              <div className="shrink-0 sm:text-right"><div className="font-stencil text-[clamp(30px,5vw,42px)] leading-none" style={{ color: a.color }}>{a.result[0]}</div><div className="max-w-[16ch] text-[11.5px] leading-tight text-paper/60">{a.result[1]}</div></div>
             </div>
           </div>
           <motion.div animate={{ opacity: i >= a.explain.length ? 1 : 0.3 }} className="mt-4 rounded-xl border-l-4 bg-white/[.05] p-3" style={{ borderColor: a.color }}>
@@ -446,7 +441,7 @@ function DataCard({ log, talk, onDone }: { log: { a: Activity; c: Choice; s: Sco
   const { i, done } = useNarration(DATA_FINALE.lines, talk);
   const best = log.filter((x) => x.c.best).length;
   return (
-    <motion.div className="absolute inset-0 z-30 grid place-items-center overflow-y-auto bg-black/60 p-4 pt-[70px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div className="absolute inset-0 z-30 flex flex-col items-center overflow-y-auto bg-black/60 p-4 pt-[76px] [&>*]:my-auto [&>*]:shrink-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <motion.div role="dialog" aria-label="Data ran every step" initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="w-full max-w-[580px] rounded-3xl border-2 border-[#36c8ff] bg-[#07111c] p-5 shadow-[0_0_80px_rgba(54,200,255,.35)] md:p-6">
         <div className="text-center font-mono text-[11px] font-bold tracking-[0.25em] text-[#36c8ff]">📊 THE LAST WORD</div>
         <div className="mt-1 text-center font-stencil text-[clamp(28px,6vw,38px)] leading-none">{DATA_FINALE.title}</div>

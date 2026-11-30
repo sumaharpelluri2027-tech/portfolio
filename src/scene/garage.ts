@@ -746,7 +746,7 @@ export function createGarage(opt: GarageOptions): GarageAPI {
 
   /* ---------- intro ---------- */
   let introStart = -1, introDone = false;
-  function startIntro() { introStart = clock.getElapsedTime(); }
+  function startIntro() { const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches; introStart = clock.getElapsedTime() - (still ? 3 : 0); }
   /** "full": everything bright and easy to read; "normal": the moody workshop look */
   const LIGHTS = {
     full: { lamp: 44, hemi: 0.9, fill: 9, shelf: 7, rim: 0.9, tube: 15, spot: 14, env: 0.5, exp: 1.1 },

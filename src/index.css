@@ -18,3 +18,8 @@ body { margin: 0; background: #0c0b0a; color: #efe9dc; font-family: "Barlow", sy
 @keyframes print { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0 0 0 0) } }
 .printing { animation: print 1.6s steps(18) forwards; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* reduced motion: nothing spins, slides or pulses */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

@@ -15,7 +15,7 @@ export const CHAPTERS: { tag: string; title: string; line: string; img: string; 
   { tag: "WIPRO · 2022–24", title: "The client side", line: "At Wipro, I rebuilt CRM reporting for over a hundred accounts.", img: "me/desk-night.webp", logo: "wipro", stat: ["+40%", "pipeline visibility"] },
   { tag: "RABBIT INVEST · 2024–26", title: "The operator", line: "At Rabbit Invest, I built ops from zero and made the case for B2B2C. The platform grew to two thousand crore in assets.", img: "img/rabbit-team.webp", logo: "rabbit-invest", stat: ["₹2,000 Cr", "AUM on the B2B2C platform"] },
   { tag: "MASTERS' UNION · NOW", title: "The builder", line: "Now at Masters' Union: shipping AI products, and leading the AI Wing.", img: "img/aiaw-team.webp", logo: "masters-union", stat: ["4", "live AI builds"] },
-  { tag: "YOUR TURN", title: "Look around, or drive.", line: "This garage is my career. Look around, or take it for a drive.", img: "me/cover.webp" },
+  { tag: "YOUR TURN", title: "Look around, or drive.", line: "This garage is my career. Look around, or take it for a drive.", img: "img/isb.webp" },
 ];
 
 export default function Story({ onDone }: { onDone: () => void }) {
@@ -43,7 +43,7 @@ export default function Story({ onDone }: { onDone: () => void }) {
   return (
     <motion.div role="dialog" aria-label="My story, narrated" className="absolute inset-0 z-[45] overflow-hidden bg-black" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
       <AnimatePresence mode="sync">
-        <motion.img key={i} src={A(c.img)} alt="" className="absolute inset-0 h-full w-full object-cover"
+        <motion.img key={i} src={A(c.img)} alt="" className={`absolute inset-0 h-full w-full object-cover ${c.img === "img/isb.webp" ? "object-[50%_33%]" : ""}`}
           initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 0.5, scale: 1 }} exit={{ opacity: 0 }} transition={{ opacity: { duration: 0.9 }, scale: { duration: 9, ease: "linear" } }} />
       </AnimatePresence>
       <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30" />

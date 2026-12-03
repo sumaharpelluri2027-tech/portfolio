@@ -89,6 +89,7 @@ export const EDU = [
 ];
 
 export const GALLERY = [
+  ["img/isb.webp", "Visiting ISB, September 2026"],
   ["img/rabbit-team.webp", "Rabbit Invest, a team huddle"],
   ["img/baja-team.webp", "Team Kshatriya, VIT's BAJA team"],
   ["img/vit-convocation.webp", "VIT convocation, 2022"],

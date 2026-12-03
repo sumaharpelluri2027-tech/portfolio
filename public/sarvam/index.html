@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(!location.pathname.endsWith("/"))history.replaceState(null,"",location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sumahar × Sarvam AI · talk to the agent</title>
 <meta name="description" content="Sumahar Pelluri's application to Sarvam AI, built as a voice-agent console that answers in his own recorded voice. AI products shipped solo, AI Wing VP, ops automation at a fintech. Not affiliated with Sarvam AI.">
@@ -182,7 +183,7 @@ document.getElementById('mic').onclick=()=>{document.getElementById('mic').class
 add('a','<div class="meta"><span class="pl">ready</span><span class="mono">sumahar-v1</span></div><div>Hi. I answer in my own recorded voice. Pick a question below, or press the mic.</div>');
 </script>
 <script type="module">
-import { createOrb } from './orb.js';
+import { createOrb } from '/sarvam/orb.js';
 try{window.__orb=createOrb(document.getElementById('orb'))}catch(e){console.error(e)}
 const intro=()=>document.getElementById('mic').click();
 document.getElementById('orb').onclick=intro;document.getElementById('orb').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();intro()}};

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(!location.pathname.endsWith("/"))history.replaceState(null,"",location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sumahar × Blinkit · an operator in 10 minutes</title>
 <meta name="description" content="Sumahar Pelluri's application to Blinkit, built as a quick-commerce app: add skills to your cart, check out, and track the order. 80% of ops automated, 5× conversion, 50→95% data accuracy. Not affiliated with Blinkit.">
@@ -267,13 +268,13 @@ function track(){closeCart();drawMap();const t=document.getElementById('track');
   const idx=k>=1?STOPS.length-1:segL.findIndex(v=>v>=acc*k);if(idx!==last){last=idx;const st=STOPS[Math.max(0,idx)];document.getElementById('tSt').textContent=st[2];document.getElementById('tSm').textContent=st[3]}
   const mins=Math.max(0,Math.ceil(10*(1-k)));document.getElementById('tEta').textContent=k>=1?'Delivered':'Arriving in '+mins+' minute'+(mins===1?'':'s');document.getElementById('tSub').textContent=k>=1?'Your operator is here. Let’s talk.':'Order placed. Sumahar is on the way.';
   if(k<1)requestAnimationFrame(f)})(t0)}
-document.getElementById('pay').onclick=()=>{closeCart();window.__ride&&window.__ride()};document.getElementById('tX').onclick=()=>document.getElementById('track').classList.remove('on');
+document.getElementById('pay').onclick=()=>{closeCart();if(window.__ride)window.__ride();else window.open('https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, I saw your Blinkit page. Let's talk."),'_blank','noopener')};document.getElementById('tX').onclick=()=>document.getElementById('track').classList.remove('on');
 document.getElementById('tBtn').href='https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, I saw your Blinkit page. Let's talk.");
 refresh();
 </script>
 
 <script type="module">
-import { startRide } from './ride.js';
+import { startRide } from '/blinkit/ride.js';
 let stop=null;const host=document.getElementById('rhost'),hud=document.getElementById('rhud'),st=document.getElementById('rstart'),en=document.getElementById('rend');
 document.getElementById('rwa').href='https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, I watched you deliver on your Blinkit page. Let's talk.");
 function go(){st.hidden=true;en.hidden=true;stop&&stop();try{stop=startRide(host,hud,(n)=>{document.getElementById('rendT').textContent=n+' problems solved on the way.';setTimeout(()=>{en.hidden=false},1400)})}catch(e){st.hidden=false;console.error(e)}}

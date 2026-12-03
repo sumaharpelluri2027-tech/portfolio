@@ -13,7 +13,7 @@ export function createOrb(host) {
     vertexShader: `uniform float t,lvl,px;attribute float seed;varying float vC;varying float vA;
       float n(vec3 p){return sin(p.x*3.1+t*1.3)*sin(p.y*2.7-t*1.1)*sin(p.z*3.3+t*0.9);}
       void main(){vec3 p=position;float w=n(p*1.6)*(0.10+lvl*0.55)+sin(t*2.0+seed*6.28)*0.015;p*=1.55+w+lvl*0.18;
-        vC=clamp((p.y+1.6)/3.2+w*1.5,0.0,1.0);vA=0.35+0.65*seed;vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;gl_PointSize=(1.6+seed*2.2+lvl*3.0)*px*(5.5/-mv.z);}`,
+        vC=clamp((p.y+1.6)/3.2+w*1.5,0.0,1.0);vA=0.55+0.45*seed;vec4 mv=modelViewMatrix*vec4(p,1.0);gl_Position=projectionMatrix*mv;gl_PointSize=(2.2+seed*2.8+lvl*3.5)*px*(5.5/-mv.z);}`,
     fragmentShader: `varying float vC;varying float vA;void main(){vec2 c=gl_PointCoord-0.5;float d=length(c);if(d>0.5)discard;
       vec3 a=vec3(0.545,0.482,1.0),b=vec3(1.0,0.478,0.184);gl_FragColor=vec4(mix(a,b,vC),(1.0-d*2.0)*vA);}` });
   const pts = new THREE.Points(g, m); scene.add(pts);

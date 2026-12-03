@@ -1,122 +1,171 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sumahar Pelluri × Sarvam AI</title><meta name="description" content="An application to Sarvam AI by Sumahar Pelluri (Founder&#x27;s office · GTM &amp; deployments). ₹2,000 Cr AUM platform, 50→95% data accuracy, 80% of ops automated. Not affiliated with Sarvam AI."><meta name="robots" content="noindex">
-<meta property="og:title" content="Sumahar Pelluri × Sarvam AI"><meta property="og:description" content="An application to Sarvam AI by Sumahar Pelluri (Founder&#x27;s office · GTM &amp; deployments). ₹2,000 Cr AUM platform, 50→95% data accuracy, 80% of ops automated. Not affiliated with Sarvam AI."><meta property="og:image" content="https://sumaharpelluri.in/assets/img/og.jpg"><meta property="og:url" content="https://sumaharpelluri.in/sarvam/"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e0d12"><link rel="icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sumahar × Sarvam AI · talk to the agent</title>
+<meta name="description" content="Sumahar Pelluri's application to Sarvam AI, built as a voice-agent console that answers in his own recorded voice. AI products shipped solo, AI Wing VP, ops automation at a fintech. Not affiliated with Sarvam AI.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Sumahar Pelluri × Sarvam AI">
+<meta property="og:description" content="A voice agent that answers in my own voice. A fan-made application, not affiliated with Sarvam AI.">
+<meta property="og:image" content="https://sumaharpelluri.in/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0c11">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0e0d12;--ink:#f3efe7;--mute:#a39d92;--ac:#ff7a2f;--ac2:#8b7bff;--card:#17151d;--line:#2a2732}
-html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.top{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
-.top b{font-size:15px}.top .x{color:var(--mute)}.top .sp{flex:1}.top a.btn{padding:8px 14px}
-.disc{font-size:12px;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);font-size:15px}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 40px}
-.kick{font-size:12px;letter-spacing:.14em;color:var(--ac);font-weight:700}
-h1{font-family:'Instrument Serif',Inter,sans-serif;font-weight:400;font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 18px}
-h1 em{font-style:normal;color:var(--ac)}
-.lead{font-size:18px;color:var(--mute);max-width:36em}
-.me{display:flex;align-items:center;gap:14px;margin:26px 0}
-.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--ac)}
-.me small{display:block;color:var(--mute);font-size:13px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.w{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 60px -30px rgba(0,0,0,.35)}
-.obuy{width:100%;margin-top:16px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:600 15px Inter,sans-serif;padding:14px;cursor:pointer}
-.obuy:hover{filter:brightness(1.08)}
-section{padding:48px 0;border-top:1px solid var(--line)}
-h2{font-family:'Instrument Serif',Inter,sans-serif;font-weight:400;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em;margin-bottom:22px;line-height:1.1}
-.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--mute);font-weight:700;margin-bottom:8px}
+:root{--bg:#0d0c11;--p:#14131a;--p2:#1b1a23;--line:#2a2833;--ink:#f2eee6;--mute:#9a958c;--or:#ff7a2f;--vi:#8b7bff;--gr:#3ddc97}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.strip{background:#000;color:#bdb7ad;font-size:11.5px;text-align:center;padding:5px 12px}.strip a{color:#fff}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.lg{font-family:'Instrument Serif';font-size:26px;line-height:1}.lg i{color:var(--or)}
+.crumb{color:var(--mute);font-size:13px}.crumb b{color:var(--ink);font-weight:500}
+header .sp{flex:1}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr)}
+.cta{background:var(--or);color:#140a03;border-radius:999px;padding:9px 16px;font-weight:700}
+.hero{padding:34px 24px 6px;max-width:1300px;margin:0 auto}
+.hero h1{font-family:'Instrument Serif';font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.5px;max-width:15em}
+.hero h1 em{color:var(--or)}
+.hero p{color:var(--mute);margin-top:12px;max-width:46em;font-size:16px}
+.studio{max-width:1300px;margin:22px auto 0;padding:0 24px;display:grid;grid-template-columns:270px 1fr 300px;gap:16px}
+.pn{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pn h3{font-size:11px;letter-spacing:.14em;color:var(--mute);font-weight:600;margin-bottom:12px}
+.ag{display:flex;gap:12px;align-items:center;margin-bottom:14px}.ag img{width:52px;height:52px;border-radius:12px;object-fit:cover;object-position:50% 18%}
+.ag b{display:block}.ag small{color:var(--mute)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.kv span{color:var(--mute)}.kv b{font-weight:500;text-align:right}
+.tg{display:inline-block;background:var(--p2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:11.5px;margin:2px 3px 0 0}
+.chat{display:flex;flex-direction:column;min-height:560px;padding:0;overflow:hidden}
+.ch-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ch-h b{font-weight:600}.ch-h small{color:var(--mute)}
+.wave{height:84px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at center,rgba(255,122,47,.10),transparent 70%)}
+.wave canvas{width:100%;height:100%;display:block}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:86%;border-radius:14px;padding:11px 14px}
+.m.u{align-self:flex-end;background:var(--p2);border:1px solid var(--line)}
+.m.a{align-self:flex-start;background:linear-gradient(180deg,#1f1a24,#18151e);border:1px solid #3a2c2a}
+.m.a .meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mute);margin-bottom:4px}
+.m.a .meta .pl{color:var(--or);font-weight:700}
+.m .w{opacity:.35;transition:opacity .2s}.m .w.on{opacity:1}
+.m ul{margin-top:6px;padding-left:18px}.m li{margin:3px 0}
+.qs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.qs button{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;background:var(--p2)}
+.qs button:hover,.qs button:focus-visible{border-color:var(--or)}
+.qs button:disabled{opacity:.45;cursor:default}
+.inp{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.inp .mic{width:44px;height:44px;border-radius:50%;background:var(--or);color:#140a03;font-size:18px;display:grid;place-items:center;flex-shrink:0}
+.inp .mic.on{animation:pu 1.2s infinite}@keyframes pu{50%{box-shadow:0 0 0 10px rgba(255,122,47,.15)}}
+.inp .t{flex:1;color:var(--mute);font-size:13px}
+.met .row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.met .row:first-of-type{border-top:0}
+.met .row span{color:var(--mute);font-size:12.5px}.met .row b{font-family:'Instrument Serif';font-size:28px;font-weight:400;color:var(--ink)}
+.met .row b.o{color:var(--or);font-size:24px;white-space:nowrap}
+.bar{height:5px;background:var(--p2);border-radius:3px;overflow:hidden;margin-top:-4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--vi),var(--or))}
+.below{max-width:1300px;margin:34px auto 0;padding:0 24px 60px}
+.below h2{font-family:'Instrument Serif';font-weight:400;font-size:38px;margin:30px 0 16px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{font-size:18px;margin-bottom:8px}.card p{color:var(--mute);font-size:15.5px}
-.stat b{display:block;font-family:'Instrument Serif',Inter,sans-serif;font-weight:400;font-size:40px;color:var(--ac);line-height:1}
-.stat p{margin-top:8px}
-.plan .card h3{color:var(--ac);font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.plan .card p{color:var(--ink)}
-.proj{overflow:hidden;padding:0}.proj img{width:100%;height:150px;object-fit:cover;display:block}
-.proj div{padding:16px}.proj a{font-weight:600;color:var(--ac);text-decoration:none;font-size:14px}
-.foot{padding:56px 0 40px;text-align:center}.foot h2{margin-bottom:12px}.foot p{color:var(--mute);margin-bottom:22px}
-.foot .ctas{justify-content:center}.foot .disc{margin-top:26px}
-.garage{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.garage p{color:var(--mute);max-width:40em}
-/* order */
-.ohead{display:flex;gap:10px;align-items:baseline;white-space:nowrap;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.ohead .ltp{margin-left:auto;font-size:13px}.ohead i{color:var(--ac);font-style:normal}
-.otabs{display:flex;gap:6px;margin:14px 0}.otabs button{flex:1;border:1px solid var(--line);background:none;border-radius:8px;padding:8px;font:600 14px Inter;cursor:pointer;color:var(--mute)}
-.otabs .on{background:var(--ac);color:#fff;border-color:var(--ac)}.order.sell .otabs .on{background:var(--ac2);border-color:var(--ac2)}
-.ogrid{display:grid;grid-template-columns:1.4fr .6fr 1fr;gap:8px}.ogrid label{font-size:11px;color:var(--mute)}
-.ogrid input{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:6px;padding:8px;font:500 13px Inter;color:var(--ink);background:var(--bg)}
-.depth{width:100%;margin-top:14px;border-collapse:collapse;font-size:13px}.depth th{text-align:left;color:var(--mute);font-weight:500;padding:4px 0}
-.depth td{padding:6px 0;border-top:1px dashed var(--line)}.depth td:last-child{text-align:right;color:var(--ac);font-weight:700}
-.order.sell .obuy{background:var(--ac2)}.toast{margin-top:10px;font-size:12px;color:var(--ac)}
-/* tracker */
-.eta{display:flex;align-items:baseline;gap:8px;background:var(--ac);color:#fff;border-radius:12px;padding:14px 16px}.eta b{font-size:44px;line-height:1}.eta .mono{font-size:12px;opacity:.85}
-.steps{list-style:none;margin:16px 0;position:relative}.steps li{position:relative;padding:7px 0 7px 26px;font-size:14.5px;color:var(--mute)}
-.steps li:before{content:"";position:absolute;left:5px;top:13px;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
-.steps li.done{color:var(--ink)}.steps li.done:before{background:var(--ac);border-color:var(--ac)}
-.steps li:last-child{font-weight:700;color:var(--ink)}
-.cart{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.cart span{background:var(--ac2);border-radius:6px;padding:4px 8px;font-weight:600}
-/* label */
-.label{border:2.5px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink)}
-.lfront{font-family:'Archivo Black',sans-serif;font-size:42px;line-height:1;border-bottom:2.5px solid var(--ink);padding-bottom:12px}.lfront small{display:block;font:700 12px 'JetBrains Mono';letter-spacing:.12em;margin-top:8px}
-.lhead{font:700 12px 'JetBrains Mono';letter-spacing:.14em;margin:14px 0 6px}
-.ing{list-style:none}.ing li{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;position:relative}
-.ing i{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}.ing i:after{content:"";position:absolute;inset:0;width:var(--p);background:var(--ac)}
-.lnote{font-size:12px;margin-top:12px;color:var(--mute)}.label .obuy{background:var(--ink);border-radius:4px}
-/* basket */
-.bh{display:flex;justify-content:space-between;align-items:center}.bh b{font-size:20px;display:block}.bh small{color:var(--mute);font-size:12px}
-.tag{background:color-mix(in srgb,var(--ac2) 15%,transparent);color:var(--ac2);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
-.bchart{margin:14px 0;border:1px solid var(--line);border-radius:12px;padding:10px}.bchart svg{width:100%;height:90px}
-.bchart polyline{fill:none;stroke:var(--ac2);stroke-width:3;stroke-linejoin:round;stroke-dasharray:500;stroke-dashoffset:500;animation:draw 1.6s ease-out .3s forwards}
-.bchart span{font-size:12px;color:var(--ac2);font-weight:700}@keyframes draw{to{stroke-dashoffset:0}}
-.cons{list-style:none}.cons li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.bmin{font-size:12px;color:var(--mute);margin-top:12px}
-/* console */
-.console{background:#09080c;border-color:var(--line)}.chead{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-bottom:12px}
-.chead i{width:10px;height:10px;border-radius:50%;background:#3a3642}.chead i:first-child{background:var(--ac)}
-.cbody{min-height:210px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;color:var(--ink)}.cbody .q{color:var(--ac)}.cbody .cur{display:inline-block;width:8px;height:15px;background:var(--ac);vertical-align:-2px;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 12px;font:500 13px Inter;cursor:pointer}
-.chips button:hover{border-color:var(--ac)}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:32px}.g3{grid-template-columns:1fr}.top{flex-wrap:wrap}.top .disc{order:9;width:100%;font-size:11px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bchart polyline{stroke-dashoffset:0}}
-</style></head><body>
-<div class="wrap">
-<header class="top"><b>Sumahar</b><span class="x">×</span><b>Sarvam AI</b><span class="disc">Made by Sumahar Pelluri as an application. Not affiliated with Sarvam AI.</span><span class="sp"></span><a class="btn" href="/">Main site</a></header>
-<main>
-<div class="hero">
- <div>
-  <div class="kick mono">&gt; sarvam.ask(&quot;who is sumahar?&quot;)</div>
+.c{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:18px}
+.c h4{font-size:16px;margin-bottom:6px}.c p{color:var(--mute)}
+.c .k{font-family:'JetBrains Mono';font-size:11.5px;color:var(--or);letter-spacing:.08em;margin-bottom:8px}
+.proj{padding:0;overflow:hidden}.proj img{width:100%;height:150px;object-fit:cover;display:block;opacity:.9}.proj div{padding:16px}.proj a{color:var(--or);font-weight:600;text-decoration:none;font-size:13px}
+.note{color:var(--mute);font-size:12px;margin-top:10px}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:12.5px;padding:26px 20px 44px}footer a{color:var(--ink);font-weight:600}
+@media (max-width:1050px){.studio{grid-template-columns:1fr}.cfg{order:2}.met{order:3}.chat{order:1;min-height:520px}.g3{grid-template-columns:1fr}header .crumb,header .pill{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="strip">A fan-made application by Sumahar Pelluri, built as a voice-agent console. Not affiliated with Sarvam AI. <a href="/">Main site</a></div>
+<header><div class="lg">Sumahar <i>×</i> Sarvam</div><span class="crumb">Agents / <b>sumahar-v1</b></span><span class="sp"></span><span class="pill"><span class="dot"></span>Deployed · voice on</span><a class="cta" href="https://wa.me/918331957491" target="_blank" rel="noopener" id="ctaTop">Book a call</a></header>
+<section class="hero">
   <h1>I ship AI products, and I know <em>what it takes to make a business run on one.</em></h1>
-  <p class="lead">I&#x27;ve built and shipped AI products solo, I lead Masters&#x27; Union&#x27;s AI wing, and I spent 2.5 years making a fintech&#x27;s operations run on automation.</p>
-  <div class="me"><img src="/assets/me/cover.webp" alt="Sumahar Pelluri"><div><b>Sumahar Pelluri</b><small>Applying for Founder&#x27;s office · GTM &amp; deployments · PGP '27, Masters' Union</small></div></div>
-  <div class="ctas"><a class="btn pri book" href="https://wa.me/918331957491" target="_blank" rel="noopener">Book a 15-min call</a><a class="btn" href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn ↗</a></div>
- </div>
- 
-<div class="w console">
-  <div class="chead mono"><i></i><i></i><i></i> ask-sumahar</div>
-  <div class="cbody mono" id="cbody"></div>
-  <div class="chips"><button data-q="0">Who is Sumahar?</button><button data-q="1">Proof?</button><button data-q="2">Why Sarvam?</button></div>
-  <button class="obuy" id="obuy">Book a 15-min call</button>
+  <p>Ask the agent below. The answers play in my own recorded voice. I've built and shipped AI products solo, I lead Masters' Union's AI wing, and I spent 2.5 years making a fintech's operations run on automation.</p>
+</section>
+<div class="studio">
+  <aside class="pn cfg">
+    <h3>AGENT CONFIG</h3>
+    <div class="ag"><img src="/assets/me/cover.webp" alt="Sumahar Pelluri"><div><b>sumahar-v1</b><small>Founder's office · GTM & deployments</small></div></div>
+    <div class="kv"><span>Voice</span><b>Sumahar (recorded, not cloned)</b></div>
+    <div class="kv"><span>Language</span><b>English</b></div>
+    <div class="kv"><span>Trained on</span><b>4 yrs of work</b></div>
+    <div class="kv"><span>Tools</span><b><span class="tg">SQL</span><span class="tg">Python</span><span class="tg">Apps Script</span><span class="tg">Looker</span><span class="tg">Claude Code</span></b></div>
+    <div class="kv"><span>Guardrails</span><b>Only real numbers</b></div>
+    <div class="kv"><span>Context</span><b>PGP '27, Masters' Union</b></div>
+  </aside>
+  <section class="pn chat" aria-label="Conversation with the agent">
+    <div class="ch-h"><span class="dot"></span><div><b>Talk to sumahar-v1</b><br><small id="st">Tap a question. Sound on.</small></div></div>
+    <div class="wave"><canvas id="cv" width="900" height="84" aria-hidden="true"></canvas></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="qs" id="qs"></div>
+    <div class="inp"><button class="mic" id="mic" aria-label="Play the introduction">🎙</button><span class="t mono" id="hint">press the mic for my 30-second intro</span></div>
+  </section>
+  <aside class="pn met">
+    <h3>EVALS · PRODUCTION</h3>
+    <div class="row"><span>Platform AUM after the B2B2C case</span><b class="o">₹2,000 Cr</b></div>
+    <div class="row"><span>Data accuracy, 7 vendor APIs</span><b>95%</b></div><div class="bar"><i style="width:95%"></i></div>
+    <div class="row"><span>Manual ops automated</span><b>80%</b></div><div class="bar"><i style="width:80%"></i></div>
+    <div class="row"><span>Sales conversion</span><b>10→50%</b></div><div class="bar"><i style="width:50%"></i></div>
+    <div class="row"><span>AI products shipped solo</span><b>3</b></div>
+    <div class="row"><span>Time to build the fund engine</span><b>2–3 days</b></div>
+  </aside>
 </div>
+<div class="below">
+  <h2>Why Sarvam</h2>
+  <div class="g3">
+    <div class="c"><div class="k">01</div><h4>I build with AI, not just talk about it</h4><p>NutriSathi, BoardIQ and ShareSafe are live. I took each one from idea to users myself.</p></div>
+    <div class="c"><div class="k">02</div><h4>Enterprise selling, from the ops side</h4><p>I made the case to sell our platform to distributors instead of consumers, then onboarded them. Pilots to production is that same work.</p></div>
+    <div class="c"><div class="k">03</div><h4>I lead an AI community</h4><p>Elected VP of the AI & Analytics Wing. I designed AI problem statements for Case Union 4.0; four were shortlisted.</p></div>
+  </div>
+  <h2>My first 90 days</h2>
+  <div class="g3">
+    <div class="c"><div class="k">DAYS 1–30</div><p style="color:var(--ink)">Sit with the deployment team on two live customer pilots. Map every step from kickoff to production, and where it waits.</p></div>
+    <div class="c"><div class="k">DAYS 31–60</div><p style="color:var(--ink)">A pilot tracker for the founders: time to first value, blockers, owner. One page, every week.</p></div>
+    <div class="c"><div class="k">DAYS 61–90</div><p style="color:var(--ink)">Turn the best pilot into a repeatable playbook, then automate its reporting so the team sells instead of updating sheets.</p></div>
+  </div>
+  <p class="note">Written from the outside. I'd test every step with the team before acting on it.</p>
+  <h2>Shipped</h2>
+  <div class="g3">
+    <div class="c proj"><img src="/assets/img/nutrisathi.webp" alt="" loading="lazy"><div><h4>NutriSathi</h4><p>An AI that reads packaged-food labels and tells you what's really inside.</p><a href="https://nutrisathi.app" target="_blank" rel="noopener">Open ↗</a></div></div>
+    <div class="c proj"><img src="/assets/img/boardiq.webp" alt="" loading="lazy"><div><h4>BoardIQ</h4><p>AI for investors that checks the data before it answers, and shows its working.</p><a href="https://investment-analysis-engine.onrender.com" target="_blank" rel="noopener">Open ↗</a></div></div>
+    <div class="c proj"><img src="/assets/img/aiaw-team.webp" alt="" loading="lazy"><div><h4>AI & Analytics Wing</h4><p>Elected VP. Events, recruitment, and four AI problem statements shortlisted for Case Union 4.0.</p><a href="https://ai-analytics-club-mu.onrender.com/" target="_blank" rel="noopener">Open ↗</a></div></div>
+  </div>
 </div>
-<section><div class="eyebrow mono">PROOF</div><h2>Three numbers I'm proud of</h2><div class="g3"><div class="card stat"><b>80%</b><p>of manual operations automated with Python, Apps Script and APIs</p></div><div class="card stat"><b>₹2,000 Cr</b><p>AUM on the B2B2C platform I made the case for · 55 distributors, 5,000 investors</p></div><div class="card stat"><b>5×</b><p>sales conversion, 10% to 50%, by fixing funnel drop-offs</p></div></div></section>
-<section><div class="eyebrow mono">WHY SARVAM AI</div><h2>Why I fit at Sarvam AI</h2><div class="g3"><div class="card"><h3>I build with AI, not just talk about it</h3><p>NutriSathi, BoardIQ and ShareSafe are live. I took each one from idea to users myself.</p></div><div class="card"><h3>Enterprise selling, from the ops side</h3><p>I made the case to sell our platform to distributors instead of consumers, then onboarded them. Pilots to production is that same work.</p></div><div class="card"><h3>I lead an AI community</h3><p>Elected VP of the AI &amp; Analytics Wing. I designed AI problem statements for Case Union 4.0; four were shortlisted.</p></div></div></section>
-<section class="plan"><div class="eyebrow mono">MY FIRST 90 DAYS</div><h2>What I'd do first</h2><div class="g3"><div class="card"><h3>Days 1–30</h3><p>Sit with the deployment team on two live customer pilots. Map every step from kickoff to production, and where it waits.</p></div><div class="card"><h3>Days 31–60</h3><p>A pilot tracker for the founders: time to first value, blockers, owner. One page, every week.</p></div><div class="card"><h3>Days 61–90</h3><p>Turn the best pilot into a repeatable playbook, then automate its reporting so the team sells instead of updating sheets.</p></div></div><p class="disc" style="margin-top:14px">Written from the outside. I'd test every step with the team before acting on it.</p></section>
-<section><div class="eyebrow mono">WORK</div><h2>Things I've built and run</h2><div class="g3"><div class="card proj"><img src="/assets/img/nutrisathi.webp" alt="" loading="lazy"><div><h3>NutriSathi</h3><p>An AI that reads packaged-food labels and tells you what is really inside. Built and shipped solo, live.</p><a href="https://nutrisathi.app" target="_blank" rel="noopener">Open it ↗</a></div></div><div class="card proj"><img src="/assets/img/boardiq.webp" alt="" loading="lazy"><div><h3>BoardIQ</h3><p>An AI decision tool for investors that checks the data before it answers, and shows its working. Built solo, live.</p><a href="https://investment-analysis-engine.onrender.com" target="_blank" rel="noopener">Open it ↗</a></div></div><div class="card proj"><img src="/assets/img/aiaw-team.webp" alt="" loading="lazy"><div><h3>VP, AI &amp; Analytics Wing</h3><p>Elected to lead Masters&#x27; Union&#x27;s AI wing: events, recruitment, and four AI problem statements shortlisted for Case Union 4.0.</p><a href="https://ai-analytics-club-mu.onrender.com/" target="_blank" rel="noopener">Open it ↗</a></div></div></div></section>
-<section class="garage"><div><div class="eyebrow mono">THE LONG VERSION</div><h2 style="margin-bottom:8px">Drive through my career</h2><p>My main site is a 3D garage: each part of a buggy is a job I did, and four short drives show how I make founder calls.</p></div><a class="btn" href="/">Open the garage →</a></section>
-</main>
-<footer class="foot"><h2>Let's talk for 15 minutes.</h2><p>I reply the same day.</p>
-<div class="ctas"><a class="btn pri book" href="https://wa.me/918331957491" target="_blank" rel="noopener">WhatsApp me</a><a class="btn" href="mailto:sumahar.pelluri2027@mastersunion.org?subject=Sarvam AI · Sumahar Pelluri">Email</a><a class="btn" href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-<p class="disc">Made by Sumahar Pelluri as an application. Not affiliated with Sarvam AI. Company names are used only to say where I'm applying.</p></footer>
-</div>
+<footer>Made by Sumahar Pelluri as an application. Not affiliated with Sarvam AI. · <a href="https://wa.me/918331957491" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:sumahar.pelluri2027@mastersunion.org">Email</a> · <a href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn</a> · <a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV</a> · <a href="/">Full story</a></footer>
 <script>
-const WA='https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, saw your Sarvam AI page. Let's talk.");
-document.querySelectorAll('#obuy,.book').forEach(b=>b.addEventListener('click',e=>{if(b.tagName==='BUTTON'){const t=document.getElementById('toast');if(t){t.hidden=false;}setTimeout(()=>window.open(WA,'_blank','noopener'),t?600:0);}}));
-const o=document.querySelector('.order');if(o){o.querySelectorAll('.otabs button').forEach(b=>b.onclick=()=>{o.querySelectorAll('.otabs button').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.side==='sell';o.classList.toggle('sell',s);document.getElementById('obuy').textContent=s?'Sell? You would miss the rally · Book a call':'Buy · Book a 15-min call';});}
-const st=document.getElementById('steps');if(st){const li=[...st.children];let i=0,eta=document.getElementById('eta');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const tick=()=>{if(i<li.length-1){li[i].classList.add('done');i++;eta.textContent=Math.max(1,10-i*2);setTimeout(tick,rm?0:700);}};setTimeout(tick,500);}
-const cb=document.getElementById('cbody');if(cb){const A=[["who is sumahar?", "Operator. 4 years, 2.5 in the founding team of a fintech. Second hire at Rabbit Invest: set up the app with the founder, built the fund engine in 2–3 days, automated 80% of ops, made the B2B2C case. Now a PGP at Masters' Union and VP of its AI wing."], ["proof?", "₹2,000 Cr AUM on the B2B2C platform (55 distributors, 5,000 investors)\n50% → 95% data accuracy across 7 vendor APIs\n10% → 50% sales conversion\nLive AI builds: NutriSathi, BoardIQ, ShareSafe"], ["why sarvam?", "You're building AI for India. The hard part after the model is getting a business to run on it: pilots, data, SOPs, adoption. That is the work I've done, now with AI I build myself."]];let busy=0;const ask=(n)=>{if(busy)return;busy=1;const q=A[n][0],a=A[n][1];cb.innerHTML='<span class="q">&gt; '+q+'</span>\n';let k=0;const sp=document.createElement('span');cb.appendChild(sp);const cur=document.createElement('span');cur.className='cur';cb.appendChild(cur);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const step=()=>{k+=rm?a.length:3;sp.textContent=a.slice(0,k);if(k<a.length)setTimeout(step,16);else busy=0;};step();};document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>ask(+b.dataset.q));ask(0);}
-</script></body></html>
+const WA='https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, I talked to your agent on the Sarvam page. Let's talk.");
+document.getElementById('ctaTop').href=WA;
+const Q=[
+ {q:'Introduce yourself',clips:[['story-1',"Hi, I'm Sumahar. I make businesses run better."],['story-2','Mechanical engineer from VIT. Our BAJA buggy ranked eighth in India.'],['story-6',"Now at Masters' Union: shipping AI products, and leading the AI Wing."]]},
+ {q:'What did you do at Rabbit Invest?',clips:[['story-5','At Rabbit Invest, I built ops from zero and made the case for B2B2C. The platform grew to two thousand crore in assets.'],['tour-1c','There I built ops from zero, and became Lead.']]},
+ {q:'Where did you start?',clips:[['story-3','Then Myntra. My funnel analysis reached a CEO-level budget call.'],['story-4','At Wipro, I rebuilt CRM reporting for over a hundred accounts.']]},
+ {q:'Why Sarvam?',text:["You're building AI for India. The hard part after the model is getting a business to run on it: pilots, data, SOPs, adoption.","That's the work I've done, now with AI I build myself."]},
+ {q:'How do I reach you?',clips:[['tour-6a','My CV, email and WhatsApp are here.'],['tour-6b','Or just ask me anything.']],links:true},
+];
+const msgs=document.getElementById('msgs'),qs=document.getElementById('qs'),st=document.getElementById('st');
+let busy=false,player=new Audio(),actx,an,src,data;
+function ensureAudio(){if(actx)return;try{actx=new (window.AudioContext||window.webkitAudioContext)();an=actx.createAnalyser();an.fftSize=256;src=actx.createMediaElementSource(player);src.connect(an);an.connect(actx.destination);data=new Uint8Array(an.frequencyBinCount)}catch(e){actx=null}}
+const cv=document.getElementById('cv'),g=cv.getContext('2d');let speaking=false;
+function draw(){const W=cv.width,H=cv.height;g.clearRect(0,0,W,H);const n=72,bw=W/n;let vals=[];
+ if(an&&speaking){an.getByteFrequencyData(data);for(let i=0;i<n;i++)vals.push(data[Math.floor(i/n*data.length*0.7)]/255)}else{const t=performance.now()/600;for(let i=0;i<n;i++)vals.push(speaking?0.3+0.5*Math.abs(Math.sin(t*3+i*0.5)):0.05+0.04*Math.sin(t+i*0.3))}
+ for(let i=0;i<n;i++){const h=Math.max(2,vals[i]*H*0.9),x=i*bw+bw*0.2,grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'#8b7bff');grd.addColorStop(1,'#ff7a2f');g.fillStyle=grd;g.globalAlpha=speaking?1:0.5;g.fillRect(x,(H-h)/2,bw*0.6,h)}requestAnimationFrame(draw)}
+draw();
+function add(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function play(key){return new Promise(res=>{player.src='/assets/voice/'+key+'.mp3';player.onended=()=>res();player.onerror=()=>res();const p=player.play();if(p)p.catch(()=>setTimeout(res,1800))})}
+function typeText(el,txt){return new Promise(res=>{let k=0;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const s=()=>{k+=rm?txt.length:2;el.textContent=txt.slice(0,k);if(k<txt.length)setTimeout(s,18);else res()};s()})}
+async function ask(i){if(busy)return;busy=true;[...qs.children].forEach(b=>b.disabled=true);const it=Q[i];add('u',it.q);
+ const a=add('a',`<div class="meta"><span class="pl">${it.clips?'▶ voice':'text'}</span><span class="mono">sumahar-v1</span></div><div class="tx"></div>`),tx=a.querySelector('.tx');
+ if(it.clips){ensureAudio();if(actx&&actx.state==='suspended')actx.resume();tx.innerHTML=it.clips.map(c=>`<span class="w">${c[1]}</span>`).join(' ');const ws=tx.querySelectorAll('.w');speaking=true;st.textContent='Speaking…';
+  for(let j=0;j<it.clips.length;j++){ws[j].classList.add('on');msgs.scrollTop=msgs.scrollHeight;await play(it.clips[j][0])}speaking=false}
+ else{speaking=true;st.textContent='Typing…';for(const line of it.text){const p=document.createElement('p');tx.appendChild(p);await typeText(p,line)}speaking=false}
+ if(it.links){const l=document.createElement('ul');l.innerHTML=`<li><a href="${WA}" target="_blank" rel="noopener">WhatsApp: +91 83319 57491</a></li><li><a href="mailto:sumahar.pelluri2027@mastersunion.org">sumahar.pelluri2027@mastersunion.org</a></li><li><a href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn</a> · <a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV</a></li>`;tx.appendChild(l)}
+ st.textContent='Ready. Ask another.';busy=false;[...qs.children].forEach(b=>b.disabled=false);msgs.scrollTop=msgs.scrollHeight}
+qs.innerHTML=Q.map((x,i)=>`<button data-i="${i}">${x.q}</button>`).join('');qs.onclick=e=>{const b=e.target.closest('button');if(b)ask(+b.dataset.i)};
+document.getElementById('mic').onclick=()=>{document.getElementById('mic').classList.add('on');ask(0).then(()=>document.getElementById('mic').classList.remove('on'))};
+add('a','<div class="meta"><span class="pl">ready</span><span class="mono">sumahar-v1</span></div><div>Hi. I answer in my own recorded voice. Pick a question below, or press the mic.</div>');
+</script>
+</body>
+</html>

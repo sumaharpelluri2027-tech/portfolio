@@ -291,7 +291,9 @@ def page(c):
 </div>
 <script>{js}</script></body></html>"""
 
+CUSTOM = {"zerodha", "blinkit", "smallcase", "thewholetruth", "sarvam"}  # hand-built product-style pages; the generator leaves them alone
 for c in CO:
+    if c["slug"] in CUSTOM: continue
     d = os.path.join(ROOT, c["slug"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(page(c))
     print("wrote", c["slug"])

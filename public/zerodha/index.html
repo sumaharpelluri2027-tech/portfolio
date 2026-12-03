@@ -1,130 +1,380 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sumahar Pelluri × Zerodha</title><meta name="description" content="An application to Zerodha by Sumahar Pelluri (Business operations · Founder&#x27;s office). ₹2,000 Cr AUM platform, 50→95% data accuracy, 80% of ops automated. Not affiliated with Zerodha."><meta name="robots" content="noindex">
-<meta property="og:title" content="Sumahar Pelluri × Zerodha"><meta property="og:description" content="An application to Zerodha by Sumahar Pelluri (Business operations · Founder&#x27;s office). ₹2,000 Cr AUM platform, 50→95% data accuracy, 80% of ops automated. Not affiliated with Zerodha."><meta property="og:image" content="https://sumaharpelluri.in/assets/img/og.jpg"><meta property="og:url" content="https://sumaharpelluri.in/zerodha/"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfbfb"><link rel="icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sumahar × Zerodha · Kite-style application</title>
+<meta name="description" content="Sumahar Pelluri's application to Zerodha, built as a trading terminal: skills as a watchlist, projects as holdings, career calls as an order book. ₹2,000 Cr AUM platform, 50→95% data accuracy, 80% of ops automated. Not affiliated with Zerodha.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Sumahar Pelluri × Zerodha">
+<meta property="og:description" content="My career as a trading terminal. Skills as a watchlist, projects as holdings, career calls as an order book. A fan-made application, not affiliated with Zerodha.">
+<meta property="og:image" content="https://sumaharpelluri.in/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fbfbfb;--ink:#202020;--mute:#6b6b6b;--ac:#387ed1;--ac2:#df514c;--card:#ffffff;--line:#e8e8e8}
-html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.top{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
-.top b{font-size:15px}.top .x{color:var(--mute)}.top .sp{flex:1}.top a.btn{padding:8px 14px}
-.disc{font-size:12px;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);font-size:15px}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 40px}
-.kick{font-size:12px;letter-spacing:.14em;color:var(--ac);font-weight:700}
-h1{font-family:'Inter',Inter,sans-serif;font-weight:700;font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 18px}
-h1 em{font-style:normal;color:var(--ac)}
-.lead{font-size:18px;color:var(--mute);max-width:36em}
-.me{display:flex;align-items:center;gap:14px;margin:26px 0}
-.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--ac)}
-.me small{display:block;color:var(--mute);font-size:13px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.w{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 60px -30px rgba(0,0,0,.35)}
-.obuy{width:100%;margin-top:16px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:600 15px Inter,sans-serif;padding:14px;cursor:pointer}
-.obuy:hover{filter:brightness(1.08)}
-section{padding:48px 0;border-top:1px solid var(--line)}
-h2{font-family:'Inter',Inter,sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em;margin-bottom:22px;line-height:1.1}
-.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--mute);font-weight:700;margin-bottom:8px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{font-size:18px;margin-bottom:8px}.card p{color:var(--mute);font-size:15.5px}
-.stat b{display:block;font-family:'Inter',Inter,sans-serif;font-weight:700;font-size:40px;color:var(--ac);line-height:1}
-.stat p{margin-top:8px}
-.plan .card h3{color:var(--ac);font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-.plan .card p{color:var(--ink)}
-.proj{overflow:hidden;padding:0}.proj img{width:100%;height:150px;object-fit:cover;display:block}
-.proj div{padding:16px}.proj a{font-weight:600;color:var(--ac);text-decoration:none;font-size:14px}
-.foot{padding:56px 0 40px;text-align:center}.foot h2{margin-bottom:12px}.foot p{color:var(--mute);margin-bottom:22px}
-.foot .ctas{justify-content:center}.foot .disc{margin-top:26px}
-.garage{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.garage p{color:var(--mute);max-width:40em}
-/* order */
-.ohead{display:flex;gap:10px;align-items:baseline;white-space:nowrap;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.ohead .ltp{margin-left:auto;font-size:13px}.ohead i{color:var(--ac);font-style:normal}
-.otabs{display:flex;gap:6px;margin:14px 0}.otabs button{flex:1;border:1px solid var(--line);background:none;border-radius:8px;padding:8px;font:600 14px Inter;cursor:pointer;color:var(--mute)}
-.otabs .on{background:var(--ac);color:#fff;border-color:var(--ac)}.order.sell .otabs .on{background:var(--ac2);border-color:var(--ac2)}
-.ogrid{display:grid;grid-template-columns:1.4fr .6fr 1fr;gap:8px}.ogrid label{font-size:11px;color:var(--mute)}
-.ogrid input{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:6px;padding:8px;font:500 13px Inter;color:var(--ink);background:var(--bg)}
-.depth{width:100%;margin-top:14px;border-collapse:collapse;font-size:13px}.depth th{text-align:left;color:var(--mute);font-weight:500;padding:4px 0}
-.depth td{padding:6px 0;border-top:1px dashed var(--line)}.depth td:last-child{text-align:right;color:var(--ac);font-weight:700}
-.order.sell .obuy{background:var(--ac2)}.toast{margin-top:10px;font-size:12px;color:var(--ac)}
-/* tracker */
-.eta{display:flex;align-items:baseline;gap:8px;background:var(--ac);color:#fff;border-radius:12px;padding:14px 16px}.eta b{font-size:44px;line-height:1}.eta .mono{font-size:12px;opacity:.85}
-.steps{list-style:none;margin:16px 0;position:relative}.steps li{position:relative;padding:7px 0 7px 26px;font-size:14.5px;color:var(--mute)}
-.steps li:before{content:"";position:absolute;left:5px;top:13px;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
-.steps li.done{color:var(--ink)}.steps li.done:before{background:var(--ac);border-color:var(--ac)}
-.steps li:last-child{font-weight:700;color:var(--ink)}
-.cart{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.cart span{background:var(--ac2);border-radius:6px;padding:4px 8px;font-weight:600}
-/* label */
-.label{border:2.5px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink)}
-.lfront{font-family:'Archivo Black',sans-serif;font-size:42px;line-height:1;border-bottom:2.5px solid var(--ink);padding-bottom:12px}.lfront small{display:block;font:700 12px 'JetBrains Mono';letter-spacing:.12em;margin-top:8px}
-.lhead{font:700 12px 'JetBrains Mono';letter-spacing:.14em;margin:14px 0 6px}
-.ing{list-style:none}.ing li{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;position:relative}
-.ing i{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}.ing i:after{content:"";position:absolute;inset:0;width:var(--p);background:var(--ac)}
-.lnote{font-size:12px;margin-top:12px;color:var(--mute)}.label .obuy{background:var(--ink);border-radius:4px}
-/* basket */
-.bh{display:flex;justify-content:space-between;align-items:center}.bh b{font-size:20px;display:block}.bh small{color:var(--mute);font-size:12px}
-.tag{background:color-mix(in srgb,var(--ac2) 15%,transparent);color:var(--ac2);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
-.bchart{margin:14px 0;border:1px solid var(--line);border-radius:12px;padding:10px}.bchart svg{width:100%;height:90px}
-.bchart polyline{fill:none;stroke:var(--ac2);stroke-width:3;stroke-linejoin:round;stroke-dasharray:500;stroke-dashoffset:500;animation:draw 1.6s ease-out .3s forwards}
-.bchart span{font-size:12px;color:var(--ac2);font-weight:700}@keyframes draw{to{stroke-dashoffset:0}}
-.cons{list-style:none}.cons li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.bmin{font-size:12px;color:var(--mute);margin-top:12px}
-/* console */
-.console{background:#09080c;border-color:var(--line)}.chead{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center;margin-bottom:12px}
-.chead i{width:10px;height:10px;border-radius:50%;background:#3a3642}.chead i:first-child{background:var(--ac)}
-.cbody{min-height:210px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;color:var(--ink)}.cbody .q{color:var(--ac)}.cbody .cur{display:inline-block;width:8px;height:15px;background:var(--ac);vertical-align:-2px;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 12px;font:500 13px Inter;cursor:pointer}
-.chips button:hover{border-color:var(--ac)}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:32px}.g3{grid-template-columns:1fr}.top{flex-wrap:wrap}.top .disc{order:9;width:100%;font-size:11px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bchart polyline{stroke-dashoffset:0}}
-</style></head><body>
-<div class="wrap">
-<header class="top"><b>Sumahar</b><span class="x">×</span><b>Zerodha</b><span class="disc">Made by Sumahar Pelluri as an application. Not affiliated with Zerodha.</span><span class="sp"></span><a class="btn" href="/">Main site</a></header>
-<main>
-<div class="hero">
- <div>
-  <div class="kick mono">BUY · SUMAHAR · NSE: OPS</div>
-  <h1>I've run mutual fund operations <em>from day one</em>. I'd like to run them at Zerodha.</h1>
-  <p class="lead">Second hire at a fintech. I set up the investing app with the founder, built its fund engine, and took data accuracy from 50% to 95%.</p>
-  <div class="me"><img src="/assets/me/cover.webp" alt="Sumahar Pelluri"><div><b>Sumahar Pelluri</b><small>Applying for Business operations · Founder&#x27;s office · PGP '27, Masters' Union</small></div></div>
-  <div class="ctas"><a class="btn pri book" href="https://wa.me/918331957491" target="_blank" rel="noopener">Book a 15-min call</a><a class="btn" href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn ↗</a></div>
- </div>
- 
-<div class="w order">
-  <div class="ohead"><b>SUMAHAR</b> <span class="mono">NSE · OPS</span><span class="ltp mono">4 yrs <i>▲ promoted</i></span></div>
-  <div class="otabs"><button class="on" data-side="buy">Buy</button><button data-side="sell">Sell</button></div>
-  <div class="ogrid">
-    <label>Role<input value="Founder's office" readonly></label>
-    <label>Qty<input value="1" readonly></label>
-    <label>Notice<input value="Immediate" readonly></label>
+:root{--bg:#fff;--panel:#fff;--soft:#f9f9f9;--line:#eeeeee;--ink:#444;--ink2:#222;--mute:#9b9b9b;--blue:#4184f3;--buy:#4184f3;--sell:#ff5722;--up:#4caf50;--down:#e25f5b;--amber:#ff9800}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 13px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+/* strip */
+.strip{background:#1f2023;color:#d8d8d8;font-size:11.5px;display:flex;gap:12px;align-items:center;justify-content:center;padding:5px 12px;text-align:center}
+.strip a{color:#fff;text-decoration:underline}
+/* header */
+header{height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#fff}
+.idx{width:430px;display:flex;gap:26px;padding:0 20px;border-right:1px solid var(--line);height:100%;align-items:center;flex-shrink:0}
+.idx div{white-space:nowrap}.idx b{font-weight:600;color:var(--ink2);font-size:12px;letter-spacing:.02em}.idx span{margin-left:6px}.idx small{color:var(--mute);margin-left:4px}
+.logo{width:30px;height:20px;margin:0 22px 0 18px;flex-shrink:0;display:grid;place-items:center}
+.logo i{display:block;width:22px;height:14px;background:linear-gradient(135deg,var(--sell) 0 50%,transparent 50%);transform:skewX(-10deg)}
+nav.top{display:flex;gap:28px;flex:1;height:100%;align-items:center}
+nav.top button{height:100%;color:#666;font-size:13.5px;border-bottom:2px solid transparent;padding-top:2px}
+nav.top button.on,nav.top button:hover{color:var(--sell)}
+.me{display:flex;align-items:center;gap:10px;padding:0 20px;color:#666}
+.me .av{width:30px;height:30px;border-radius:50%;background:#ffe9e2;color:var(--sell);display:grid;place-items:center;font-weight:600;font-size:12px}
+.me b{color:var(--ink2);font-weight:500}
+/* layout */
+.app{display:flex;height:calc(100% - 56px - 26px)}
+aside{width:430px;border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0;background:#fff}
+.search{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 16px;height:48px}
+.search input{flex:1;border:0;outline:0;font:inherit;color:var(--ink2);background:none}
+.search small{color:var(--mute)}
+.wl{flex:1;overflow:auto}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);position:relative;cursor:pointer}
+.row:hover{background:var(--soft)}
+.row .sym{color:var(--ink2);font-size:13.5px}.row .sym small{display:block;color:var(--mute);font-size:11px}
+.row .chg{font-size:12px;color:var(--mute);text-align:right;min-width:62px}
+.row .ltp{min-width:78px;text-align:right;font-weight:500}
+.row .acts{position:absolute;right:120px;top:50%;transform:translateY(-50%);display:none;gap:6px}
+.row:hover .acts,.row.sel .acts{display:flex}
+.acts button{border-radius:3px;color:#fff;font-weight:600;font-size:12px;width:34px;height:26px}
+.acts .b{background:var(--buy)}.acts .s{background:var(--sell)}.acts .d{background:#fff;border:1px solid #ddd;color:#666;width:auto;padding:0 8px;font-weight:500}
+.flash-up{animation:fu .7s}.flash-down{animation:fd .7s}
+@keyframes fu{0%{background:rgba(76,175,80,.18)}}@keyframes fd{0%{background:rgba(226,95,91,.18)}}
+.wlfoot{display:flex;border-top:1px solid var(--line)}
+.wlfoot button{flex:1;padding:10px 0;color:var(--mute);border-right:1px solid var(--line)}.wlfoot button.on{color:var(--sell);background:var(--soft)}
+main{flex:1;overflow:auto;padding:28px 36px 60px;background:#fff}
+.view{display:none;max-width:1000px}.view.on{display:block}
+h1{font-weight:400;font-size:24px;color:var(--ink2);margin-bottom:22px}
+h2{font-weight:400;font-size:18px;color:var(--ink2);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+h2 .ico{color:var(--mute);font-size:16px}
+.sec{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.big{display:flex;align-items:center;gap:28px}
+.big .n{font-size:38px;font-weight:300;color:var(--ink2)}
+.big .n small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.big .side{border-left:1px solid var(--line);padding-left:24px;color:var(--mute);line-height:2}
+.big .side b{color:var(--ink2);font-weight:500;margin-left:8px}
+.chart{position:relative;border:1px solid var(--line);border-radius:4px;padding:14px 14px 6px}
+.chart .tb{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--mute);margin-bottom:8px}
+.chart .tb b{color:var(--ink2);font-weight:600}
+.chart svg{width:100%;height:280px;display:block}
+.chart .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #ddd;border-radius:4px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.08);display:none;max-width:230px}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--mute);font-size:12px;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;color:var(--ink2)}
+th:first-child,td:first-child{text-align:left}
+#v-orders td:nth-child(3),#v-orders th:nth-child(3),#v-holdings td:nth-child(4){text-align:left}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:3px;letter-spacing:.03em}
+.tag.buy{background:#e8f0fe;color:var(--buy)}.tag.sell{background:#ffeee8;color:var(--sell)}
+.tag.ok{background:#e9f6ea;color:var(--up)}.tag.open{background:#fff4e2;color:var(--amber)}
+.note{color:var(--mute);font-size:12px;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:4px;padding:16px}
+.card h3{font-size:14px;color:var(--ink2);font-weight:600;margin-bottom:6px}
+.card p{color:#666;font-size:13px}
+.pill{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:#666}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:3px;padding:9px 16px;font-weight:600;font-size:13px}
+.btn.blue{background:var(--buy);color:#fff}.btn.orange{background:var(--sell);color:#fff}.btn.ghost{border:1px solid #ddd;color:#666}
+.risk{display:flex;gap:8px;margin:12px 0}
+.risk button{border:1px solid #ddd;border-radius:3px;padding:7px 14px;color:#666}.risk button.on{border-color:var(--blue);color:var(--blue);background:#f2f7ff}
+.alloc{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0}
+.alloc i{display:block;height:100%;transition:width .5s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#666}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--c)}
+/* drawer */
+.drawer{position:fixed;right:0;top:82px;bottom:0;width:380px;background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.06);transform:translateX(105%);transition:transform .25s;z-index:20;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{height:auto;padding:16px 18px;display:block;border-bottom:1px solid var(--line)}
+.drawer header b{font-size:16px;color:var(--ink2)}.drawer header small{display:block;color:var(--mute)}
+.drawer .x{position:absolute;right:14px;top:12px;font-size:20px;color:var(--mute)}
+.drawer .body{padding:16px 18px;overflow:auto;flex:1}
+.drawer .ltpbig{font-size:26px;color:var(--ink2);font-weight:300}
+.drawer ul{list-style:none;margin-top:14px}.drawer li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px}
+.drawer li b{color:var(--ink2);font-weight:500;text-align:right}
+.drawer .acts2{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+.drawer .acts2 button{flex:1}
+/* order window */
+.ow{position:fixed;left:50%;top:18%;transform:translateX(-50%);width:min(560px,94vw);background:#fff;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.25);z-index:40;display:none;overflow:hidden}
+.ow.on{display:block}
+.ow .oh{background:var(--buy);color:#fff;padding:14px 18px}.ow.sell .oh{background:var(--sell)}
+.ow .oh b{font-size:15px}.ow .oh small{display:block;opacity:.85}
+.ow .ob{padding:16px 18px}
+.ow .radios{display:flex;gap:18px;margin-bottom:14px;color:#666}
+.ow .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ow label{font-size:11px;color:var(--mute)}.ow input,.ow select{display:block;width:100%;margin-top:4px;border:1px solid #ddd;border-radius:3px;padding:9px;font:inherit;color:var(--ink2);background:#fff}
+.ow .of{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--soft);border-top:1px solid var(--line)}
+.ow .of small{color:var(--mute)}.ow .of div{display:flex;gap:8px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:30;display:none}.scrim.on{display:block}
+.toast{position:fixed;right:20px;bottom:20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--up);box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px 16px;border-radius:4px;z-index:50;max-width:340px;transform:translateY(140%);transition:transform .3s}
+.toast.on{transform:none}.toast b{color:var(--ink2)}
+.mbar{display:none}
+@media (max-width:900px){
+  body{overflow:auto}
+  .idx{width:auto;border:0;gap:14px;padding:0 12px;font-size:11.5px}.idx div:nth-child(2){display:none}
+  nav.top{display:none}.me b{display:none}.logo{margin:0 10px}
+  .app{display:block;height:auto}
+  aside{width:100%;border:0;display:none;min-height:calc(100vh - 140px)}
+  aside.on{display:flex}
+  main{padding:20px 16px 90px;overflow:visible}main.off{display:none}
+  .two,.cards{grid-template-columns:1fr}.big{flex-wrap:wrap}
+  .row .acts{right:110px}
+  .drawer{width:100%;top:auto;height:78%;border-radius:12px 12px 0 0;transform:translateY(105%)}
+  .drawer.on{transform:none}
+  .ow{top:auto;bottom:0;border-radius:12px 12px 0 0;width:100%}
+  .ow .fields{grid-template-columns:1fr 1fr}
+  .mbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:25;padding-bottom:env(safe-area-inset-bottom)}
+  .mbar button{flex:1;padding:10px 0 8px;font-size:11px;color:var(--mute)}.mbar button.on{color:var(--sell)}
+  .mbar button span{display:block;font-size:17px;line-height:1.2}
+  .hide-m{display:none}
+  td,th{padding:10px 6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="strip">A fan-made application by Sumahar Pelluri, built in the style of Kite. Not affiliated with Zerodha. <a href="/">Main site</a></div>
+<header>
+  <div class="idx">
+    <div><b>AUM · B2B2C</b><span class="up num" id="i1">2,000.00</span><small>Cr</small></div>
+    <div><b>DATA ACCURACY</b><span class="up num" id="i2">95.00</span><small>+45.00 (+90.0%)</small></div>
   </div>
-  <table class="depth mono"><thead><tr><th>Proof</th><th>Value</th></tr></thead><tbody>
-    <tr><td>AUM on platform</td><td>₹2,000 Cr</td></tr><tr><td>Data accuracy</td><td>50→95%</td></tr>
-    <tr><td>Ops automated</td><td>80%</td></tr><tr><td>Sales conversion</td><td>5×</td></tr></tbody></table>
-  <button class="obuy" id="obuy">Buy · Book a 15-min call</button>
-  <p class="toast mono" id="toast" hidden>Order executed. Opening WhatsApp…</p>
-</div>
-</div>
-<section><div class="eyebrow mono">PROOF</div><h2>Three numbers I'm proud of</h2><div class="g3"><div class="card stat"><b>₹2,000 Cr</b><p>AUM on the B2B2C platform I made the case for · 55 distributors, 5,000 investors</p></div><div class="card stat"><b>50→95%</b><p>data accuracy, across 7 vendor APIs and 100+ distributors</p></div><div class="card stat"><b>80%</b><p>of manual operations automated with Python, Apps Script and APIs</p></div></div></section>
-<section><div class="eyebrow mono">WHY ZERODHA</div><h2>Why I fit at Zerodha</h2><div class="g3"><div class="card"><h3>Mutual fund ops, end to end</h3><p>At Rabbit Invest I chose the exchange, designed the KYC flow, built the fund-matching engine and reconciled AUM. Coin is that world at a much bigger scale.</p></div><div class="card"><h3>I fix data at the source</h3><p>Seven vendor APIs, thirty years of messy distributor records. I wrote the rules and the checks, and accuracy went from 50% to 95%.</p></div><div class="card"><h3>Small team, lots of automation</h3><p>Zerodha is known for doing a lot with few people. I automated 80% of our manual operations before we hired anyone new.</p></div></div></section>
-<section class="plan"><div class="eyebrow mono">MY FIRST 90 DAYS</div><h2>What I'd do first</h2><div class="g3"><div class="card"><h3>Days 1–30</h3><p>Learn one money flow end to end, for example a mutual fund order from click to unit allotment. Write down every manual step and every exception.</p></div><div class="card"><h3>Days 31–60</h3><p>Put automated checks on the feeds where errors start: mismatched units, failed mandates, stale NAVs. Measure errors per 1,000 orders.</p></div><div class="card"><h3>Days 61–90</h3><p>One weekly page for the team: turnaround, errors, tickets per 1,000 users. Every number has an owner.</p></div></div><p class="disc" style="margin-top:14px">Written from the outside. I'd test every step with the team before acting on it.</p></section>
-<section><div class="eyebrow mono">WORK</div><h2>Things I've built and run</h2><div class="g3"><div class="card proj"><img src="/assets/img/rabbit-team.webp" alt="" loading="lazy"><div><h3>Rabbit Invest · Founding team</h3><p>Second hire. Set up the B2C MVP with the founder, built the fund engine in 2–3 days, then made the B2B2C case. Promoted to Lead in ~1.5 years.</p></div></div><div class="card proj"><img src="/assets/img/boardiq.webp" alt="" loading="lazy"><div><h3>BoardIQ</h3><p>An AI decision tool for investors that checks the data before it answers, and shows its working. Built solo, live.</p><a href="https://investment-analysis-engine.onrender.com" target="_blank" rel="noopener">Open it ↗</a></div></div><div class="card proj"><img src="/assets/me/desk-night.webp" alt="" loading="lazy"><div><h3>Myntra · Data analyst intern</h3><p>Diagnosed a 15% fall in men&#x27;s wear and a ~5% cart-to-purchase drop by cutting the funnel by category, SKU and city.</p></div></div></div></section>
-<section class="garage"><div><div class="eyebrow mono">THE LONG VERSION</div><h2 style="margin-bottom:8px">Drive through my career</h2><p>My main site is a 3D garage: each part of a buggy is a job I did, and four short drives show how I make founder calls.</p></div><a class="btn" href="/">Open the garage →</a></section>
+  <div class="logo" aria-hidden="true"><i></i></div>
+  <nav class="top" aria-label="Sections">
+    <button data-v="dash" class="on">Dashboard</button><button data-v="orders">Orders</button><button data-v="holdings">Holdings</button><button data-v="positions">Positions</button><button data-v="funds">Funds</button><button data-v="coin">Coin</button>
+  </nav>
+  <div class="me"><span class="av">SP</span><b>Sumahar P.</b></div>
+</header>
+
+<div class="app">
+<aside id="aside">
+  <div class="search"><span aria-hidden="true">⌕</span><input id="q" placeholder="Search eg: ops, data, ai, fund" aria-label="Search skills"><small id="cnt">8 / 50</small></div>
+  <div class="wl" id="wl" role="list"></div>
+  <div class="wlfoot"><button class="on">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button></div>
+</aside>
+
+<main id="main">
+  <!-- DASHBOARD -->
+  <section class="view on" id="v-dash">
+    <h1>Hi, Zerodha team</h1>
+    <div class="two sec">
+      <div>
+        <h2><span class="ico">◔</span> Experience</h2>
+        <div class="big"><div class="n num">4 yrs<small>Track record</small></div>
+          <div class="side">Founding team <b>2.5 yrs</b><br>Promoted to Lead <b>~1.5 yrs</b><br>Team managed <b>2</b></div></div>
+      </div>
+      <div>
+        <h2><span class="ico">◎</span> Live builds</h2>
+        <div class="big"><div class="n num">3<small>AI products shipped</small></div>
+          <div class="side">NutriSathi <b>live</b><br>BoardIQ <b>live</b><br>ShareSafe <b>released</b></div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h2><span class="ico">▤</span> Holdings (6) <span class="tag ok" style="margin-left:auto">P&amp;L since 2022</span></h2>
+      <div class="big" style="margin-bottom:18px"><div class="n up num">+₹2,000 Cr<small>AUM on the B2B2C platform I made the case for</small></div>
+        <div class="side">Distributors <b>55</b><br>Investors <b>5,000</b><br>Live since <b>May 2025</b></div></div>
+      <div class="chart" id="chart">
+        <div class="tb"><b>SUMAHAR</b> · NSE · 1M candles · 2022 → 2026<span style="margin-left:auto">Hover a candle</span></div>
+        <svg id="svg" viewBox="0 0 960 280" preserveAspectRatio="none" role="img" aria-label="Career chart from 2022 to 2026, with a breakout at the B2B2C pivot in May 2025"></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+    </div>
+    <div>
+      <h2><span class="ico">★</span> Why Zerodha</h2>
+      <div class="cards">
+        <div class="card"><h3>Mutual fund ops, end to end</h3><p>At Rabbit Invest I chose the exchange, designed the KYC flow, built the fund-matching engine and reconciled AUM. Coin is that world at a much bigger scale.</p></div>
+        <div class="card"><h3>I fix data at the source</h3><p>Seven vendor APIs, thirty years of messy distributor records. I wrote the rules and the checks; accuracy went from 50% to 95%.</p></div>
+        <div class="card"><h3>Small team, lots of automation</h3><p>Zerodha does a lot with few people. I automated 80% of our manual operations before we hired anyone new.</p></div>
+      </div>
+      <p class="note">Tip: hover a skill in the watchlist and press <b>B</b> to buy, or open <b>Positions</b> for my first 90 days.</p>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="view" id="v-orders">
+    <h1>Orders</h1>
+    <h2>Open orders (1)</h2>
+    <table class="sec"><thead><tr><th>Time</th><th>Type</th><th>Instrument</th><th class="hide-m">Product</th><th>Qty.</th><th>Status</th></tr></thead>
+      <tbody><tr data-buy="1"><td>Dec 2026</td><td><span class="tag buy">BUY</span></td><td>SUMAHAR · <b>ZERODHA</b></td><td class="hide-m">CNC</td><td>1</td><td><span class="tag open">AWAITING YOU</span></td></tr></tbody></table>
+    <h2>Executed orders</h2>
+    <table><thead><tr><th>Time</th><th>Type</th><th>Instrument</th><th class="hide-m">Note</th><th>Status</th></tr></thead><tbody id="orders"></tbody></table>
+    <p class="note">Every order is a career call I made. Click one to see why.</p>
+  </section>
+
+  <!-- HOLDINGS -->
+  <section class="view" id="v-holdings">
+    <h1>Holdings (6)</h1>
+    <table><thead><tr><th>Instrument</th><th class="hide-m">Since</th><th>Key number</th><th>What it shows</th></tr></thead><tbody id="holdings"></tbody></table>
+    <p class="note">Click a holding to open it.</p>
+  </section>
+
+  <!-- POSITIONS -->
+  <section class="view" id="v-positions">
+    <h1>Positions (3)</h1>
+    <p style="margin:-10px 0 18px;color:#666">My first 90 days at Zerodha, written from the outside. I'd test each step with the team before acting on it.</p>
+    <table><thead><tr><th>Window</th><th>Position</th><th class="hide-m">Measured by</th></tr></thead><tbody>
+      <tr><td><span class="tag buy">D 1–30</span></td><td style="text-align:left">Learn one money flow end to end, for example a mutual fund order from click to unit allotment. Write down every manual step and every exception.</td><td class="hide-m">Process map</td></tr>
+      <tr><td><span class="tag buy">D 31–60</span></td><td style="text-align:left">Put automated checks on the feeds where errors start: mismatched units, failed mandates, stale NAVs.</td><td class="hide-m">Errors per 1,000 orders</td></tr>
+      <tr><td><span class="tag buy">D 61–90</span></td><td style="text-align:left">One weekly page for the team: turnaround, errors, tickets per 1,000 users. Every number has an owner.</td><td class="hide-m">Owner per metric</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- FUNDS -->
+  <section class="view" id="v-funds">
+    <h1>Funds</h1>
+    <div class="two">
+      <div class="card"><h3>Available margin</h3><div class="big" style="margin:10px 0"><div class="n">1 call<small>15 minutes, this week</small></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn blue" data-book>+ Add funds · Book a call</button><a class="btn ghost" href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">Statement (CV)</a></div></div>
+      <div class="card"><h3>Contact ledger</h3>
+        <table><tbody>
+          <tr><td>WhatsApp</td><td><a href="https://wa.me/918331957491" target="_blank" rel="noopener">+91 83319 57491</a></td></tr>
+          <tr><td>Email</td><td><a href="mailto:sumahar.pelluri2027@mastersunion.org">sumahar.pelluri2027@mastersunion.org</a></td></tr>
+          <tr><td>LinkedIn</td><td><a href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">/in/sumaharpelluri</a></td></tr>
+          <tr><td>Full story</td><td><a href="/">sumaharpelluri.in</a></td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <!-- COIN -->
+  <section class="view" id="v-coin">
+    <h1>Coin · the fund engine I built</h1>
+    <div class="two sec">
+      <div>
+        <p style="color:#666;margin-bottom:10px">At Rabbit Invest I built our mutual fund recommendation engine in 2–3 days, in Google Sheets and Apps Script. It turned an investor's risk profile into a fund match. Try a simplified version:</p>
+        <div class="risk" role="radiogroup" aria-label="Risk profile"><button data-r="0">Conservative</button><button data-r="1" class="on">Moderate</button><button data-r="2">Aggressive</button></div>
+        <div class="alloc" id="alloc"></div>
+        <div class="legend" id="legend"></div>
+        <p class="note">Illustrative categories only, not advice.</p>
+      </div>
+      <div class="card"><h3>What sat behind it</h3>
+        <table><tbody>
+          <tr><td>Exchange choice and KYC flow</td><td>designed with the founder</td></tr>
+          <tr><td>Paid API integrations</td><td>researched and set up</td></tr>
+          <tr><td>B2C app AUM, year one</td><td class="up">₹2.5 Cr</td></tr>
+          <tr><td>Then: B2B2C platform</td><td class="up">₹2,000 Cr</td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
 </main>
-<footer class="foot"><h2>Let's talk for 15 minutes.</h2><p>I reply the same day.</p>
-<div class="ctas"><a class="btn pri book" href="https://wa.me/918331957491" target="_blank" rel="noopener">WhatsApp me</a><a class="btn" href="mailto:sumahar.pelluri2027@mastersunion.org?subject=Zerodha · Sumahar Pelluri">Email</a><a class="btn" href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-<p class="disc">Made by Sumahar Pelluri as an application. Not affiliated with Zerodha. Company names are used only to say where I'm applying.</p></footer>
 </div>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="dName">
+  <header><b id="dName"></b><small id="dSub"></small><button class="x" id="dClose" aria-label="Close">×</button></header>
+  <div class="body"><div class="ltpbig num" id="dLtp"></div><div id="dChg" class="num"></div><ul id="dList"></ul></div>
+  <div class="acts2"><button class="btn blue" id="dBuy">Buy</button><button class="btn orange" id="dSell">Sell</button></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="ow" id="ow" role="dialog" aria-modal="true" aria-labelledby="owT">
+  <div class="oh"><b id="owT">Buy SUMAHAR NSE × 1 Qty</b><small id="owS">Founder's office · Business operations</small></div>
+  <div class="ob">
+    <div class="radios"><label><input type="radio" name="t" checked> Regular</label><label><input type="radio" name="t"> AMO (after interview hours)</label></div>
+    <div class="fields">
+      <label>Qty.<input value="1" readonly></label>
+      <label>Price<input value="Market" readonly></label>
+      <label>Product<select><option>CNC · long term</option><option>MIS · internship</option></select></label>
+      <label>Role<input value="Founder's office" readonly></label>
+      <label>Notice period<input value="Immediate" readonly></label>
+      <label>Location<input value="Flexible" readonly></label>
+    </div>
+  </div>
+  <div class="of"><small id="owM">Margin required: 15 minutes</small><div><button class="btn blue" id="owGo">Buy</button><button class="btn ghost" id="owX">Cancel</button></div></div>
+</div>
+<div class="toast" id="toast" role="status"><b>Order executed</b><br><span id="toastT">Opening WhatsApp to book the call…</span></div>
+
+<nav class="mbar" aria-label="App sections">
+  <button data-m="wl"><span>☰</span>Watchlist</button><button data-m="dash" class="on"><span>◔</span>Dashboard</button><button data-m="orders"><span>≡</span>Orders</button><button data-m="holdings"><span>▤</span>Holdings</button><button data-m="coin"><span>◎</span>Coin</button><button data-m="funds"><span>₹</span>Funds</button>
+</nav>
+
 <script>
-const WA='https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, saw your Zerodha page. Let's talk.");
-document.querySelectorAll('#obuy,.book').forEach(b=>b.addEventListener('click',e=>{if(b.tagName==='BUTTON'){const t=document.getElementById('toast');if(t){t.hidden=false;}setTimeout(()=>window.open(WA,'_blank','noopener'),t?600:0);}}));
-const o=document.querySelector('.order');if(o){o.querySelectorAll('.otabs button').forEach(b=>b.onclick=()=>{o.querySelectorAll('.otabs button').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.side==='sell';o.classList.toggle('sell',s);document.getElementById('obuy').textContent=s?'Sell? You would miss the rally · Book a call':'Buy · Book a 15-min call';});}
-const st=document.getElementById('steps');if(st){const li=[...st.children];let i=0,eta=document.getElementById('eta');const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const tick=()=>{if(i<li.length-1){li[i].classList.add('done');i++;eta.textContent=Math.max(1,10-i*2);setTimeout(tick,rm?0:700);}};setTimeout(tick,500);}
-const cb=document.getElementById('cbody');if(cb){const A=[["who is sumahar?", "Operator. 4 years, 2.5 in the founding team of a fintech. Second hire at Rabbit Invest: set up the app with the founder, built the fund engine in 2–3 days, automated 80% of ops, made the B2B2C case. Now a PGP at Masters' Union and VP of its AI wing."], ["proof?", "₹2,000 Cr AUM on the B2B2C platform (55 distributors, 5,000 investors)\n50% → 95% data accuracy across 7 vendor APIs\n10% → 50% sales conversion\nLive AI builds: NutriSathi, BoardIQ, ShareSafe"], ["why sarvam?", "You're building AI for India. The hard part after the model is getting a business to run on it: pilots, data, SOPs, adoption. That is the work I've done, now with AI I build myself."]];let busy=0;const ask=(n)=>{if(busy)return;busy=1;const q=A[n][0],a=A[n][1];cb.innerHTML='<span class="q">&gt; '+q+'</span>\n';let k=0;const sp=document.createElement('span');cb.appendChild(sp);const cur=document.createElement('span');cur.className='cur';cb.appendChild(cur);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const step=()=>{k+=rm?a.length:3;sp.textContent=a.slice(0,k);if(k<a.length)setTimeout(step,16);else busy=0;};step();};document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>ask(+b.dataset.q));ask(0);}
-</script></body></html>
+const WA='https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, I saw your Zerodha page. Let's talk.");
+const S=[
+ {s:'MF-OPS',n:'Mutual fund operations',l:2000,u:'Cr AUM',p:'+79,900%',k:['B2C app AUM, year one|₹2.5 Cr','B2B2C platform AUM|₹2,000 Cr','Distributors|55','Investors|5,000','Live since|May 2025']},
+ {s:'DATA-QC',n:'Data quality & reconciliation',l:95,u:'% accuracy',p:'+90.0%',k:['Before|50%','After|95%','Vendor APIs|7','Distributors covered|100+','Legacy data|30+ years standardised']},
+ {s:'AUTOMATE',n:'Python · Apps Script · APIs',l:80,u:'% ops automated',p:'+80.0%',k:['Manual ops automated|80%','Marketing lead flow|automated on my own','Tools|Python, Apps Script, APIs']},
+ {s:'FUNNEL',n:'Funnel diagnostics',l:50,u:'% conversion',p:'+400%',k:['Sales conversion|10% → 50%','Myntra|15% fall in men’s wear diagnosed','Cart-to-purchase|~5% drop traced','Dashboards built|2']},
+ {s:'FOUNDERS-OFC',n:'Founder’s office work',l:2.5,u:'yrs with a founder',p:'+2.5',k:['Joined as|2nd hire','Worked with|the founder, directly','Advised on|roadmap, vendors, hiring','Promoted|Senior Associate → Lead']},
+ {s:'AI-BUILD',n:'AI products shipped',l:3,u:'live',p:'+3',k:['NutriSathi|food-label AI, live','BoardIQ|AI for investors, live','ShareSafe|Mac app, released','AI & Analytics Wing|elected VP']},
+ {s:'SQL-PY',n:'SQL · Python · Excel',l:4,u:'yrs daily use',p:'+4',k:['Myntra|3 schemas, 7–8 tables','Rabbit Invest|ingestion and QC scripts','Also|Looker, Zoho CRM, Jira, AWS']},
+ {s:'BAJA-GRIT',n:'Engineering & grit',l:8,u:'All India Rank',p:'Enduro',k:['Team Kshatriya, VIT|BAJA SAE India','Enduro|All India Rank 8','Deadlift|1st place in my weight class','B.Tech Mechanical|CGPA 8.39']},
+];
+const fmt=(v)=>v>=100?v.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}):v.toFixed(2);
+const wl=document.getElementById('wl');
+function renderWL(f=''){wl.innerHTML='';let c=0;S.forEach((x,i)=>{if(f&&!(x.s+x.n).toLowerCase().includes(f))return;c++;const r=document.createElement('div');r.className='row';r.role='listitem';r.tabIndex=0;r.dataset.i=i;
+ r.innerHTML=`<div class="sym">${x.s}<small>${x.n}</small></div><div class="chg up num">${x.p}</div><div class="ltp up num" id="l${i}">${fmt(x.l)}</div><div class="acts"><button class="b" data-a="b" aria-label="Buy ${x.s}">B</button><button class="s" data-a="s" aria-label="Sell ${x.s}">S</button><button class="d" data-a="d">Depth</button></div>`;
+ r.onclick=(e)=>{const a=e.target.dataset.a;if(a==='b')return order('buy',x);if(a==='s')return order('sell',x);openD(x,i)};
+ r.onkeydown=(e)=>{if(e.key==='b'||e.key==='B')order('buy',x);if(e.key==='s'||e.key==='S')order('sell',x);if(e.key==='Enter')openD(x,i)};wl.appendChild(r)});document.getElementById('cnt').textContent=c+' / 50'}
+renderWL();document.getElementById('q').oninput=(e)=>renderWL(e.target.value.toLowerCase().trim());
+// gentle live ticks
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm)setInterval(()=>{const i=Math.floor(Math.random()*S.length),el=document.getElementById('l'+i);if(!el)return;const base=S[i].l,v=base*(1+(Math.random()-.45)*0.004);el.textContent=fmt(v);const row=el.closest('.row');row.classList.remove('flash-up','flash-down');void row.offsetWidth;row.classList.add(v>=base?'flash-up':'flash-down')},900);
+// drawer
+const dr=document.getElementById('drawer');let cur=S[0];
+function openD(x,i){cur=x;document.getElementById('dName').textContent=x.s;document.getElementById('dSub').textContent=x.n+' · NSE';document.getElementById('dLtp').textContent=fmt(x.l)+' '+x.u;document.getElementById('dChg').innerHTML='<span class="up">'+x.p+'</span>';
+ document.getElementById('dList').innerHTML=x.k.map(t=>{const [a,b]=t.split('|');return `<li><span>${a}</span><b>${b}</b></li>`}).join('');dr.classList.add('on')}
+document.getElementById('dClose').onclick=()=>dr.classList.remove('on');
+document.getElementById('dBuy').onclick=()=>order('buy',cur);document.getElementById('dSell').onclick=()=>order('sell',cur);
+// order window
+const ow=document.getElementById('ow'),sc=document.getElementById('scrim');let side='buy';
+function order(sd,x){side=sd;ow.classList.toggle('sell',sd==='sell');document.getElementById('owT').textContent=(sd==='buy'?'Buy':'Sell')+' SUMAHAR NSE × 1 Qty';
+ document.getElementById('owS').textContent=x?('via '+x.s+' · '+x.n):"Founder's office · Business operations";
+ document.getElementById('owGo').textContent=sd==='buy'?'Buy':'Sell';document.getElementById('owGo').className='btn '+(sd==='buy'?'blue':'orange');
+ document.getElementById('owM').textContent=sd==='buy'?'Margin required: 15 minutes':'Are you sure? This stock compounds.';ow.classList.add('on');sc.classList.add('on');document.getElementById('owGo').focus()}
+function closeOW(){ow.classList.remove('on');sc.classList.remove('on')}
+document.getElementById('owX').onclick=closeOW;sc.onclick=closeOW;
+document.getElementById('owGo').onclick=()=>{closeOW();const t=document.getElementById('toast');document.getElementById('toastT').textContent=side==='buy'?'Opening WhatsApp to book a 15-min call…':'Sell rejected: insufficient reasons. Opening WhatsApp instead…';t.classList.add('on');setTimeout(()=>{window.open(WA,'_blank','noopener');setTimeout(()=>t.classList.remove('on'),2500)},900)};
+document.querySelectorAll('[data-book],[data-buy]').forEach(b=>b.onclick=()=>order('buy'));
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeOW();dr.classList.remove('on')}});
+// views
+const views=['dash','orders','holdings','positions','funds','coin'];
+function show(v){views.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));document.querySelectorAll('nav.top button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ document.querySelectorAll('.mbar button').forEach(b=>b.classList.toggle('on',b.dataset.m===v));document.getElementById('aside').classList.remove('on');document.getElementById('main').classList.remove('off');document.getElementById('main').scrollTop=0;scrollTo(0,0)}
+document.querySelectorAll('nav.top button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll('.mbar button').forEach(b=>b.onclick=()=>{if(b.dataset.m==='wl'){document.getElementById('aside').classList.add('on');document.getElementById('main').classList.add('off');document.querySelectorAll('.mbar button').forEach(x=>x.classList.toggle('on',x===b));}else show(b.dataset.m)});
+// orders
+const O=[['Jan 2022','BUY','DATA · MYNTRA','Data analyst intern, final semester: funnel diagnostics'],['Jul 2022','BUY','WIPRO','Project engineer: cross-functional delivery'],['Jan 2024','SELL','CORPORATE-IT','Left a stable job for a week-old fintech'],['Jan 2024','BUY','RABBIT-INVEST','Joined as the 2nd hire, working with the founder'],['2024','BUY','FUND-ENGINE','Built the recommendation engine in 2–3 days'],['2024','BUY','AUTOMATE','Automated 80% of manual operations'],['May 2025','SELL','B2C','The model I proposed we move away from'],['May 2025','BUY','B2B2C','The pivot I made the case for: live, then ₹2,000 Cr AUM'],['2025','BUY','LEAD-OPS','Promoted to Lead, Operations & Automation'],['Jun 2026','BUY','MASTERS-UNION','PGP-TBM, merit scholarship ₹6.3 lakh; VP, AI Wing']];
+document.getElementById('orders').innerHTML=O.slice().reverse().map(o=>`<tr><td>${o[0]}</td><td><span class="tag ${o[1]==='BUY'?'buy':'sell'}">${o[1]}</span></td><td>${o[2]}</td><td class="hide-m" style="text-align:left;color:#666">${o[3]}</td><td><span class="tag ok">COMPLETE</span></td></tr>`).join('');
+document.querySelectorAll('#orders tr').forEach((tr,i)=>tr.onclick=()=>{const o=O.slice().reverse()[i];openD({s:o[2],n:o[0],l:0,u:'',p:o[1],k:['Decision|'+o[1]+' '+o[2],'Why|'+o[3],'Status|Complete']})});
+document.querySelectorAll('#orders tr').forEach(tr=>{});
+// holdings
+const H=[['RABBIT-INVEST','2024','₹2,000 Cr','B2B2C platform AUM, 55 distributors',null],['BOARDIQ','2026','Live','AI for investors that shows its working','https://investment-analysis-engine.onrender.com'],['NUTRISATHI','2026','Live','AI that reads food labels','https://nutrisathi.app'],['SHARESAFE','2026','Released','Mac app: safe screen-share in one key','https://sumaharpelluri2027-tech.github.io/sharesafe/'],['DECCO','2026','100 orders','Our D2C brand, sold at our own stall','https://decco-store.lovable.app'],['AI-WING','2026','4 shortlisted','Case Union 4.0 problem statements I led','https://ai-analytics-club-mu.onrender.com/']];
+document.getElementById('holdings').innerHTML=H.map(h=>`<tr data-h="${h[4]||''}"><td>${h[0]}</td><td class="hide-m">${h[1]}</td><td class="up">${h[2]}</td><td style="color:#666">${h[3]}${h[4]?' ↗':''}</td></tr>`).join('');
+document.querySelectorAll('#holdings tr').forEach(tr=>tr.onclick=()=>{if(tr.dataset.h)window.open(tr.dataset.h,'_blank','noopener');else show('coin')});
+// coin allocation
+const R=[[['Debt',60,'#4184f3'],['Hybrid',25,'#9c27b0'],['Large cap',15,'#4caf50']],[['Large cap',40,'#4caf50'],['Flexi cap',25,'#ff9800'],['Hybrid',20,'#9c27b0'],['Debt',15,'#4184f3']],[['Mid & small cap',45,'#ff5722'],['Flexi cap',30,'#ff9800'],['Large cap',25,'#4caf50']]];
+function alloc(i){document.getElementById('alloc').innerHTML=R[i].map(r=>`<i style="width:${r[1]}%;background:${r[2]}"></i>`).join('');document.getElementById('legend').innerHTML=R[i].map(r=>`<span style="--c:${r[2]}">${r[0]} ${r[1]}%</span>`).join('');document.querySelectorAll('.risk button').forEach(b=>b.classList.toggle('on',+b.dataset.r===i))}
+document.querySelectorAll('.risk button').forEach(b=>b.onclick=()=>alloc(+b.dataset.r));alloc(1);
+// career candles
+(function(){const svg=document.getElementById('svg'),tip=document.getElementById('tip'),W=960,H=280,P=[18,28];
+ const phases=[['Myntra',6,20,26,'Data analyst intern: funnel diagnostics'],['Wipro',18,26,30,'Project engineer: delivery and documentation'],['Rabbit Invest',12,30,92,'2nd hire: MVP, fund engine, automation'],['B2B2C',4,92,220,'The case I made went live. Platform to ₹2,000 Cr AUM'],['Lead',8,220,232,'Promoted to Lead, team of two'],['Masters’ Union',6,232,246,'PGP-TBM, AI Wing VP, 3 AI builds']];
+ let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const C=[];phases.forEach(ph=>{for(let k=0;k<ph[1];k++){const t=ph[1]>1?k/(ph[1]-1):1,mid=ph[2]+(ph[3]-ph[2])*t,o=mid-(ph[3]-ph[2])/ph[1]*0.6+(rnd()-.5)*4,c=mid+(rnd()-.4)*4;C.push({o,c,h:Math.max(o,c)+2+rnd()*5,l:Math.min(o,c)-2-rnd()*5,ph})}});
+ const max=260,min=0,cw=(W-40)/C.length,y=v=>H-P[1]-(v-min)/(max-min)*(H-P[0]-P[1]);let s='';
+ for(let g=0;g<=4;g++){const yy=P[0]+g*(H-P[0]-P[1])/4;s+=`<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="#f1f1f1"/>`}
+ let x0=20,lastPh=null;C.forEach((c,i)=>{const x=20+i*cw+cw/2,upc=c.c>=c.o,col=upc?'#4caf50':'#e25f5b';
+  if(c.ph!==lastPh){s+=`<line x1="${x-cw/2}" x2="${x-cw/2}" y1="${P[0]}" y2="${H-P[1]}" stroke="#e8e8e8" stroke-dasharray="3 4"/><text x="${x-cw/2+4}" y="${H-8}" font-size="11" fill="#9b9b9b">${c.ph[0]}</text>`;lastPh=c.ph}
+  s+=`<g class="cd" data-i="${i}"><rect x="${x-cw/2}" y="0" width="${cw}" height="${H}" fill="transparent"/><line x1="${x}" x2="${x}" y1="${y(c.h)}" y2="${y(c.l)}" stroke="${col}"/><rect x="${x-cw*0.32}" y="${y(Math.max(c.o,c.c))}" width="${cw*0.64}" height="${Math.max(1.5,Math.abs(y(c.o)-y(c.c)))}" fill="${col}"/></g>`});
+ const bi=phases[0][1]+phases[1][1]+phases[2][1]+2,bx=20+bi*cw;s+=`<g><line x1="${bx}" x2="${bx+70}" y1="${y(160)}" y2="${y(200)}" stroke="#4184f3"/><rect x="${bx+70}" y="${y(214)}" width="150" height="24" rx="3" fill="#4184f3"/><text x="${bx+78}" y="${y(214)+16}" font-size="12" fill="#fff">Breakout: B2B2C live</text></g>`;
+ const lx=20+C.length*cw;s+=`<line x1="${lx-cw/2}" x2="${W-6}" y1="${y(246)}" y2="${y(258)}" stroke="#ff5722" stroke-dasharray="5 4"/><text x="${W-70}" y="${y(258)-6}" font-size="11" fill="#ff5722">Zerodha?</text>`;
+ svg.innerHTML=s;
+ svg.querySelectorAll('.cd').forEach(g=>{g.onmousemove=(e)=>{const c=C[+g.dataset.i],r=svg.getBoundingClientRect(),b=document.getElementById('chart').getBoundingClientRect();tip.style.display='block';tip.innerHTML=`<b>${c.ph[0]}</b><br>${c.ph[4]}`;tip.style.left=Math.min(e.clientX-b.left+12,b.width-240)+'px';tip.style.top=(e.clientY-b.top-10)+'px'};g.onmouseleave=()=>tip.style.display='none';g.onclick=g.onmousemove});
+})();
+</script>
+</body>
+</html>

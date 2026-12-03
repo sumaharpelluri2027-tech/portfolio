@@ -614,9 +614,9 @@ export function createArena(opts: { container: HTMLElement; createBuggy: () => B
       g.add(road(mark(60) + 30, outer, () => 0, () => 0, pbr("asphalt", 0x4a4860, 0.3, 0.15), LAND, 6));
       for (let p = 10; p <= 60; p += 10) {
         const z = mark(p), target = p === 50, col = target ? 0x2bff88 : 0x3ad0ff, gm = std(col, 0.4, 0, { emissive: col, emissiveIntensity: target ? 1.3 : 0.7 }), sw = target ? 0.35 : 0.16;
-        for (const sx of [-1, 1]) { const post = new THREE.Mesh(new THREE.BoxGeometry(sw, target ? 7 : 4.5, sw), gm); post.position.set(sx * (outer + 0.3), target ? 3.5 : 2.25, z); g.add(post); }
-        const bar = new THREE.Mesh(new THREE.BoxGeometry(outer * 2 + 0.6, sw, sw), gm); bar.position.set(0, target ? 7 : 4.5, z); g.add(bar);
-        const lb = label(target ? "TARGET 50%" : `${p}%`, target ? "#2bff88" : "#3ad0ff", "#04101a", target ? 1.4 : 0.9); lb.position.set(0, target ? 8.4 : 5.5, z); g.add(lb);
+        for (const sx of [-1, 1]) { const post = new THREE.Mesh(new THREE.BoxGeometry(sw, target ? 9 : 4.5, sw), gm); post.position.set(sx * (outer + 0.3), target ? 4.5 : 2.25, z); g.add(post); }
+        if (target) { const bar = new THREE.Mesh(new THREE.BoxGeometry(outer * 2 + 0.6, sw, sw), gm); bar.position.set(0, 9, z); g.add(bar); }
+        for (const sx of target ? [0] : [-1, 1]) { const lb = label(target ? "TARGET 50%" : `${p}%`, target ? "#2bff88" : "#3ad0ff", "#04101a", target ? 1.4 : 0.9); lb.position.set(sx * (outer + 0.3), target ? 10.2 : 5.2, z); g.add(lb); }
         const line = new THREE.Mesh(new THREE.PlaneGeometry(outer * 2, 0.25), gm); line.rotation.x = -Math.PI / 2; line.position.set(0, 0.06, z); g.add(line);
       }
     }
@@ -696,7 +696,7 @@ export function createArena(opts: { container: HTMLElement; createBuggy: () => B
         const pads = [GATE + 8, GATE + 18, GATE + 28], names = ["FOLLOW UP FAST", "SALES DASHBOARD", "AUTO LEAD FLOW"];
         pads.forEach((z, j) => {
           if (o.id === "leak") { const pad = new THREE.Mesh(new THREE.BoxGeometry(laneW - 2, 0.1, 2.6), std(0xff7043, 0.3, 0, { emissive: 0xff7043, emissiveIntensity: 1.1 })); pad.position.set(x0, 0.08, z); extras.add(pad);
-            const lb = label(names[j], "#ff7043", "#14110e", 0.42); lb.position.set(x0, 1.7, z + 1.2); extras.add(lb); }
+            const lb = label(names[j], "#ff7043", "#14110e", 0.42); lb.position.set(x0 + Math.sign(x0 || 1) * (laneW / 2 + 0.2), 2.2, z); extras.add(lb); }
           else { const scr = canvasTex(256, 160, (c2) => { c2.fillStyle = "#ff5fb0"; c2.fillRect(0, 0, 256, 160); c2.fillStyle = "#fff"; c2.font = `56px ${STENCIL}`; c2.textAlign = "center"; c2.fillText("BUY NOW!", 128, 80); c2.font = `24px ${MONO}`; c2.fillText("more leads, same leak", 128, 124); });
             const b = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.8), std(0xffffff, 0.5, 0, { map: scr, emissive: 0xffffff, emissiveMap: scr, emissiveIntensity: 1.1 })); b.position.set(x0 + Math.sign(x0) * (laneW / 2 + 1.6), 3.4, z); b.rotation.y = Math.PI - Math.sign(x0) * 0.6; extras.add(b); }
         });
@@ -726,8 +726,8 @@ export function createArena(opts: { container: HTMLElement; createBuggy: () => B
           const bar = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.9, 0.5), std(0xffffff, 0.5, 0.1, { map: hz })); bar.position.y = 0.8; ob.add(bar);
           for (const [cx, cy] of [[-0.8, 0.5], [0.8, 0.5], [0, 1.4]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.95, 0.95), pbr("dirt", 0xd0a070, 0.9)); b.position.set(cx, cy, 0.8); ob.add(b); }
           const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), std(0xff3020, 0.3, 0, { emissive: 0xff2010, emissiveIntensity: 3 })); lamp.position.set(0, 1.5, 0); ob.add(lamp);
-          ob.traverse((x) => { (x as THREE.Mesh).castShadow = true; }); extras.add(ob);
-          return { z, x: x0 + sub[j], ob, y: 18, vy: 0, state: "wait" as "wait" | "drop" | "on" | "fixing" | "gone" | "routed" };
+          ob.traverse((x) => { (x as THREE.Mesh).castShadow = true; }); ob.visible = false; extras.add(ob);
+          return { z, x: x0 + sub[j], ob, y: 14, vy: 0, state: "wait" as "wait" | "drop" | "on" | "fixing" | "gone" | "routed" };
         });
         // lane lighting tells the story: red strobes for firefighting, green guide lights once the SOP is in
         const strip = (col: number) => { const ms: THREE.MeshStandardMaterial[] = []; for (const sx of [-1, 1]) for (let z = GATE + 2; z < END; z += 3) { const m = std(col, 0.4, 0, { emissive: col, emissiveIntensity: 0 }); ms.push(m); const b = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 1.4), m); b.position.set(x0 + sx * (laneW / 2 - 0.35), 0.08, z); extras.add(b); } return ms; };
@@ -737,16 +737,18 @@ export function createArena(opts: { container: HTMLElement; createBuggy: () => B
         ln.tick = (dt, c, l) => {
           if (goT < 0) return;
           for (const p of probs) {
-            if (p.state === "wait" && c.z > p.z - 16) p.state = "drop";
+            if (p.state === "wait" && c.z > p.z - 24) { p.state = "drop"; p.ob.visible = true; }
             if (p.state === "drop") { p.vy -= 40 * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.state = "on"; if (l.me) shake = Math.max(shake, 0.1); } p.ob.position.y = p.y; }
-            if ((p.state === "on" || p.state === "drop") && Math.abs(p.z - 1.2 - c.z) < 1.1 && Math.abs(p.x - c.x) < 2.0) {
-              p.state = "fixing"; c.z = p.z - 2.4; c.v = 0; l.st.fixed++; l.st.fixing = 1;
+            const ahead = (p.state === "on" || p.state === "drop") && Math.abs(p.x - c.x) < 2.0 && c.z < p.z - 2.3;
+            if (ahead && c.z > p.z - 9) c.cap = Math.max(1.2, (p.z - 2.4 - c.z) * 2.4); // ease up to it, never through it
+            if ((p.state === "on" || p.state === "drop") && c.z >= p.z - 2.7 && c.z < p.z + 0.5 && Math.abs(p.x - c.x) < 2.0) {
+              p.state = "fixing"; c.z = Math.min(c.z, p.z - 2.4); c.v = 0; l.st.fixed++; l.st.fixing = 1;
               c.stopT = o.id === "auto" && !l.st.sop ? 1.0 : 0.75;
               if (o.id === "auto" && !l.st.sop) { l.st.sop = 1; pop("sop", "SOP WRITTEN · THE SYSTEM TAKES THE WHEEL", "#ffca28", l); if (l.me) { hooks?.onScore({ auto: true }); if (!auto) { auto = true; hooks?.onAuto?.(true); } } }
               else pop("fix" + p.z, "FIXING BY HAND", "#ef5350", l);
               if (l.me) hooks?.onScore({ orders: l.st.fixed });
             } else if (p.state === "on" && c.z > p.z + 1.5) { p.state = "routed"; l.st.routed++; pop("r" + p.z, l.st.sop ? "AUTO-ROUTED" : "DODGED", "#ffca28", l); if (l.me) hooks?.onScore({ dodged: l.st.routed }); }
-            if (p.state === "fixing") { p.ob.rotation.z = Math.sin(t * 40) * 0.05; if (c.stopT <= 0) { p.state = "gone"; p.ob.visible = false; c.v = Math.max(c.v, 7); } }
+            if (p.state === "fixing") { p.ob.rotation.z = Math.sin(t * 40) * 0.05; if (c.stopT <= 0) { p.state = "gone"; p.ob.visible = false; c.cap = 99; c.v = Math.max(c.v, 7); } }
           }
           if (o.id === "fire") { lights.forEach((m, j) => { m.emissiveIntensity = c.stopT > 0 ? (Math.sin(t * 16 + j) > 0 ? 3 : 0.2) : 0.15; }); }
           else lights.forEach((m, j) => { m.emissiveIntensity = l.st.sop ? 1.2 + Math.sin(t * 6 - j * 0.5) * 0.8 : 0.1; });
@@ -913,7 +915,7 @@ export function createArena(opts: { container: HTMLElement; createBuggy: () => B
   function landPuff() { for (let k = 0; k < 18; k++) emit(car.x + (Math.random() - 0.5) * 2, car.y + 0.2, car.z + (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 6, 2 + Math.random() * 3, (Math.random() - 0.5) * 6, course!.dust); }
 
   /* --- camera --- */
-  let shake = 0, camSideS = 0, view: "chase" | "driver" | "wide" = "chase";
+  let shake = 0, camSideS = 0, airS = 0, camY = 0; const camOff = new THREE.Vector3(0, 2, -5); let view: "chase" | "driver" | "wide" = "chase";
   function updateCamera(dt: number) {
     const fx = Math.sin(car.yaw), fz = Math.cos(car.yaw);
     if (mode === "preview") {
@@ -924,14 +926,18 @@ export function createArena(opts: { container: HTMLElement; createBuggy: () => B
       camera.position.copy(camPos);
     } else {
       introT += dt;
-      const dec = mode === "decide" ? 1 : 0, wide = mode === "run" && view === "wide" ? 1 : 0, air = car.air ? 1 : 0;
-      const back = (view === "chase" && !dec ? 4.4 : 5.6) + air * 2.5 + clamp(car.v / 18, 0, 1) * 0.8 + dec * 3 + wide * 1.8, up = (view === "chase" && !dec ? 1.75 : 2.3) + air * 1.8 + dec * 1.4 + wide * 1.3;
+      const dec = mode === "decide" ? 1 : 0, wide = mode === "run" && view === "wide" ? 1 : 0; airS += ((car.air ? 1 : 0) - airS) * damp(car.air ? 3 : 1.6, dt); const air = airS;
+      const back = (view === "chase" && !dec ? 4.4 : 5.6) + air * 2.5 + clamp(car.v / 18, 0, 1) * 0.8 + dec * 3 + wide * 1.8, up = (view === "chase" && !dec ? 1.75 : 2.3) + air * 1.8 + dec * 1.4 + wide * 1.3 - air * 0.6;
       const run = wide;
       const side = course?.camSide?.(car) ?? 0; camSideS += (side - camSideS) * damp(1.5, dt);
       const want = new THREE.Vector3(car.x - fx * back + camSideS, car.y + up + Math.abs(camSideS) * 0.25, car.z - fz * back + Math.abs(camSideS) * 0.35);
-      const wantLook = new THREE.Vector3(car.x * (1 - run * 0.35) + fx * (6 + dec * 8), car.y + 1.1 + dec * 2.4, car.z + fz * (6 + dec * 8));
+      const wantLook = new THREE.Vector3(car.x * (1 - run * 0.35) + fx * (6 + dec * 8 - air * 3), car.y + 1.1 + dec * 2.4 - air * 0.6, car.z + fz * (6 + dec * 8 - air * 3));
       const k = introT < 1.6 ? damp(2, dt) : damp(4.5, dt);
-      camPos.lerp(want, k); camLook.lerp(wantLook, damp(6, dt));
+      camY += (car.y - camY) * damp(car.air ? 5 : 9, dt); // smooth the ride height so bumps don't shake the view
+      const anchor = new THREE.Vector3(car.x, camY, car.z), real = new THREE.Vector3(car.x, car.y, car.z);
+      if (mode === "run") { camOff.lerp(want.clone().sub(real), k); camPos.copy(anchor).add(camOff); }
+      else { camPos.lerp(want, k); camOff.copy(camPos).sub(real); }
+      camLook.lerp(anchor.clone().add(wantLook.clone().sub(real)), mode === "run" ? damp(14, dt) : damp(6, dt));
       camera.position.copy(camPos);
       if (view === "driver" && mode === "run") {
         // in the seat: just behind the helmet, looking down the road through the roll cage

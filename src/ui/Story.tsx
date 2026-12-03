@@ -10,10 +10,10 @@ import * as voice from "../narrate";
  */
 export const CHAPTERS: { tag: string; title: string; line: string; img: string; logo?: string; stat?: [string, string] }[] = [
   { tag: "HELLO", title: "I'm Sumahar.", line: "Hi, I'm Sumahar. I make businesses run better.", img: "me/cover.webp" },
-  { tag: "VIT · → 2022", title: "The engineer", line: "Mechanical engineer from VIT. Our BAJA buggy ranked eighth in India.", img: "me/studio-smile.webp", logo: "vit", stat: ["AIR 8", "BAJA SAE India"] },
+  { tag: "VIT · → 2022", title: "The engineer", line: "Mechanical engineer from VIT. Our BAJA buggy ranked eighth in India.", img: "img/baja-team.webp", logo: "vit", stat: ["AIR 8", "BAJA SAE India"] },
   { tag: "MYNTRA · 2022", title: "The analyst", line: "Then Myntra. My funnel analysis reached a CEO-level budget call.", img: "me/desk-night.webp", logo: "myntra", stat: ["CEO-level", "budget call"] },
   { tag: "WIPRO · 2022–24", title: "The client side", line: "At Wipro, I rebuilt CRM reporting for over a hundred accounts.", img: "me/desk-night.webp", logo: "wipro", stat: ["+40%", "pipeline visibility"] },
-  { tag: "RABBIT INVEST · 2024–26", title: "The operator", line: "At Rabbit Invest, I built ops from zero and made the case for B2B2C. The platform grew to two thousand crore in assets.", img: "me/clean.webp", logo: "rabbit-invest", stat: ["₹2,000 Cr", "AUM on the B2B2C platform"] },
+  { tag: "RABBIT INVEST · 2024–26", title: "The operator", line: "At Rabbit Invest, I built ops from zero and made the case for B2B2C. The platform grew to two thousand crore in assets.", img: "img/rabbit-team.webp", logo: "rabbit-invest", stat: ["₹2,000 Cr", "AUM on the B2B2C platform"] },
   { tag: "MASTERS' UNION · NOW", title: "The builder", line: "Now at Masters' Union: shipping AI products, and leading the AI Wing.", img: "img/aiaw-team.webp", logo: "masters-union", stat: ["4", "live AI builds"] },
   { tag: "YOUR TURN", title: "Look around, or drive.", line: "This garage is my career. Look around, or take it for a drive.", img: "me/cover.webp" },
 ];

@@ -44,7 +44,11 @@ export function Education() {
             <div key={l} className="rounded-lg bg-white/[.04] p-3 text-center"><div className="font-stencil text-[22px] text-hazard">{b}</div><div className="text-[11.5px] text-paper/60">{l}</div></div>
           ))}
         </div>
-        <p className="text-[12px] text-paper/40">{EDU.length} institutions · photos from VIT and work coming soon</p>
+        <div className="grid grid-cols-2 gap-2">
+          {([["img/vit-convocation.webp", "VIT convocation, August 2022"], ["img/baja-team.webp", "Team Kshatriya, VIT's BAJA team"]] as const).map(([s, c]) => (
+            <figure key={s} className="overflow-hidden rounded-lg border border-white/10"><img src={A(s)} alt={c} loading="lazy" className="h-28 w-full object-cover sm:h-36" /><figcaption className="px-2 py-1.5 text-[11.5px] text-paper/60">{c}</figcaption></figure>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -54,7 +58,7 @@ export function CoCurriculars({ onProjects }: { onProjects: () => void }) {
   const items: { e: string; t: string; d: string; img?: string; href?: string }[] = [
     { e: "🧠", t: "VP, AI & Analytics Wing", d: "Elected to lead the Wing at Masters' Union: events, recruitment, and four problem statements shortlisted for Case Union 4.0.", img: "img/aiaw-team.webp", href: LINKS.wing },
     { e: "🛍️", t: "Decco Store", d: "Our team's D2C brand: ₹3 lakh in 30 days, including a physical stall I ran.", img: "img/decco-stall.webp", href: LINKS.decco },
-    { e: "🏁", t: "BAJA SAE India", d: "All India Rank 8 with VIT's team. I designed the hybrid braking system.", },
+    { e: "🏁", t: "BAJA SAE India · Team Kshatriya", d: "All India Rank 8 in Enduro with VIT's team. I designed the hybrid braking system.", img: "img/baja-team.webp" },
     { e: "📈", t: "Case competitions", d: "The Ken's Great Rewiring (Round 2), Vantage 2026, Gambit 2026, plus one-day challenges." },
     { e: "🏋️", t: "Powerlifting", d: "First place in deadlift in my weight category." },
     { e: "🎬", t: "The campaign film", d: "An AI-made film for my Wing election campaign.", href: LINKS.film },

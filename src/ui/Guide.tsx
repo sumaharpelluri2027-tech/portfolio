@@ -160,7 +160,7 @@ export function QuickView({ onTour, onProjects, onJourney, onDrive, onClose, onS
           </ol>
         </button>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-          {([["50→95%", "data accuracy"], ["80%", "manual ops automated"], ["5×", "sales conversion"]] as const).map(([b, l]) => (
+          {([["₹2,000 Cr", "AUM on the B2B2C platform"], ["50→95%", "data accuracy"], ["5×", "sales conversion"]] as const).map(([b, l]) => (
             <div key={l} className="rounded-lg bg-white/[.04] px-2 py-2"><div className="font-stencil text-[22px] leading-none text-hazard">{b}</div><div className="mt-1 text-[11.5px] leading-tight text-paper/60">{l}</div></div>
           ))}
         </div>

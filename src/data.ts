@@ -50,6 +50,7 @@ export const PRODUCTS: Product[] = [
   { name: "AI & Analytics Wing", tag: "Community platform", status: "Live", live: true, img: "img/aiaw-site.webp", href: LINKS.wing, cta: "Visit the site", d: "The Wing's public home: an editorial story, a decision game and the team network with custom Canvas visuals. 14 versions, designed and built by me." },
   { name: "Decco Store", tag: "D2C commerce", status: "₹3L in 30 days", live: true, img: "img/decco-shot.webp", href: LINKS.decco, cta: "Visit the store", d: "A vintage-inspired home brand. I picked the products, set prices, built the store and campaigns, then sold in person at our stall." },
   { name: "FitGenie AI", tag: "AI health", status: "Live", live: true, img: "img/fitgenie.webp", href: "https://fitgenie-ai-buddy.lovable.app", cta: "Try it", d: "Personalised nutrition and workout plans, progress tracking and fitness discovery in one loop." },
+  { name: "ShareSafe", tag: "Mac app", status: "Live", live: true, img: "img/sharesafe.webp", href: "https://sumaharpelluri2027-tech.github.io/sharesafe/", cta: "See it", d: "Makes a Mac safe to screen-share in one keypress: Do Not Disturb on, chat apps hidden, desktop clean." },
   { name: "Smart Shopper AI", tag: "Commerce intelligence", status: "Live", live: true, img: "img/shopper.webp", href: "https://shopper-smartly.lovable.app", cta: "Try it", d: "Compares price, seller trust, card offers and delivery speed across e-commerce and quick commerce." },
 ];
 
@@ -88,6 +89,9 @@ export const EDU = [
 ];
 
 export const GALLERY = [
+  ["img/rabbit-team.webp", "Rabbit Invest, a team huddle"],
+  ["img/baja-team.webp", "Team Kshatriya, VIT's BAJA team"],
+  ["img/vit-convocation.webp", "VIT convocation, 2022"],
   ["img/aiaw-event.webp", "Wing internal event, a full room"],
   ["img/aiaw-team.webp", "The Wing's core team"],
   ["img/decco-stall.webp", "Running the Decco stall"],

@@ -653,13 +653,13 @@ export function createArena(opts: { container: HTMLElement; createBuggy: () => B
     // billboards: the work behind this vertical
     const B = side + 6;
     if (k === "road") {
-      billboard(g, B, 0, GATE + 6, -2.25, "cover", "rabbit-invest", "B2C → B2B2C", "The pivot I proposed|and modelled at Rabbit Invest", "#4fc3f7");
+      billboard(g, B, 0, GATE + 6, -2.25, "img/rabbit-team.webp", "rabbit-invest", "B2C → B2B2C", "The pivot I proposed|now ₹2,000 Cr AUM", "#4fc3f7");
       billboard(g, -B, 0, GATE + 62, 2.25, "studio-smile", "masters-union", "THINK LIKE A FOUNDER", "PGP-TBM, Masters' Union|VP, AI & Analytics Wing", "#f2b705");
     } else if (k === "funnel") {
       billboard(g, B, 0, GATE + 8, -2.25, "cover", "rabbit-invest", "10% → 50%", "Lead conversion|I found and fixed the leak", "#ff7043", 1.1);
       billboard(g, B, 0, mark(45), -2.25, "img/decco-stall.webp", "#SALES · DECCO STORE", "₹3L IN 30 DAYS", "Our D2C brand: I sold|at the stall, ran the store", "#ff8a65", 1.1);
     } else if (k === "orders") {
-      billboard(g, B + 3, 7.9, GATE + 6, -2.25, "clean", "rabbit-invest", "80% AUTOMATED", "Ops built from zero|Senior Associate → Lead", "#f2b705");
+      billboard(g, B + 3, 7.9, GATE + 6, -2.25, "img/rabbit-team.webp", "rabbit-invest", "80% AUTOMATED", "Ops built from zero|Senior Associate → Lead", "#f2b705");
       billboard(g, -B - 3, 7.9, GATE + 28, 2.25, "studio-smile", "wipro", "100+ ACCOUNTS", "CRM reporting rebuilt|+40% pipeline visibility", "#3ad0ff");
     } else {
       billboard(g, B, 0, GATE + 6, -2.25, "cover", "rabbit-invest", "₹2.5 CR AUM", "Year one, investing app|fund engine in 2–3 days", "#66bb6a");

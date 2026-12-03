@@ -20,7 +20,7 @@ One list for everything the site can use. Tick items off as you send them. Each 
 | [ ] | `btech/vit-campus` | You at VIT / graduation | Education sheet | Any |
 | [ ] | `work/myntra` | Myntra office or badge photo | Story Myntra chapter, Marketing billboard | Landscape |
 | [ ] | `work/wipro` | Wipro office / team | Story Wipro chapter, Ops billboard | Landscape |
-| [ ] | `work/rabbit-invest` | Rabbit Invest team / founder / office | Story Rabbit chapter, Strategy & Finance billboards | Landscape |
+| [x] | `work/rabbit-invest` (saved as img/rabbit-team.webp) | Rabbit Invest team / founder / office | Story Rabbit chapter, Strategy & Finance billboards | Landscape |
 | [ ] | `mu/wing-event` | AI & Analytics Wing event, you on stage | Co-curriculars, Ops billboard | Landscape |
 | [ ] | `mu/decco-stall` | You at the Decco stall (sales) | Marketing & sales billboard | Landscape |
 | [ ] | `mu/case-comp` | The Ken / Vantage / Gambit team or stage | Strategy billboard, achievements | Landscape |

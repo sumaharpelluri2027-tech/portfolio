@@ -7,6 +7,13 @@ import { A } from "./data";
 export const RECORDED = new Set<string>(["story-1", "story-2", "story-3", "story-4", "story-5", "story-6", "story-7", "tour-1a", "tour-1b", "tour-1c", "tour-2a", "tour-2b", "tour-3a", "tour-3b", "tour-4a", "tour-4b", "tour-5a", "tour-5b", "tour-6a", "tour-6b", "tour-7a", "tour-7b"]);
 
 let audio: HTMLAudioElement | null = null;
+// one player for every clip: phones only allow sound from an element that was first started by a tap
+let player: HTMLAudioElement | null = null;
+const getPlayer = () => { if (!player && typeof Audio !== "undefined") { player = new Audio(); player.preload = "auto"; } return player; };
+if (typeof window !== "undefined") {
+  const unlock = () => { const p = getPlayer(); if (!p) return; p.muted = true; p.src = A("voice/story-1.mp3"); p.play().then(() => { if (p.muted) { p.pause(); p.currentTime = 0; p.muted = false; } }).catch(() => { p.muted = false; }); window.removeEventListener("pointerdown", unlock, true); window.removeEventListener("keydown", unlock, true); };
+  window.addEventListener("pointerdown", unlock, true); window.addEventListener("keydown", unlock, true);
+}
 let muted = false; // the garage narrates; the game mutes itself while you drive
 let token = 0;
 let run = 0;
@@ -23,7 +30,7 @@ function pickVoice(): SpeechSynthesisVoice | null {
 }
 if (typeof window !== "undefined") window.speechSynthesis?.addEventListener?.("voiceschanged", () => {});
 
-export function stop() { token++; run++; try { window.speechSynthesis?.cancel(); } catch { /* ignore */ } if (audio) { audio.pause(); audio = null; } caption(null); }
+export function stop() { token++; run++; try { window.speechSynthesis?.cancel(); } catch { /* ignore */ } if (audio) { audio.pause(); audio.onended = null; audio.onerror = null; audio = null; } caption(null); }
 export function setMuted(v: boolean) { muted = v; if (v) { try { window.speechSynthesis?.cancel(); } catch { /* ignore */ } audio?.pause(); } }
 export const isMuted = () => muted;
 
@@ -41,7 +48,8 @@ export function say(text: string, key?: string): Promise<void> {
     if (muted) { window.clearTimeout(fallback); window.setTimeout(finish, readMs); return; }
     if (key && RECORDED.has(key)) {
       window.clearTimeout(fallback); const guard = window.setTimeout(finish, 20000);
-      audio = new Audio(A(`voice/${key}.mp3`)); audio.preload = "auto"; audio.onended = () => { window.clearTimeout(guard); window.setTimeout(finish, 250); }; audio.onerror = () => { window.clearTimeout(guard); window.setTimeout(finish, readMs); };
+      try { window.speechSynthesis?.cancel(); } catch { /* ignore */ }
+      audio = getPlayer() ?? new Audio(); audio.muted = false; audio.src = A(`voice/${key}.mp3`); audio.onended = () => { window.clearTimeout(guard); window.setTimeout(finish, 250); }; audio.onerror = () => { window.clearTimeout(guard); window.setTimeout(finish, readMs); };
       audio.play().catch(() => window.setTimeout(finish, readMs)); return;
     }
     const synth = window.speechSynthesis;

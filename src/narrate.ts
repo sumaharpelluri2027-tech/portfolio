@@ -4,7 +4,7 @@
  */
 import { A } from "./data";
 
-export const RECORDED = new Set<string>([]);
+export const RECORDED = new Set<string>(["story-1", "story-2", "story-3", "story-4", "story-5", "story-6", "story-7", "tour-1a", "tour-1b", "tour-1c", "tour-2a", "tour-2b", "tour-3a", "tour-3b", "tour-4a", "tour-4b", "tour-5a", "tour-5b", "tour-6a", "tour-6b", "tour-7a", "tour-7b"]);
 
 let audio: HTMLAudioElement | null = null;
 let muted = false; // the garage narrates; the game mutes itself while you drive
@@ -40,7 +40,8 @@ export function say(text: string, key?: string): Promise<void> {
     const end = () => { window.clearTimeout(fallback); window.setTimeout(finish, Math.max(250, readMs * 0.6 - (Date.now() - t0))); };
     if (muted) { window.clearTimeout(fallback); window.setTimeout(finish, readMs); return; }
     if (key && RECORDED.has(key)) {
-      audio = new Audio(A(`voice/${key}.mp3`)); audio.onended = end; audio.onerror = () => window.setTimeout(finish, readMs);
+      window.clearTimeout(fallback); const guard = window.setTimeout(finish, 20000);
+      audio = new Audio(A(`voice/${key}.mp3`)); audio.preload = "auto"; audio.onended = () => { window.clearTimeout(guard); window.setTimeout(finish, 250); }; audio.onerror = () => { window.clearTimeout(guard); window.setTimeout(finish, readMs); };
       audio.play().catch(() => window.setTimeout(finish, readMs)); return;
     }
     const synth = window.speechSynthesis;

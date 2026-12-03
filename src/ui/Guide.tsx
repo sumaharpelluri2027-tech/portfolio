@@ -20,9 +20,9 @@ export const TOUR: TourStep[] = [
   { target: "trophies", title: "🏆 Achievements", stat: "AIR 8", statLabel: "BAJA SAE India", lines: [
     { key: "tour-4a", text: "BAJA: All India Rank 8." }, { key: "tour-4b", text: "Case rounds, and a deadlift first place." }] },
   { target: "crew", title: "🎯 Co-curriculars", lines: [
-    { key: "tour-5a", text: "I lead the AI and Analytics Wing." }, { key: "tour-5b", text: "I also sold for our D2C brand, Decco." }] },
+    { key: "tour-5a", text: "I lead the AI and Analytics Wing." }, { key: "tour-5b", text: "I also sold for our D2C brand, Decco Store." }] },
   { target: "laptop", title: "✉️ Contact", lines: [
-    { key: "tour-6a", text: "My CV, email and WhatsApp are here." }, { key: "tour-6b", text: "Or just ask me anything." }] },
+    { key: "tour-6a", text: "And my CV, email and WhatsApp are here." }, { key: "tour-6b", text: "Or just ask me anything." }] },
   { target: null, title: "🏁 Now see how I think", lines: [
     { key: "tour-7a", text: "Four quick games. One founder's call each." }, { key: "tour-7b", text: "Then I tell you what I actually did." }] },
 ];

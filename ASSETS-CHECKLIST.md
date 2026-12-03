@@ -31,33 +31,33 @@ One list for everything the site can use. Tick items off as you send them. Each 
 
 | ✓ | Key | Line |
 |---|---|---|
-| [ ] | `story-1` | Hi, I'm Sumahar. I make businesses run better. |
-| [ ] | `story-2` | Mechanical engineer from VIT. Our BAJA buggy ranked eighth in India. |
-| [ ] | `story-3` | Then Myntra. My funnel analysis reached a CEO-level budget call. |
-| [ ] | `story-4` | At Wipro, I rebuilt CRM reporting for over a hundred accounts. |
-| [ ] | `story-5` | At Rabbit Invest, I built ops from zero and made the case for B2B2C. The platform grew to two thousand crore in assets. |
-| [ ] | `story-6` | Now at Masters' Union: shipping AI products, and leading the AI Wing. |
-| [ ] | `story-7` | This garage is my career. Look around, or take it for a drive. |
+| [x] | `story-1` | Hi, I'm Sumahar. I make businesses run better. |
+| [x] | `story-2` | Mechanical engineer from VIT. Our BAJA buggy ranked eighth in India. |
+| [x] | `story-3` | Then Myntra. My funnel analysis reached a CEO-level budget call. |
+| [x] | `story-4` | At Wipro, I rebuilt CRM reporting for over a hundred accounts. |
+| [x] | `story-5` | At Rabbit Invest, I built ops from zero and made the case for B2B2C. The platform grew to two thousand crore in assets. |
+| [x] | `story-6` | Now at Masters' Union: shipping AI products, and leading the AI Wing. |
+| [x] | `story-7` | This garage is my career. Look around, or take it for a drive. |
 
 ## 3. Audio: the 1-minute tour
 
 | ✓ | Key | Line |
 |---|---|---|
-| [ ] | `tour-1a` | This road map is my career. |
-| [ ] | `tour-1b` | Myntra, then Wipro, then Rabbit Invest. |
-| [ ] | `tour-1c` | There I built ops from zero, and became Lead. |
-| [ ] | `tour-2a` | Each part of this buggy is a job I did. |
-| [ ] | `tour-2b` | Click any part for the full story. |
-| [ ] | `tour-3a` | Mechanical engineer from VIT. |
-| [ ] | `tour-3b` | Now a PGP at Masters' Union. |
-| [ ] | `tour-4a` | BAJA: All India Rank 8. |
-| [ ] | `tour-4b` | Case rounds, and a deadlift first place. |
-| [ ] | `tour-5a` | I lead the AI and Analytics Wing. |
-| [ ] | `tour-5b` | I also sold for our D2C brand, Decco. |
-| [ ] | `tour-6a` | My CV, email and WhatsApp are here. |
-| [ ] | `tour-6b` | Or just ask me anything. |
-| [ ] | `tour-7a` | Four quick games. One founder's call each. |
-| [ ] | `tour-7b` | Then I tell you what I actually did. |
+| [x] | `tour-1a` | This road map is my career. |
+| [x] | `tour-1b` | Myntra, then Wipro, then Rabbit Invest. |
+| [x] | `tour-1c` | There I built ops from zero, and became Lead. |
+| [x] | `tour-2a` | Each part of this buggy is a job I did. |
+| [x] | `tour-2b` | Click any part for the full story. |
+| [x] | `tour-3a` | Mechanical engineer from VIT. |
+| [x] | `tour-3b` | Now a PGP at Masters' Union. |
+| [x] | `tour-4a` | BAJA: All India Rank 8. |
+| [x] | `tour-4b` | Case rounds, and a deadlift first place. |
+| [x] | `tour-5a` | I lead the AI and Analytics Wing. |
+| [x] | `tour-5b` | I also sold for our D2C brand, Decco. |
+| [x] | `tour-6a` | My CV, email and WhatsApp are here. |
+| [x] | `tour-6b` | Or just ask me anything. |
+| [x] | `tour-7a` | Four quick games. One founder's call each. |
+| [x] | `tour-7b` | Then I tell you what I actually did. |
 
 ## 4. Optional: the four games
 

@@ -12,6 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0c11">
 <link rel="icon" href="/favicon.svg">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +74,15 @@ header .sp{flex:1}.pill{border:1px solid var(--line);border-radius:999px;padding
 .proj{padding:0;overflow:hidden}.proj img{width:100%;height:150px;object-fit:cover;display:block;opacity:.9}.proj div{padding:16px}.proj a{color:var(--or);font-weight:600;text-decoration:none;font-size:13px}
 .note{color:var(--mute);font-size:12px;margin-top:10px}
 footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:12.5px;padding:26px 20px 44px}footer a{color:var(--ink);font-weight:600}
+
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center}
+.hb{display:flex;gap:12px;align-items:center;margin-top:22px;flex-wrap:wrap}.cta.big{padding:13px 20px;font-size:15px}.ghost{border:1px solid var(--line);border-radius:999px;padding:12px 18px;text-decoration:none;color:var(--ink)}
+.who{display:flex;gap:14px;align-items:center;margin-top:26px}.who img{width:72px;height:72px;object-fit:cover;object-position:50% 0;border-radius:50%;background:radial-gradient(circle at 50% 30%,#2a2236,#14131a);border:1px solid var(--line)}.who small{color:var(--mute);display:block;line-height:1.45}
+.orbw{position:relative;height:min(560px,62vh)}.orb{position:absolute;inset:0;cursor:pointer}.orb canvas{width:100%!important;height:100%!important}
+.orbw:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,122,47,.18),transparent 65%);filter:blur(20px)}
+.cap{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:var(--mute);font-size:12px}
+.live{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);text-align:center;font-family:'Instrument Serif';font-size:clamp(22px,2.6vw,32px);line-height:1.2;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.8);pointer-events:none;opacity:0;transition:opacity .3s}.live.on{opacity:1}
+@media (max-width:1050px){.hg{grid-template-columns:1fr}.orbw{height:52vh}}
 @media (max-width:1050px){.studio{grid-template-columns:1fr}.cfg{order:2}.met{order:3}.chat{order:1;min-height:520px}.g3{grid-template-columns:1fr}header .crumb,header .pill{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 :focus-visible{outline:2px solid var(--or);outline-offset:2px}
@@ -81,11 +91,14 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mute);font
 <body>
 <div class="strip">A fan-made application by Sumahar Pelluri, built as a voice-agent console. Not affiliated with Sarvam AI. <a href="/">Main site</a></div>
 <header><div class="lg">Sumahar <i>×</i> Sarvam</div><span class="crumb">Agents / <b>sumahar-v1</b></span><span class="sp"></span><span class="pill"><span class="dot"></span>Deployed · voice on</span><a class="cta" href="https://wa.me/918331957491" target="_blank" rel="noopener" id="ctaTop">Book a call</a></header>
-<section class="hero">
+<section class="hero"><div class="hg"><div>
   <h1>I ship AI products, and I know <em>what it takes to make a business run on one.</em></h1>
   <p>Ask the agent below. The answers play in my own recorded voice. I've built and shipped AI products solo, I lead Masters' Union's AI wing, and I spent 2.5 years making a fintech's operations run on automation.</p>
+  <div class="hb"><button class="cta big" id="orbGo">▶ Hear me introduce myself</button><a class="ghost" href="#studio">Ask the agent ↓</a></div>
+  <div class="who"><img src="/assets/img/me-cover-cut.webp" alt="Sumahar Pelluri"><div><b>Sumahar Pelluri</b><small>Founder's office · GTM & deployments<br>PGP '27, Masters' Union · VP, AI & Analytics Wing</small></div></div>
+  </div><div class="orbw"><div class="orb" id="orb" role="button" tabindex="0" aria-label="Play my introduction"></div><div class="cap mono" id="cap">tap the orb · it moves with my voice</div><div class="live mono" id="live"></div></div></div>
 </section>
-<div class="studio">
+<div class="studio" id="studio">
   <aside class="pn cfg">
     <h3>AGENT CONFIG</h3>
     <div class="ag"><img src="/assets/me/cover.webp" alt="Sumahar Pelluri"><div><b>sumahar-v1</b><small>Founder's office · GTM & deployments</small></div></div>
@@ -151,6 +164,7 @@ function ensureAudio(){if(actx)return;try{actx=new (window.AudioContext||window.
 const cv=document.getElementById('cv'),g=cv.getContext('2d');let speaking=false;
 function draw(){const W=cv.width,H=cv.height;g.clearRect(0,0,W,H);const n=72,bw=W/n;let vals=[];
  if(an&&speaking){an.getByteFrequencyData(data);for(let i=0;i<n;i++)vals.push(data[Math.floor(i/n*data.length*0.7)]/255)}else{const t=performance.now()/600;for(let i=0;i<n;i++)vals.push(speaking?0.3+0.5*Math.abs(Math.sin(t*3+i*0.5)):0.05+0.04*Math.sin(t+i*0.3))}
+ if(window.__orb){const avg=vals.reduce((a,b)=>a+b,0)/vals.length;window.__orb.setLevel(speaking?Math.min(1,avg*1.6):0)}
  for(let i=0;i<n;i++){const h=Math.max(2,vals[i]*H*0.9),x=i*bw+bw*0.2,grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'#8b7bff');grd.addColorStop(1,'#ff7a2f');g.fillStyle=grd;g.globalAlpha=speaking?1:0.5;g.fillRect(x,(H-h)/2,bw*0.6,h)}requestAnimationFrame(draw)}
 draw();
 function add(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
@@ -159,13 +173,20 @@ function typeText(el,txt){return new Promise(res=>{let k=0;const rm=matchMedia('
 async function ask(i){if(busy)return;busy=true;[...qs.children].forEach(b=>b.disabled=true);const it=Q[i];add('u',it.q);
  const a=add('a',`<div class="meta"><span class="pl">${it.clips?'▶ voice':'text'}</span><span class="mono">sumahar-v1</span></div><div class="tx"></div>`),tx=a.querySelector('.tx');
  if(it.clips){ensureAudio();if(actx&&actx.state==='suspended')actx.resume();tx.innerHTML=it.clips.map(c=>`<span class="w">${c[1]}</span>`).join(' ');const ws=tx.querySelectorAll('.w');speaking=true;st.textContent='Speaking…';
-  for(let j=0;j<it.clips.length;j++){ws[j].classList.add('on');msgs.scrollTop=msgs.scrollHeight;await play(it.clips[j][0])}speaking=false}
+  const lv=document.getElementById('live');lv.classList.add('on');for(let j=0;j<it.clips.length;j++){ws[j].classList.add('on');lv.textContent=it.clips[j][1];msgs.scrollTop=msgs.scrollHeight;await play(it.clips[j][0])}speaking=false;lv.classList.remove('on')}
  else{speaking=true;st.textContent='Typing…';for(const line of it.text){const p=document.createElement('p');tx.appendChild(p);await typeText(p,line)}speaking=false}
  if(it.links){const l=document.createElement('ul');l.innerHTML=`<li><a href="${WA}" target="_blank" rel="noopener">WhatsApp: +91 83319 57491</a></li><li><a href="mailto:sumahar.pelluri2027@mastersunion.org">sumahar.pelluri2027@mastersunion.org</a></li><li><a href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn</a> · <a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV</a></li>`;tx.appendChild(l)}
  st.textContent='Ready. Ask another.';busy=false;[...qs.children].forEach(b=>b.disabled=false);msgs.scrollTop=msgs.scrollHeight}
 qs.innerHTML=Q.map((x,i)=>`<button data-i="${i}">${x.q}</button>`).join('');qs.onclick=e=>{const b=e.target.closest('button');if(b)ask(+b.dataset.i)};
 document.getElementById('mic').onclick=()=>{document.getElementById('mic').classList.add('on');ask(0).then(()=>document.getElementById('mic').classList.remove('on'))};
 add('a','<div class="meta"><span class="pl">ready</span><span class="mono">sumahar-v1</span></div><div>Hi. I answer in my own recorded voice. Pick a question below, or press the mic.</div>');
+</script>
+<script type="module">
+import { createOrb } from './orb.js';
+try{window.__orb=createOrb(document.getElementById('orb'))}catch(e){console.error(e)}
+const intro=()=>document.getElementById('mic').click();
+document.getElementById('orb').onclick=intro;document.getElementById('orb').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();intro()}};
+document.getElementById('orbGo').onclick=intro;
 </script>
 </body>
 </html>

@@ -123,6 +123,19 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:30;display:none}.scrim.on{display:block}
 .toast{position:fixed;right:20px;bottom:20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--up);box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px 16px;border-radius:4px;z-index:50;max-width:340px;transform:translateY(140%);transition:transform .3s}
 .toast.on{transform:none}.toast b{color:var(--ink2)}
+
+.ipo{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 70% 40%,#1c2a4a,#0b0f1a 70%);color:#fff;display:grid;place-items:center;overflow:hidden;transition:opacity .6s,visibility .6s}
+.ipo.off{opacity:0;visibility:hidden}
+.ipo .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;width:min(1100px,92vw)}
+.ipo .tk{font-size:12px;letter-spacing:.2em;color:#9db4ff;font-weight:600}
+.ipo h2{display:block;color:#fff;font-size:clamp(38px,5vw,74px);line-height:.95;font-weight:700;letter-spacing:-2px;margin:10px 0}
+.ipo h2 span{color:#ff5722}
+.ipo .meter{margin:18px 0 8px;height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden;max-width:520px}.ipo .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4184f3,#4caf50);transition:width 2.2s cubic-bezier(.2,.7,.2,1)}
+.ipo .sub{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}.ipo .sub div small{display:block;color:#9aa6c4;font-size:12px}.ipo .sub div b{font-size:26px;font-weight:600}
+.ipo .bell{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}.ipo .bell button{background:#4184f3;color:#fff;border-radius:4px;padding:13px 20px;font-weight:600;font-size:15px}.ipo .bell button.g{background:transparent;border:1px solid rgba(255,255,255,.3)}
+.ipo img{height:min(72vh,620px);filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));margin-bottom:-6vh}
+.ipo .tape{position:absolute;left:0;right:0;bottom:0;background:#ff5722;color:#fff;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;padding:8px 0}.ipo .tape div{display:inline-block;animation:tp 24s linear infinite}@keyframes tp{to{transform:translateX(-50%)}}
+@media (max-width:900px){.ipo .sub{gap:16px}.ipo .sub div b{font-size:20px}.ipo .in{grid-template-columns:1fr}.ipo img{position:absolute;right:-12vw;bottom:30px;height:46vh;opacity:.55;margin:0;z-index:-1}}
 .mbar{display:none}
 @media (max-width:900px){
   body{overflow:auto}
@@ -149,6 +162,16 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
 </style>
 </head>
 <body>
+<div class="ipo" id="ipo" role="dialog" aria-label="Listing day">
+  <div class="in"><div>
+    <div class="tk">NSE · LISTING TODAY · SUMAHAR</div>
+    <h2>The Sumahar IPO<br>is <span>oversubscribed.</span></h2>
+    <div class="meter"><i id="ipoM"></i></div><div style="color:#9aa6c4;font-size:13px" id="ipoT">Subscription opening…</div>
+    <div class="sub"><div><small>Issue size</small><b>1 hire</b></div><div><small>Track record</small><b>4 yrs</b></div><div><small>Platform AUM</small><b>₹2,000 Cr</b></div><div><small>Data accuracy</small><b>95%</b></div></div>
+    <div class="bell"><button id="ipoGo">Enter the terminal →</button><button class="g" data-book>Apply now · book a call</button></div>
+  </div><img src="/assets/img/me-cover-cut.webp" alt="Sumahar Pelluri"></div>
+  <div class="tape" aria-hidden="true"><div>MF-OPS 2,000.00 ▲ · DATA-QC 95.00 ▲ · AUTOMATE 80.00 ▲ · FUNNEL 50.00 ▲ · AI-BUILD 3.00 ▲ · FOUNDERS-OFC 2.50 ▲ · BAJA-GRIT 8.00 ▲ · MF-OPS 2,000.00 ▲ · DATA-QC 95.00 ▲ · AUTOMATE 80.00 ▲ · FUNNEL 50.00 ▲ · AI-BUILD 3.00 ▲ · FOUNDERS-OFC 2.50 ▲ · BAJA-GRIT 8.00 ▲ · </div></div>
+</div>
 <div class="strip">A fan-made application by Sumahar Pelluri, built in the style of Kite. Not affiliated with Zerodha. <a href="/">Main site</a></div>
 <header>
   <div class="idx">
@@ -321,6 +344,10 @@ function renderWL(f=''){wl.innerHTML='';let c=0;S.forEach((x,i)=>{if(f&&!(x.s+x.
  r.onclick=(e)=>{const a=e.target.dataset.a;if(a==='b')return order('buy',x);if(a==='s')return order('sell',x);openD(x,i)};
  r.onkeydown=(e)=>{if(e.key==='b'||e.key==='B')order('buy',x);if(e.key==='s'||e.key==='S')order('sell',x);if(e.key==='Enter')openD(x,i)};wl.appendChild(r)});document.getElementById('cnt').textContent=c+' / 50'}
 renderWL();document.getElementById('q').oninput=(e)=>renderWL(e.target.value.toLowerCase().trim());
+
+(function(){const ipo=document.getElementById('ipo'),m=document.getElementById('ipoM'),tx=document.getElementById('ipoT');let x=0;
+ setTimeout(()=>{m.style.width='100%'},200);const iv=setInterval(()=>{x=Math.min(48.6,x+1.9);tx.textContent='Subscribed '+x.toFixed(1)+'× · hiring managers bidding';if(x>=48.6)clearInterval(iv)},50);
+ const close=()=>{ipo.classList.add('off')};document.getElementById('ipoGo').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()},{once:true});})();
 // gentle live ticks
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!rm)setInterval(()=>{const i=Math.floor(Math.random()*S.length),el=document.getElementById('l'+i);if(!el)return;const base=S[i].l,v=base*(1+(Math.random()-.45)*0.004);el.textContent=fmt(v);const row=el.closest('.row');row.classList.remove('flash-up','flash-down');void row.offsetWidth;row.classList.add(v>=base?'flash-up':'flash-down')},900);
@@ -339,7 +366,7 @@ function order(sd,x){side=sd;ow.classList.toggle('sell',sd==='sell');document.ge
 function closeOW(){ow.classList.remove('on');sc.classList.remove('on')}
 document.getElementById('owX').onclick=closeOW;sc.onclick=closeOW;
 document.getElementById('owGo').onclick=()=>{closeOW();const t=document.getElementById('toast');document.getElementById('toastT').textContent=side==='buy'?'Opening WhatsApp to book a 15-min call…':'Sell rejected: insufficient reasons. Opening WhatsApp instead…';t.classList.add('on');setTimeout(()=>{window.open(WA,'_blank','noopener');setTimeout(()=>t.classList.remove('on'),2500)},900)};
-document.querySelectorAll('[data-book],[data-buy]').forEach(b=>b.onclick=()=>order('buy'));
+document.querySelectorAll('[data-book],[data-buy]').forEach(b=>b.onclick=()=>{document.getElementById('ipo').classList.add('off');order('buy')});
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeOW();dr.classList.remove('on')}});
 // views
 const views=['dash','orders','holdings','positions','funds','coin'];

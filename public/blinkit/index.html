@@ -4,283 +4,253 @@
 <meta charset="utf-8">
 <script>if(!location.pathname.endsWith("/"))history.replaceState(null,"",location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sumahar × Blinkit · an operator in 10 minutes</title>
-<meta name="description" content="Sumahar Pelluri's application to Blinkit, built as a quick-commerce app: add skills to your cart, check out, and track the order. 80% of ops automated, 5× conversion, 50→95% data accuracy. Not affiliated with Blinkit.">
+<title>Sumahar × Blinkit · every new store, right from day one</title>
+<meta name="description" content="An independent concept by Sumahar Pelluri, not affiliated with Blinkit: a plan to cut stock losses in Blinkit's new dark stores, and why his operations work at Rabbit Invest fits it.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Sumahar Pelluri × Blinkit">
-<meta property="og:description" content="An operator, delivered in 10 minutes. A fan-made application, not affiliated with Blinkit.">
+<meta property="og:description" content="Every new store, right from day one. An independent concept, not affiliated with Blinkit.">
 <meta property="og:image" content="https://sumaharpelluri.in/assets/img/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f8cb46">
 <link rel="icon" href="/favicon.svg">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--y:#f8cb46;--g:#0c831f;--g2:#318616;--ink:#1f1f1f;--mute:#666;--line:#e8e8e8;--soft:#f4f6fb;--card:#fff}
-body{background:#fff;color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit}
-.strip{background:#1f1f1f;color:#ddd;font-size:11.5px;text-align:center;padding:5px 12px}.strip a{color:#fff}
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:22px;padding:0 28px;height:78px}
-.brand{font-weight:900;font-size:30px;letter-spacing:-1.5px;line-height:1;display:flex;align-items:center;border-right:1px solid var(--line);height:100%;padding-right:26px}
-.brand{font-size:24px!important;letter-spacing:-.5px!important;gap:8px}.brand small{font-size:13px;font-weight:700;color:var(--g);letter-spacing:0}
-.loc{min-width:230px}.loc b{display:block;font-weight:800;font-size:17px}.loc small{color:var(--mute)}
-.srch{flex:1;display:flex;align-items:center;gap:10px;background:#f8f8f8;border:1px solid #eee;border-radius:12px;height:48px;padding:0 16px;color:#828282;overflow:hidden}
-.srch span{display:inline-block;transition:transform .35s,opacity .35s}
-.hbtn{font-size:16px;color:#333}
-.cartbtn{background:var(--g);color:#fff;border-radius:8px;padding:10px 14px;font-weight:700;display:flex;gap:10px;align-items:center;min-width:112px}
-.cartbtn small{display:block;font-weight:600;font-size:12px;line-height:1.2}
-main{max-width:1240px;margin:0 auto;padding:18px 28px 120px}
-.hero{border-radius:16px;overflow:hidden;background:linear-gradient(100deg,#0c831f 0%,#1a9e2f 55%,#f8cb46 140%);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;min-height:260px;position:relative}
-.hero .t{padding:34px 40px}
-.hero h1{font-weight:900;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-1px}
-.hero p{margin:12px 0 20px;opacity:.95;max-width:34em;font-size:15px}
-.hero .cta{display:inline-flex;gap:8px;align-items:center;background:#fff;color:var(--g);font-weight:800;border-radius:8px;padding:12px 18px}
-.hero .ph{position:relative}
-.hero .ph img{position:absolute;right:30px;bottom:0;height:112%;max-height:330px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.3))}
-.hero .badge{position:absolute;left:16px;top:22px;background:var(--y);color:#1f1f1f;font-weight:900;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;line-height:1;transform:rotate(-10deg);font-size:13px}
-.hero .badge b{font-size:30px;display:block}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
-.promo{border-radius:14px;padding:20px;min-height:150px;color:#1f1f1f;position:relative;overflow:hidden}
-.promo h3{font-size:20px;font-weight:800;line-height:1.15;max-width:12em}.promo p{font-size:13px;margin:6px 0 12px;max-width:18em}
-.promo .go{background:#1f1f1f;color:#fff;border-radius:6px;padding:7px 12px;font-weight:700;font-size:12px}
-.promo .big{position:absolute;right:16px;bottom:10px;font-weight:900;font-size:46px;opacity:.9}
-.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin:22px 0 10px}
-.cat{text-align:center;font-size:12px;font-weight:600;color:#333}
-.cat i{display:grid;place-items:center;height:84px;border-radius:14px;background:#eaf6ec;font-style:normal;font-size:34px;margin-bottom:6px;transition:transform .15s}
-.cat:hover i{transform:translateY(-3px)}
-h2{font-size:22px;font-weight:800;margin:26px 0 12px;display:flex;align-items:baseline;gap:12px}
-h2 a{margin-left:auto;font-size:14px;color:var(--g);font-weight:700;text-decoration:none}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:182px;gap:14px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
-.p{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;scroll-snap-align:start;display:flex;flex-direction:column;box-shadow:0 0 10px rgba(0,0,0,.04)}
-.p .im{height:118px;border-radius:8px;background:#f6f7f9;display:grid;place-items:center;font-size:46px;overflow:hidden;position:relative}
-.p .im img{width:100%;height:100%;object-fit:cover}
-.p .eta{display:inline-flex;align-items:center;gap:4px;background:#f2f2f2;border-radius:4px;font-size:9.5px;font-weight:800;padding:2px 5px;margin:8px 0 4px;width:max-content}
-.p h4{font-size:13px;font-weight:600;line-height:1.3;min-height:34px}
-.p .q{color:var(--mute);font-size:12px;margin:2px 0 8px}
-.p .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
-.p .pr b{font-size:13px;font-weight:700;display:block}.p .pr s{color:#999;font-size:11px}
-.add{border:1px solid var(--g);color:var(--g);background:#f7fff9;border-radius:6px;font-weight:800;font-size:13px;min-width:66px;height:32px}
-.add.on{background:var(--g);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.wc{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
-.wc h3{font-size:16px;font-weight:800;margin-bottom:6px}.wc p{color:#555}
-.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.plan .wc h3{color:var(--g)}
-.note{color:#888;font-size:12px;margin-top:8px}
-.cartbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(150%);background:var(--g);color:#fff;border-radius:12px;padding:12px 18px;display:flex;gap:20px;align-items:center;z-index:25;width:min(520px,92vw);justify-content:space-between;box-shadow:0 10px 30px rgba(12,131,31,.35);transition:transform .3s}
-.cartbar.on{transform:translateX(-50%)}
-.cartbar b{font-weight:800}
-/* drawer */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}.scrim.on{display:block}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--soft);z-index:40;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column}
-.drawer.on{transform:none}
-.dh{background:#fff;padding:16px 18px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center}
-.dbody{flex:1;overflow:auto;padding:12px}
-.box{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
-.box h5{font-size:14px;font-weight:800;margin-bottom:8px}
-.li{display:flex;gap:10px;align-items:center;padding:8px 0}.li i{width:46px;height:46px;border-radius:8px;background:#f6f7f9;display:grid;place-items:center;font-style:normal;font-size:24px;flex-shrink:0}
-.li div{flex:1;font-size:13px}.li small{color:var(--mute);display:block}
-.bill div{display:flex;justify-content:space-between;padding:4px 0;font-size:13px;color:#444}.bill .tot{font-weight:800;color:#1f1f1f;border-top:1px dashed #ddd;margin-top:6px;padding-top:8px}
-.dfoot{background:#fff;padding:12px}
-.pay{width:100%;background:var(--g);color:#fff;border-radius:10px;padding:14px;font-weight:800;display:flex;justify-content:space-between}
-/* tracking */
-.track{position:fixed;inset:0;z-index:50;background:#fff;display:none;flex-direction:column}
-.track.on{display:flex}
-.th{background:var(--g);color:#fff;padding:18px 22px}.th b{font-size:22px;font-weight:900;display:block}.th small{opacity:.9}
-.map{flex:1;position:relative;background:#eef2e9;overflow:hidden}
-.map svg{width:100%;height:100%}
-.tp{background:#fff;padding:16px 22px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.tp .st{font-weight:800;font-size:16px}.tp small{color:var(--mute);display:block}
-.tp .btn{background:var(--g);color:#fff;border-radius:8px;padding:12px 16px;font-weight:800;text-decoration:none}
-.tx{position:absolute;right:16px;top:16px;background:#fff;border-radius:50%;width:38px;height:38px;font-size:20px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-footer{border-top:1px solid var(--line);padding:26px 28px 40px;text-align:center;color:#888;font-size:12.5px}
-footer a{color:var(--g);font-weight:700}
-
-.ride{position:relative;margin:18px 0 6px;border-radius:18px;overflow:hidden;height:min(78vh,640px);background:#0b0a1a;isolation:isolate}
-.ride .host{position:absolute;inset:0}.ride .host canvas{width:100%!important;height:100%!important;display:block}
-.rhud{position:absolute;inset:0;pointer-events:none;z-index:2;color:#fff}
-.rtop{position:absolute;left:16px;right:16px;top:14px;display:flex;gap:12px;align-items:center}
-.reta{background:#0c831f;border-radius:12px;padding:8px 14px;box-shadow:0 8px 24px rgba(12,131,31,.5)}.reta small{display:block;font-size:10.5px;font-weight:700;opacity:.85;letter-spacing:.08em}.reta b{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
-.rbar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#f8cb46,#2bff88)}
-.rsol{background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border-radius:12px;padding:8px 12px;text-align:center}.rsol small{display:block;font-size:10.5px;font-weight:700;opacity:.8}.rsol b{font-size:20px;font-weight:900;color:#2bff88}
-.rcard{position:absolute;left:16px;bottom:16px;max-width:min(420px,calc(100% - 32px));background:rgba(10,10,20,.78);backdrop-filter:blur(8px);border-radius:14px;padding:12px 16px;border-left:5px solid #ff4d5e;opacity:0;transform:translateY(10px);transition:all .3s}
-.rcard.on{opacity:1;transform:none}.rcard.ok{border-color:#2bff88}
-.rcard small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;opacity:.75}.rcard b{display:block;font-size:20px;font-weight:900;margin:2px 0}.rcard.ok b{color:#2bff88}.rcard.bad b{color:#ff6b78}
-.rcard span{display:block;font-size:13.5px;opacity:.92}.rcard i{font-style:normal;color:#2bff88;font-weight:800}.rcard em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:800;background:#f8cb46;color:#1f1f1f;border-radius:6px;padding:2px 8px}
-.rkeys{position:absolute;right:16px;bottom:16px;font-size:11.5px;font-weight:700;opacity:.7}
-.rstart,.rend{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 60%,rgba(12,131,31,.55),rgba(11,10,26,.92) 70%)}
-.rstart .in,.rend .in{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;max-width:820px;padding:24px;color:#fff}
-.rstart img,.rend img{height:min(46vh,360px);filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
-.rstart h3,.rend h3{font-size:clamp(26px,4vw,44px);font-weight:900;line-height:1.02;letter-spacing:-1px}
-.rstart h3 em,.rend h3 em{font-style:normal;color:#f8cb46}
-.rstart p,.rend p{opacity:.85;margin:10px 0 18px;max-width:30em}
-.rgo{background:#f8cb46;color:#1f1f1f;font-weight:900;border-radius:12px;padding:14px 22px;font-size:16px;box-shadow:0 10px 30px rgba(248,203,70,.35)}
-[hidden]{display:none!important}
-.rgo.g{background:#2bff88}.rlinks{display:flex;gap:10px;flex-wrap:wrap}
-.rlinks a{color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:12px;padding:12px 16px;font-weight:800;text-decoration:none}
-@media (max-width:860px){.ride{height:72vh;border-radius:14px}.rstart .in,.rend .in{grid-template-columns:1fr;text-align:center;justify-items:center;gap:6px}.rstart img,.rend img{height:28vh}.reta b{font-size:20px}.rkeys{display:none}.rcard{bottom:12px}}
-@media (max-width:860px){
- header{padding:0 14px;height:auto;flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}
- .brand{font-size:20px!important;border:0;padding:0;height:auto}.loc{min-width:0;flex:1}.loc b{font-size:14px}.loc small{display:none}
- .srch{order:9;flex-basis:100%;height:44px}.hbtn{display:none}.cartbtn{min-width:0;padding:8px 10px}
- main{padding:12px 14px 120px}
- .hero{grid-template-columns:1fr}.hero .t{padding:24px 20px 10px}.hero .ph{height:200px}.hero .ph img{right:50%;transform:translateX(50%)}
- .three,.why,.plan{grid-template-columns:1fr}
- .cats{grid-template-columns:repeat(4,1fr)}.cat i{height:64px;font-size:28px}
- .rail{grid-auto-columns:150px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--y:#f8cb46;--g:#0c831f;--g2:#54b226;--ink:#1f1f1f;--mute:#666;--line:#e8e8e8;--soft:#f4f6fb;--red:#f34343}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.55 'Plus Jakarta Sans',Helvetica,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:84px}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.strip{background:#1f1f1f;color:#ddd;font-size:12px;text-align:center;padding:6px 12px}.strip a{color:var(--y)}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:22px;height:72px}
+.wm{font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}.wm span{color:var(--g2)}
+.eta{border-left:1px solid var(--line);padding-left:22px;line-height:1.25}.eta b{display:block;font-size:17px;font-weight:800}.eta small{font-size:13px;color:var(--mute)}
+.hd .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;font-weight:700;padding:12px 18px;border-radius:8px;text-decoration:none;font-size:15px}
+.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+/* tracker */
+.track{border-top:1px solid var(--line);background:#fff}
+.tr{display:grid;grid-template-columns:repeat(4,1fr);position:relative;padding:12px 0 14px}
+.tr a{text-decoration:none;font-size:12.5px;font-weight:600;color:#999;display:flex;gap:8px;align-items:center;padding-top:16px}
+.tr a i{width:18px;height:18px;border-radius:50%;border:2px solid #ccc;background:#fff;flex-shrink:0;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff}
+.tr a.done{color:var(--ink)}.tr a.done i{background:var(--g);border-color:var(--g)}.tr a.done i::after{content:"✓"}
+.rail{position:absolute;left:0;right:0;top:12px;height:4px;background:#eee;border-radius:2px}
+.rail b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--g);border-radius:2px}
+.rider{position:absolute;top:-6px;left:0;width:30px;height:18px;transform:translateX(-50%);transition:left .15s linear}
+/* hero */
+.hero{background:var(--y);overflow:hidden}
+.hg{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:end;padding-top:56px}
+.kick{display:inline-block;background:#1f1f1f;color:var(--y);font-weight:700;font-size:12px;letter-spacing:.08em;padding:5px 10px;border-radius:4px}
+.hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:18px 0 18px}
+.hero h1 em{font-style:normal;background:#fff;padding:0 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.sub{font-size:19px;max-width:34em;color:#2b2b2b}
+.hero .q{font-size:22px;font-weight:800;margin:24px 0 24px;letter-spacing:-.02em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:56px}
+.me{position:relative;align-self:end;text-align:center}
+.me img{width:100%;height:auto;max-width:360px;display:block;margin:0 auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
+.me .lbl{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;border-radius:10px;padding:8px 14px;font-size:13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.12)}.me .lbl b{display:block;font-size:15px}
+/* sections */
+section.s{padding:84px 0 20px;scroll-margin-top:150px}
+.st{display:flex;gap:12px;align-items:center;color:var(--g);font-weight:800;font-size:13px;letter-spacing:.08em;margin-bottom:10px}
+.st i{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:24em}
+.lead{color:#444;font-size:17.5px;max-width:42em;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.ev{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.ev b{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ev p{color:#333}.ev a{margin-top:auto;font-size:13px;color:var(--g);font-weight:600;padding-top:8px}
+.ev small{font-size:12.5px;color:var(--mute)}
+.ev.hot{background:#fff6dc;border-color:#f3dc8f}
+/* tree */
+.tree{margin-top:30px;display:grid;grid-template-columns:280px 1fr;gap:0;align-items:stretch}
+.root{background:#1f1f1f;color:#fff;border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.root b{font-size:22px;line-height:1.2;letter-spacing:-.02em}.root small{color:#bbb;margin-top:6px}
+.br{display:grid;gap:10px;padding-left:34px;position:relative}
+.br::before{content:"";position:absolute;left:12px;top:30px;bottom:30px;border-left:2px dashed #cfcfcf}
+.leaf{position:relative;background:var(--soft);border-radius:10px;padding:14px 16px}
+.leaf::before{content:"";position:absolute;left:-22px;top:50%;width:22px;border-top:2px dashed #cfcfcf}
+.leaf b{display:block;font-size:16px}.leaf span{color:#555;font-size:14.5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#9a6a00;background:#fff3cf;padding:3px 8px;border-radius:4px;margin-top:14px}
+/* plan */
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.box{border:1px solid var(--line);border-radius:12px;padding:24px}
+.box h3{font-size:19px;letter-spacing:-.01em;margin-bottom:10px}
+.box ol,.box ul{padding-left:20px;color:#333}.box li{margin:7px 0}
+.calc{background:#f2fbf3;border-color:#cfe9d3}
+.calc .out{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--g);line-height:1;margin:12px 0 6px}
+.calc input{width:100%;accent-color:var(--g);margin:14px 0 4px}
+.calc .how{font-size:13px;color:#555;margin-top:10px}
+/* why me: product cards */
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.pc{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;background:#fff}
+.pc .im{height:120px;border-radius:8px;overflow:hidden;background:var(--soft)}.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .im.tx{display:flex;flex-direction:column;justify-content:center;padding:14px}.pc .im.tx b{font-size:26px;letter-spacing:-.03em;line-height:1}.pc .im.tx span{font-size:12.5px;color:#555;margin-top:6px}
+.pc .chip{display:inline-flex;align-items:center;gap:4px;background:#f2f2f2;border-radius:4px;font-size:10.5px;font-weight:700;padding:2px 6px;margin:10px 0 6px;align-self:flex-start}
+.pc h4{font-size:14px;line-height:1.3;min-height:36px}
+.pc .sz{font-size:12.5px;color:var(--mute);margin:2px 0 10px}
+.pc .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pc .pr{font-weight:800;font-size:15px}
+.add{border:1px solid var(--g);color:var(--g);background:#f7fff9;border-radius:6px;font-weight:700;font-size:13px;padding:6px 14px}
+.add.on{background:var(--g);color:#fff}
+/* contact */
+.end{background:#1f1f1f;color:#fff;margin-top:84px;padding:64px 0}
+.end h2{color:#fff}.end .lead{color:#ccc}
+.end .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.src{margin-top:40px;border-top:1px solid #333;padding-top:20px;font-size:13px;color:#aaa}.src li{margin:4px 0 4px 18px}.src a{color:#ddd}
+.disc{font-size:12.5px;color:#888;margin-top:20px}
+/* cart bar */
+.cart{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 24px));background:var(--g);color:#fff;border-radius:12px;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);text-decoration:none}
+.cart .n{background:rgba(255,255,255,.18);border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;line-height:1.2}.cart .n small{display:block;font-weight:500;font-size:11px;opacity:.9}
+.cart .t{flex:1;font-size:13.5px;line-height:1.3}
+.cart .go{font-weight:800;font-size:15px;white-space:nowrap}
+@media (max-width:900px){
+ .wrap{padding:0 16px}.hd{height:62px;gap:12px}.eta{padding-left:12px}.eta b{font-size:14px}.eta small{font-size:11.5px}.hd .btn{display:none}
+ .tr a span{display:none}.tr a{justify-content:center}
+ .hg{grid-template-columns:1fr;padding-top:34px}.me{order:-1}.me img{max-width:170px}.me .lbl{position:static;transform:none;display:inline-block;margin-top:-8px}.hero .acts{padding-bottom:36px}
+ .cards,.plan{grid-template-columns:1fr}.tree{grid-template-columns:1fr;gap:14px}.br{padding-left:26px}
+ .shelf{grid-template-columns:1fr 1fr}section.s{padding-top:60px;scroll-margin-top:130px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="strip">A fan-made application by Sumahar Pelluri, built in the style of a quick-commerce app. Not affiliated with Blinkit. <a href="/">Main site</a></div>
+<div class="strip">An independent concept by Sumahar Pelluri, not affiliated with Blinkit. <a href="/">Main portfolio</a></div>
 <header>
-  <div class="brand">Sumahar<small>× Blinkit</small></div>
-  <div class="loc"><b>Delivery in 10 minutes</b><small>Sumahar Pelluri · PGP '27, Masters' Union ▾</small></div>
-  <div class="srch" role="search"><span aria-hidden="true">⌕</span><span id="ph">Search "SOPs"</span></div>
-  <button class="hbtn" onclick="location.href='/'">Main site</button>
-  <button class="cartbtn" id="cartTop" aria-label="Open cart"><span aria-hidden="true">🛒</span><span><small id="ctI">My cart</small><small id="ctP"></small></span></button>
+ <div class="wrap hd">
+  <div class="wm">sumahar<span>.</span></div>
+  <div class="eta"><b>An application in 4 stops</b><small>for Founder's office · Operations, Blinkit</small></div>
+  <span class="sp"></span>
+  <a class="btn" href="#arrived" data-book>Book a 15-min call</a>
+ </div>
+ <div class="track"><div class="wrap tr" id="tr">
+  <div class="rail"><b id="fill"></b><svg class="rider" id="rider" viewBox="0 0 30 18" aria-hidden="true"><circle cx="6" cy="14" r="3.4" fill="#1f1f1f"/><circle cx="24" cy="14" r="3.4" fill="#1f1f1f"/><path d="M6 14h9l4-7h5l1 7" stroke="#1f1f1f" stroke-width="2" fill="none"/><rect x="2" y="2" width="10" height="8" rx="2" fill="#f8cb46" stroke="#1f1f1f" stroke-width="1.5"/></svg></div>
+  <a href="#problem" data-s="problem"><i></i><span>1 · The problem</span></a>
+  <a href="#why" data-s="why"><i></i><span>2 · Why it happens</span></a>
+  <a href="#plan" data-s="plan"><i></i><span>3 · My plan</span></a>
+  <a href="#me" data-s="me"><i></i><span>4 · Why me</span></a>
+ </div></div>
 </header>
+
 <main>
-  <section class="hero">
-    <div class="t">
-      <h1>An operator who shows up in 10 minutes, with the SOP already written.</h1>
-      <p>I build operations that run without me: SOPs first, then automation. At a fintech that meant 80% of manual work gone and sales conversion up 5×. Add what you need to the cart.</p>
-      <button class="cta" id="heroAdd">Add Sumahar to cart <span aria-hidden="true">→</span></button> <button class="cta" id="heroRide" style="background:#f8cb46;color:#1f1f1f;margin-left:8px">▶ Watch me deliver</button>
-    </div>
-    <div class="ph"><span class="badge"><span><b>10</b>MINS</span></span><img src="/assets/me/cover.webp" alt="Sumahar Pelluri"></div>
-  </section>
+<section class="hero"><div class="wrap hg">
+ <div>
+  <span class="kick">BLINKIT'S NEXT 750 STORES</span>
+  <h1>Blinkit lost about <em>1.8% of order value</em> to expired, damaged and missing stock in one quarter.</h1>
+  <p class="sub">That was in Q1 FY27, by Blinkit's own shareholder letter as reported. In the same quarter adjusted EBITDA was ₹102 Cr. And the network is growing from 2,751 stores to more than 3,500 by March 2027.</p>
+  <p class="q">What if every new store got its stock right from day one?</p>
+  <div class="acts"><a class="btn" href="#problem">See the case ↓</a><a class="btn o" href="#arrived" data-book>Book a 15-min call</a></div>
+ </div>
+ <div class="me"><img src="/assets/img/me-cut.webp" alt="Sumahar Pelluri" width="640" height="582"><div class="lbl"><b>Sumahar Pelluri</b>Operations &amp; data, ex-Rabbit Invest</div></div>
+</div></section>
 
+<section class="s" id="problem"><div class="wrap">
+ <div class="st"><i>1</i>THE PROBLEM</div>
+ <h2>Stock that is lost costs more than the quarter's profit.</h2>
+ <p class="lead">Three numbers a stranger can check. Every link below is to a public report.</p>
+ <div class="cards">
+  <div class="ev hot"><b>~1.8%</b><p>of net order value lost to expired inventory, damaged goods, items lost in movement and theft, in Q1 FY27.</p><small>Shareholder letter, as reported on 22 Jul 2026</small><a href="https://in.apparelresources.com/business-news/retail/blinkit-loses-rs-308-cr-inventory-earns-rs-102-cr-profit/" target="_blank" rel="noopener">Apparel Resources ↗</a></div>
+  <div class="ev"><b>~3×</b><p>Entrackr's sum puts that loss at about ₹308 Cr, close to three times the ₹102 Cr adjusted EBITDA of the same quarter.</p><small>Entrackr's own calculation, 22 Jul 2026</small><a href="https://entrackr.com/news-analysis/spoiled-inventory-costs-blinkit-nearly-three-times-its-adjusted-ebitda-12188049" target="_blank" rel="noopener">Entrackr ↗</a></div>
+  <div class="ev"><b>2,751 → 3,500+</b><p>stores at the end of Q2 FY27 (308 added in the quarter), with a target of more than 3,500 by March 2027.</p><small>Q2 FY27 results coverage, 21 Oct 2026</small><a href="https://www.kotakneo.com/news/stocks/eternal-q2-results-profit-rises-revenue-growth-blinkit-adds-stores/" target="_blank" rel="noopener">Kotak Neo ↗</a></div>
+ </div>
+</div></section>
 
-  <section class="ride" id="ride" aria-label="Watch me deliver: a 3D ride through Blinkit problems">
-    <div class="host" id="rhost"></div>
-    <div class="rhud" id="rhud">
-      <div class="rtop"><div class="reta"><small>ARRIVING IN</small><b data-k="eta">10:00</b></div><div class="rbar" data-k="bar"><i style="width:0"></i></div><div class="rsol"><small>SOLVED</small><b data-k="solved">0/5</b></div></div>
-      <div class="rcard" data-k="card"></div>
-      <div class="rkeys">← → or tap left / right to steer</div>
-    </div>
-    <div class="rstart" id="rstart"><div class="in"><img src="/assets/img/me-cut.webp" alt="Sumahar Pelluri"><div><h3>Watch me deliver.<br><em>Five Blinkit problems. Ten minutes.</em></h3><p>Late orders, stock-outs, bad data, manual hand-offs, cart drop-offs. Grab the skill orb in each lane and I'll fix the problem with something I've already done.</p><button class="rgo" id="rgo">▶ Start the ride</button></div></div></div>
-    <div class="rend" id="rend" hidden><div class="in"><img src="/assets/img/me-cut.webp" alt=""><div><h3>Delivered.<br><em id="rendT">5 problems solved on the way.</em></h3><p>That's how I work: find the exception, write the SOP, automate it, measure it. I'd like to do it for your dark stores.</p><div class="rlinks"><a class="rgo g" id="rwa" href="https://wa.me/918331957491" target="_blank" rel="noopener" style="color:#0b0a1a">Book a 15-min call</a><a href="#" id="ragain">Ride again</a></div></div></div></div>
-  </section>
-  <div class="three">
-    <div class="promo" style="background:#d9f2ff"><h3>Ops, automated</h3><p>Python, Apps Script and APIs took 80% of manual operations off the team.</p><button class="go" data-cat="ops">Order now</button><span class="big">80%</span></div>
-    <div class="promo" style="background:#fff1c2"><h3>Funnels, fixed</h3><p>Found where leads leaked. Sales conversion went from 10% to 50%.</p><button class="go" data-cat="funnel">Order now</button><span class="big">5×</span></div>
-    <div class="promo" style="background:#e7f8e1"><h3>Data you can trust</h3><p>Checks across 7 vendor APIs lifted accuracy from 50% to 95%.</p><button class="go" data-cat="data">Order now</button><span class="big">95%</span></div>
+<section class="s" id="why"><div class="wrap">
+ <div class="st"><i>2</i>WHY IT HAPPENS</div>
+ <h2>New stores are where stock goes wrong first.</h2>
+ <p class="lead">From the outside I can't see Blinkit's data, so these are my hypotheses. They are the first thing I'd test.</p>
+ <div class="tree">
+  <div class="root"><b>Stock lost in a new store</b><small>expired · damaged · lost in movement · stolen</small></div>
+  <div class="br">
+   <div class="leaf"><b>No sales history to order from</b><span>A new store guesses demand, so slow items are over-stocked and expire.</span></div>
+   <div class="leaf"><b>The system and the shelf drift apart</b><span>Counts in the system stop matching what's physically there, so losses show up late.</span></div>
+   <div class="leaf"><b>Expiry is seen too late</b><span>Short-dated stock isn't picked first or moved in time.</span></div>
+   <div class="leaf"><b>Hand-offs aren't reconciled</b><span>Stock sent from the warehouse and stock received at the store aren't matched line by line.</span></div>
   </div>
+ </div>
+ <span class="tag">MY HYPOTHESES · NOT BLINKIT DATA</span>
+</div></section>
 
-  <div class="cats" id="cats"></div>
-
-  <h2 id="r-ops">Operations & SOPs <a href="#" data-cat="ops">see all</a></h2><div class="rail" id="rail-ops"></div>
-  <h2 id="r-funnel">Funnels & growth <a href="#" data-cat="funnel">see all</a></h2><div class="rail" id="rail-funnel"></div>
-  <h2 id="r-data">Data & dashboards <a href="#" data-cat="data">see all</a></h2><div class="rail" id="rail-data"></div>
-  <h2 id="r-ai">Built by me <a href="#" data-cat="ai">see all</a></h2><div class="rail" id="rail-ai"></div>
-
-  <h2>Why Blinkit</h2>
-  <div class="why">
-    <div class="wc"><h3>Quick commerce runs on exceptions</h3><p>A dark store is a hundred small failures a day. I write the SOP for the common case and automate the rest. That's how 80% of our ops stopped being manual.</p></div>
-    <div class="wc"><h3>I read funnels for a living</h3><p>At Myntra I traced a ~5% fall in cart-to-purchase. At Rabbit Invest I found where leads leaked, and conversion went from 10% to 50%.</p></div>
-    <div class="wc"><h3>I've worked the 10-minute problem</h3><p>In Gambit 2026 I ran the numbers on a 10-minute food business. At Decco I sold face to face and handled orders myself.</p></div>
+<section class="s" id="plan"><div class="wrap">
+ <div class="st"><i>3</i>MY PLAN</div>
+ <h2>A first-60-days playbook for every new store.</h2>
+ <p class="lead">Small, boring and measurable. It's the same thing I did with investor data at Rabbit Invest: check at the source, every day, and automate the checking.</p>
+ <div class="plan">
+  <div class="box">
+   <h3>What I'd do</h3>
+   <ol>
+    <li><b>Daily counts for the riskiest items.</b> Fresh and short-dated SKUs counted every day in a new store's first 60 days, compared against the system automatically.</li>
+    <li><b>Expiry-first alerts.</b> Flag items near expiry so they're picked first or moved to a busier store.</li>
+    <li><b>Line-by-line hand-off check.</b> Warehouse dispatch matched to store receipt, with gaps flagged the same day.</li>
+    <li><b>One page per store.</b> Loss as a % of order value, by cause, every morning.</li>
+   </ol>
   </div>
-  <h2>My first 90 days</h2>
-  <div class="plan">
-    <div class="wc"><h3>Days 1–30</h3><p>Work shifts in two dark stores and ride along with delivery partners. List the top ten exceptions by minutes lost.</p></div>
-    <div class="wc"><h3>Days 31–60</h3><p>One dashboard: each store's top five exceptions, with an owner and a fix date. Review it every morning.</p></div>
-    <div class="wc"><h3>Days 61–90</h3><p>Write the SOP and automate the alert for the biggest exception. Report minutes saved per order.</p></div>
+  <div class="box">
+   <h3>How I'd test it small</h3>
+   <ul>
+    <li><b>Where:</b> 10 new stores on the playbook, 10 similar new stores without it.</li>
+    <li><b>How long:</b> 8 weeks.</li>
+    <li><b>What to measure:</b> loss as % of order value, and how often system stock and shelf stock disagree.</li>
+    <li><b>Go if:</b> the pilot stores lose clearly less than the comparison stores. The exact bar is set with the team before it starts.</li>
+   </ul>
   </div>
-  <p class="note">Written from the outside. I'd test every step with the team before acting on it.</p>
+  <div class="box calc" style="grid-column:1/-1">
+   <h3>What it's worth (an estimate, every assumption shown)</h3>
+   <label for="pts" style="font-size:15px">If the loss falls by <b id="ptsv">0.10</b> percentage points of order value…</label>
+   <input type="range" id="pts" min="0.05" max="0.5" step="0.05" value="0.1" aria-describedby="how">
+   <div class="out" id="out">≈ ₹21 Cr a quarter</div>
+   <p class="how" id="how">Assumption: Q2 FY27 net order value of ₹20,940 Cr (Kotak Neo, 21 Oct 2026) × the drop you pick. If it only worked in new stores, the real figure would be a share of this. My own estimate, not a Blinkit number.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="s" id="me"><div class="wrap">
+ <div class="st"><i>4</i>WHY ME</div>
+ <h2>I've already done this kind of work, at a smaller scale.</h2>
+ <p class="lead">Add the ones you care about to your shortlist.</p>
+ <div class="shelf">
+  <div class="pc"><div class="im"><img src="/assets/img/rabbit-team.webp" alt="Rabbit Invest team" loading="lazy"></div><span class="chip">⏱ 2.5 yrs</span><h4>Data checked at the source</h4><div class="sz">CAMS, KFin, AMFI · Rabbit Invest</div><div class="row"><span class="pr">50% → 95%</span><button class="add" data-n="Data at the source">ADD</button></div></div>
+  <div class="pc"><div class="im tx" style="background:#fff3cf"><b>80%</b><span>of repeat ops<br>automated</span></div><span class="chip">⏱ from zero</span><h4>Operations built and automated</h4><div class="sz">SOPs, KPIs, Python, Apps Script</div><div class="row"><span class="pr">~80% automated</span><button class="add" data-n="Ops automation">ADD</button></div></div>
+  <div class="pc"><div class="im tx" style="background:#e8f5ea"><b>B2C → B2B2C</b><span>the pivot case</span></div><span class="chip">⏱ founding team</span><h4>The case for B2B2C, then scaling it</h4><div class="sz">55 distributors · 5,000 investors</div><div class="row"><span class="pr">₹2,000 Cr AUM</span><button class="add" data-n="B2B2C case">ADD</button></div></div>
+  <div class="pc"><div class="im"><img src="/assets/img/decco-stall.webp" alt="" loading="lazy"></div><span class="chip">⏱ on the floor</span><h4>Selling D2C, online and at a stall</h4><div class="sz">Decco Store · team project</div><div class="row"><span class="pr">100 orders</span><button class="add" data-n="D2C selling">ADD</button></div></div>
+ </div>
+</div></section>
 </main>
-<footer>Made by Sumahar Pelluri as an application. Not affiliated with Blinkit. · <a href="https://wa.me/918331957491" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:sumahar.pelluri2027@mastersunion.org">Email</a> · <a href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn</a> · <a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV</a> · <a href="/">Full story</a></footer>
 
-<button class="cartbar" id="cartbar"><span><b id="cbI">1 item</b> · <span id="cbP"></span></span><b>View cart ›</b></button>
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="My cart">
-  <div class="dh">My Cart <button id="dX" aria-label="Close" style="font-size:22px">×</button></div>
-  <div class="dbody">
-    <div class="box"><h5>⏱ Delivery in 10 minutes</h5><div id="items"></div></div>
-    <div class="box bill"><h5>Bill details</h5><div><span>Items total</span><span id="bT"></span></div><div><span>Delivery charge</span><span style="color:var(--g)">FREE</span></div><div><span>Handling charge</span><span>one 15-min call</span></div><div class="tot"><span>Grand total</span><span>1 conversation</span></div></div>
-    <div class="box"><h5>Delivering to</h5><p style="font-size:13px;color:#555">Your team · Founder's office / Operations · Immediate joining</p></div>
-  </div>
-  <div class="dfoot"><button class="pay" id="pay"><span>1 conversation · TOTAL</span><span>Place order ›</span></button></div>
-</aside>
-<section class="track" id="track" aria-label="Order tracking">
-  <div class="th"><b id="tEta">Arriving in 10 minutes</b><small id="tSub">Order placed. Sumahar is on the way.</small></div>
-  <div class="map"><svg id="map" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><button class="tx" id="tX" aria-label="Close tracking">×</button></div>
-  <div class="tp"><div><span class="st" id="tSt">Packed at VIT</span><small id="tSm">Mechanical engineer, Team Kshatriya, BAJA All India Rank 8 in Enduro</small></div><a class="btn" id="tBtn" href="https://wa.me/918331957491" target="_blank" rel="noopener">Call your delivery partner</a></div>
-</section>
+<section class="end" id="arrived"><div class="wrap">
+ <div class="st" style="color:var(--y)"><i style="background:var(--y);color:#1f1f1f">✓</i>ARRIVED</div>
+ <h2>Give me 15 minutes and one store's numbers.</h2>
+ <p class="lead">I'll tell you where I'd look first. If the pilot idea is wrong, I'd like to know why.</p>
+ <div class="acts"><a class="btn" href="https://wa.me/918331957491" target="_blank" rel="noopener" data-book>Book a 15-min call on WhatsApp</a><a class="btn o" href="mailto:sumahar.pelluri2027@mastersunion.org" style="background:transparent;color:#fff;border-color:#666">Email</a><a class="btn o" href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#666">CV (PDF)</a><a class="btn o" href="/" style="background:transparent;color:#fff;border-color:#666">Full portfolio</a></div>
+ <div class="src"><b style="color:#fff">Sources</b><ol>
+  <li><a href="https://in.apparelresources.com/business-news/retail/blinkit-loses-rs-308-cr-inventory-earns-rs-102-cr-profit/" target="_blank" rel="noopener">Apparel Resources, 22 Jul 2026</a>: 1.8% of NOV lost, Q1 FY27, from the shareholder letter.</li>
+  <li><a href="https://entrackr.com/news-analysis/spoiled-inventory-costs-blinkit-nearly-three-times-its-adjusted-ebitda-12188049" target="_blank" rel="noopener">Entrackr, 22 Jul 2026</a>: ~₹308 Cr (their calculation) vs ₹102 Cr adjusted EBITDA.</li>
+  <li><a href="https://www.kotakneo.com/news/stocks/eternal-q2-results-profit-rises-revenue-growth-blinkit-adds-stores/" target="_blank" rel="noopener">Kotak Neo, 21 Oct 2026</a>: 2,751 stores, 308 added, 3,500+ by March 2027, NOV ₹20,940 Cr.</li>
+ </ol></div>
+ <p class="disc">An independent concept by Sumahar Pelluri, not affiliated with Blinkit or Eternal. No Blinkit internal data was used; the causes and the plan are my own hypotheses.</p>
+</div></section>
+
+<a class="cart" id="cart" href="#arrived" data-book><span class="n" id="cn">0 items<small>in your shortlist</small></span><span class="t" id="ct">Shortlist what fits, then book a call</span><span class="go">Book call ›</span></a>
+
 <script>
-const P=[
- {id:'sop',c:'ops',e:'📋',n:'SOPs, written once and kept up to date',q:'cross-functional · backend, sales, product',p:'Lead role',m:'2.5 yrs'},
- {id:'auto',c:'ops',e:'⚙️',n:'Ops automation: Python, Apps Script, APIs',q:'80% of manual work removed',p:'80% off',m:'manual'},
- {id:'leadflow',c:'ops',e:'🔁',n:'Marketing lead-flow automation',q:'built on my own initiative',p:'0 hand-offs',m:'many'},
- {id:'recon',c:'ops',e:'🧾',n:'AUM reconciliation and QC checks',q:'protects migrations, cuts churn',p:'95% accurate',m:'50%'},
- {id:'team',c:'ops',e:'👥',n:'Team lead: ops and automation',q:'promoted in ~1.5 years · team of 2',p:'Lead',m:'Sr. Assoc'},
- {id:'conv',c:'funnel',e:'📈',n:'Sales funnel: drop-offs found and fixed',q:'10% → 50% conversion',p:'5×',m:'1×'},
- {id:'myntra',c:'funnel',e:'🛍️',n:'Myntra funnel diagnostics',q:'15% fall in men’s wear traced',p:'~5% cart drop',m:''},
- {id:'b2b2c',c:'funnel',e:'🤝',n:'B2C → B2B2C pivot case',q:'live May 2025 · 55 distributors',p:'₹2,000 Cr AUM',m:'₹2.5 Cr'},
- {id:'decco',c:'funnel',e:'🔊',n:'Decco Store: D2C, sold at our own stall',q:'100 orders · team of 6',p:'D2C',m:'',img:'/assets/img/decco-stall.webp'},
- {id:'gambit',c:'funnel',e:'⚡',n:'Gambit 2026: 10-minute food case',q:'numbers run and defended',p:'Case',m:''},
- {id:'acc',c:'data',e:'✅',n:'Data accuracy across 7 vendor APIs',q:'100+ distributors',p:'95%',m:'50%'},
- {id:'legacy',c:'data',e:'🗂️',n:'30+ years of legacy data standardised',q:'rules for messy records at scale',p:'clean',m:'messy'},
- {id:'dash',c:'data',e:'📊',n:'Funnel dashboards by city and category',q:'SQL across 3 schemas, 7–8 tables',p:'2 built',m:''},
- {id:'sql',c:'data',e:'🧮',n:'SQL · Python · Excel · Looker',q:'4 years of daily use',p:'daily',m:''},
- {id:'boardiq',c:'ai',e:'🧠',n:'BoardIQ: AI that shows its working',q:'built solo · live',p:'Live',m:'',img:'/assets/img/boardiq.webp',href:'https://investment-analysis-engine.onrender.com'},
- {id:'nutri',c:'ai',e:'🥫',n:'NutriSathi: reads food labels',q:'built solo · live',p:'Live',m:'',img:'/assets/img/nutrisathi.webp',href:'https://nutrisathi.app'},
- {id:'share',c:'ai',e:'🖥️',n:'ShareSafe: safe screen-share on Mac',q:'one keypress',p:'Released',m:'',img:'/assets/img/sharesafe.webp',href:'https://sumaharpelluri2027-tech.github.io/sharesafe/'},
- {id:'wing',c:'ai',e:'🏛️',n:'VP, AI & Analytics Wing',q:'4 problem statements shortlisted',p:'Elected',m:'',img:'/assets/img/aiaw-team.webp',href:'https://ai-analytics-club-mu.onrender.com/'},
-];
-const CATS=[['ops','📋','Operations'],['funnel','📈','Funnels'],['data','📊','Data'],['ai','🧠','AI builds'],['d2c','🛍️','D2C selling','funnel'],['grit','🏁','BAJA grit','ops'],['edu','🎓','Masters’ Union','ai'],['call','📞','Book a call']];
-document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="cat" data-cat="${c[3]||c[0]}"><i>${c[1]}</i>${c[2]}</button>`).join('');
-const cart=new Map();
-function card(p){return `<div class="p"><div class="im">${p.img?`<img src="${p.img}" alt="" loading="lazy">`:p.e}</div><span class="eta">⏱ 10 MINS</span><h4>${p.n}</h4><div class="q">${p.q}</div><div class="ft"><div class="pr"><b>${p.p}</b>${p.m?`<s>${p.m}</s>`:''}</div>${p.href?`<a class="add" style="display:grid;place-items:center;text-decoration:none" href="${p.href}" target="_blank" rel="noopener">OPEN</a>`:`<button class="add" data-id="${p.id}">ADD</button>`}</div></div>`}
-['ops','funnel','data','ai'].forEach(c=>document.getElementById('rail-'+c).innerHTML=P.filter(p=>p.c===c).map(card).join(''));
-function refresh(){document.querySelectorAll('.add[data-id]').forEach(b=>{const n=cart.get(b.dataset.id)||0;b.classList.toggle('on',n>0);b.innerHTML=n?`<span data-d="-1">−</span>${n}<span data-d="1">+</span>`:'ADD'});
- const n=[...cart.values()].reduce((a,b)=>a+b,0);document.getElementById('cartbar').classList.toggle('on',n>0);document.getElementById('cbI').textContent=n+(n===1?' item':' items');document.getElementById('cbP').textContent='₹0 · paid in one call';
- document.getElementById('ctI').textContent=n?n+(n===1?' item':' items'):'My cart';document.getElementById('ctP').textContent=n?'View':'';
- document.getElementById('items').innerHTML=n?[...cart.entries()].map(([id,q])=>{const p=P.find(x=>x.id===id);return `<div class="li"><i>${p.e}</i><div>${p.n}<small>${p.q}</small></div><b>×${q}</b></div>`}).join(''):'<p style="color:#888;font-size:13px">Your cart is empty. Add a skill.</p>';
- document.getElementById('bT').textContent=n+' skills'}
-document.addEventListener('click',e=>{const b=e.target.closest('.add[data-id]');if(b){const id=b.dataset.id,d=+(e.target.dataset.d||1);cart.set(id,Math.max(0,Math.min(9,(cart.get(id)||0)+d)));if(!cart.get(id))cart.delete(id);refresh();return}
- const c=e.target.closest('[data-cat]');if(c){e.preventDefault();const k=c.dataset.cat;if(k==='call'){openCart();return}const el=document.getElementById('r-'+k);el&&el.scrollIntoView({behavior:'smooth',block:'start'})}});
-document.getElementById('heroAdd').onclick=()=>{['sop','auto','conv'].forEach(id=>cart.set(id,1));refresh();openCart()};
-const dr=document.getElementById('drawer'),sc=document.getElementById('scrim');
-function openCart(){if(!cart.size){cart.set('sop',1);refresh()}dr.classList.add('on');sc.classList.add('on')}
-function closeCart(){dr.classList.remove('on');sc.classList.remove('on')}
-document.getElementById('cartbar').onclick=openCart;document.getElementById('cartTop').onclick=openCart;document.getElementById('dX').onclick=closeCart;sc.onclick=closeCart;
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();document.getElementById('track').classList.remove('on')}});
-// rotating search
-const W=['"SOPs"','"automation"','"funnel fixes"','"data quality"','"founder’s office"','"10-minute ops"'];let wi=0;const ph=document.getElementById('ph');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{ph.style.transform='translateY(-120%)';ph.style.opacity=0;setTimeout(()=>{wi=(wi+1)%W.length;ph.textContent='Search '+W[wi];ph.style.transition='none';ph.style.transform='translateY(120%)';requestAnimationFrame(()=>{ph.style.transition='';ph.style.transform='';ph.style.opacity=1})},350)},2200);
-// tracking
-const STOPS=[[120,430,'Packed at VIT','Mechanical engineer, Team Kshatriya, BAJA All India Rank 8 in Enduro'],[290,300,'Picked up at Myntra','Data analyst intern: funnel diagnostics across 3 schemas'],[450,380,'Passed Wipro','Project engineer: cross-functional delivery'],[620,220,'Rabbit Invest hub','2nd hire. Ops from zero, 80% automated, ₹2,000 Cr AUM platform'],[780,300,'Masters’ Union','PGP-TBM, VP of the AI & Analytics Wing, 3 AI builds'],[900,140,'Arrived at Blinkit','Ready to start. Tap below to call me.']];
-function drawMap(){const m=document.getElementById('map');let s='<rect width="1000" height="560" fill="#eef2e9"/>';
- for(let i=0;i<14;i++)s+=`<line x1="${i*80}" y1="0" x2="${i*80-120}" y2="560" stroke="#fff" stroke-width="10"/>`;for(let i=0;i<8;i++)s+=`<line x1="0" y1="${i*80}" x2="1000" y2="${i*80+40}" stroke="#fff" stroke-width="8"/>`;
- s+='<rect x="60" y="40" width="160" height="110" rx="10" fill="#d8ebd0"/><rect x="700" y="400" width="220" height="120" rx="10" fill="#d8ebd0"/><path d="M0 500 C200 470 330 540 520 500 S900 470 1000 520 L1000 560 L0 560Z" fill="#cfe3f5"/>';
- const d='M'+STOPS.map(p=>p[0]+' '+p[1]).join(' L ');s+=`<path d="${d}" fill="none" stroke="#9bbf9e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path id="done" d="${d}" fill="none" stroke="#0c831f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
- STOPS.forEach((p,i)=>{s+=`<g><circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#fff" stroke="#0c831f" stroke-width="4"/><text x="${p[0]}" y="${p[1]-20}" text-anchor="middle" font-size="15" font-weight="700" fill="#1f1f1f" font-family="Inter">${p[2].replace('Packed at ','').replace('Picked up at ','').replace('Passed ','').replace(' hub','').replace('Arrived at ','')}</text></g>`});
- s+='<g id="rider"><circle r="20" fill="#f8cb46" stroke="#1f1f1f" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20">🛵</text></g>';m.innerHTML=s}
-function track(){closeCart();drawMap();const t=document.getElementById('track');t.classList.add('on');const path=document.getElementById('done'),L=path.getTotalLength(),rider=document.getElementById('rider');path.style.strokeDasharray=L;path.style.strokeDashoffset=L;
- const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,T=rm?1:9000,t0=performance.now();let last=-1;
- const segL=[];let acc=0;for(let i=1;i<STOPS.length;i++){acc+=Math.hypot(STOPS[i][0]-STOPS[i-1][0],STOPS[i][1]-STOPS[i-1][1]);segL.push(acc)}
- (function f(now){const k=Math.min(1,(now-t0)/T),l=L*k,pt=path.getPointAtLength(l);rider.setAttribute('transform',`translate(${pt.x},${pt.y})`);path.style.strokeDashoffset=L-l;
-  const idx=k>=1?STOPS.length-1:segL.findIndex(v=>v>=acc*k);if(idx!==last){last=idx;const st=STOPS[Math.max(0,idx)];document.getElementById('tSt').textContent=st[2];document.getElementById('tSm').textContent=st[3]}
-  const mins=Math.max(0,Math.ceil(10*(1-k)));document.getElementById('tEta').textContent=k>=1?'Delivered':'Arriving in '+mins+' minute'+(mins===1?'':'s');document.getElementById('tSub').textContent=k>=1?'Your operator is here. Let’s talk.':'Order placed. Sumahar is on the way.';
-  if(k<1)requestAnimationFrame(f)})(t0)}
-document.getElementById('pay').onclick=()=>{closeCart();if(window.__ride)window.__ride();else window.open('https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, I saw your Blinkit page. Let's talk."),'_blank','noopener')};document.getElementById('tX').onclick=()=>document.getElementById('track').classList.remove('on');
-document.getElementById('tBtn').href='https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, I saw your Blinkit page. Let's talk.");
-refresh();
-</script>
-
-<script type="module">
-import { startRide } from '/blinkit/ride.js';
-let stop=null;const host=document.getElementById('rhost'),hud=document.getElementById('rhud'),st=document.getElementById('rstart'),en=document.getElementById('rend');
-document.getElementById('rwa').href='https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, I watched you deliver on your Blinkit page. Let's talk.");
-function go(){st.hidden=true;en.hidden=true;stop&&stop();try{stop=startRide(host,hud,(n)=>{document.getElementById('rendT').textContent=n+' problems solved on the way.';setTimeout(()=>{en.hidden=false},1400)})}catch(e){st.hidden=false;console.error(e)}}
-window.__ride=()=>{document.getElementById('ride').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(go,500)};
-document.getElementById('rgo').onclick=go;document.getElementById('ragain').onclick=(e)=>{e.preventDefault();go()};
-document.getElementById('heroRide').onclick=window.__ride;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const picked=new Set();
+const wa=()=>'https://wa.me/918331957491?text='+encodeURIComponent("Hi Sumahar, I saw your Blinkit page"+(picked.size?" ("+[...picked].join(', ')+")":"")+". Let's talk.");
+const setBook=()=>$$('[data-book]').forEach(a=>{if(a.id!=='cart'){a.href=wa();a.target='_blank';a.rel='noopener'}});
+setBook();
+$('#cart').addEventListener('click',e=>{if(picked.size){e.preventDefault();open(wa(),'_blank','noopener')}});
+$$('.add').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.n;picked.has(n)?picked.delete(n):picked.add(n);b.classList.toggle('on');b.textContent=picked.has(n)?'ADDED ✓':'ADD';
+ $('#cn').innerHTML=picked.size+' item'+(picked.size===1?'':'s')+'<small>in your shortlist</small>';$('#ct').textContent=picked.size?[...picked].join(' · '):'Shortlist what fits, then book a call';setBook()}));
+// worth calculator
+const NOV=20940,pts=$('#pts');const calc=()=>{const v=+pts.value;$('#ptsv').textContent=v.toFixed(2);$('#out').textContent='≈ ₹'+Math.round(NOV*v/100).toLocaleString('en-IN')+' Cr a quarter'};pts.addEventListener('input',calc);calc();
+// order tracker follows the scroll
+const ids=['problem','why','plan','me'],steps=$$('#tr a');
+function track(){const y=scrollY+innerHeight*.35;let k=-1,frac=0;ids.forEach((id,i)=>{const el=document.getElementById(id);if(y>=el.offsetTop)k=i});
+ if(k>=0){const cur=document.getElementById(ids[k]),nxt=k<3?document.getElementById(ids[k+1]):document.getElementById('arrived');frac=Math.min(1,(y-cur.offsetTop)/(nxt.offsetTop-cur.offsetTop))}
+ steps.forEach((s,i)=>s.classList.toggle('done',i<=k));
+ const p=k<0?0:Math.min(1,(k+frac)/4);$('#fill').style.width=p*100+'%';$('#rider').style.left=p*100+'%'}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',track);track();
 </script>
 </body>
 </html>

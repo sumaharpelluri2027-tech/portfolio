@@ -34,7 +34,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .hand{font-family:Kalam,cursive}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 /* top bar */
-.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:12px 28px;color:#e9e6dc;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;background:linear-gradient(#0f1416ee,#0f141600)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:12px 28px;color:#e9e6dc;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;background:rgba(15,20,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1f2a2e}
 .bar b{font-weight:600;letter-spacing:.14em}.bar .sp{flex:1}
 .bar nav{display:flex;gap:18px}.bar nav a{text-decoration:none;opacity:.75}.bar nav a:hover,.bar nav a.on{opacity:1;color:var(--amber)}
 .bar .cta{background:var(--amber);color:#111;padding:8px 14px;text-decoration:none;font-weight:600}
@@ -148,8 +148,164 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
 .skip.on{display:block}.skip h3{font:700 28px 'IBM Plex Sans';margin-bottom:20px}
 .skip ol{list-style:none;max-width:820px}.skip li{border-top:1px solid #2c3a3f;padding:14px 0}.skip li b{display:block;font-size:18px}.skip li span{color:#b8b3a6;font-size:15px}
 .skip .x{position:absolute;top:20px;right:24px;font:600 13px 'IBM Plex Mono';border:1px solid #3d4c51;padding:8px 12px}
+
+
+/* Bond-style title sequence */
+.intro{position:fixed;inset:0;z-index:100;background:#050607;color:#f4f2eb;overflow:hidden;--x:75vw;--y:50vh;--r:0px;-webkit-mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 1px))}
+.intro.gone{display:none}
+.i-code{position:absolute;left:6vw;top:9vh;font:500 13px 'IBM Plex Mono';letter-spacing:.22em;color:var(--amber)}
+.i-rings{position:absolute;left:calc(var(--x) - var(--ring));top:calc(var(--y) - var(--ring));width:calc(var(--ring)*2);height:calc(var(--ring)*2);--ring:min(34vw,300px);opacity:0;transition:opacity .4s}
+.i-rings circle{fill:none;stroke:#f4f2eb;stroke-width:1.2}.i-rings .r2{stroke-dasharray:4 6}.i-rings .r3{stroke:var(--amber);stroke-dasharray:60 20}.i-rings .r4{stroke:#c8102e;stroke-width:2;stroke-dasharray:2 12}.i-rings .xh{stroke:#f4f2eb;stroke-width:1}
+.i-rings.on{opacity:1}.i-rings.on .r1,.i-rings.on .r3{animation:spin 6s linear infinite;transform-origin:center}.i-rings.on .r2,.i-rings.on .r4{animation:spin 9s linear infinite reverse;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.i-cut{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(40vw,520px);opacity:0}
+.i-cut img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.85);display:block}
+.i-cut b{position:absolute;left:-4px;bottom:-30px;font:800 clamp(48px,7vw,104px)/.9 'Big Shoulders Stencil Display';color:var(--amber);letter-spacing:.01em;text-shadow:0 4px 30px #000}
+.i-cut.on{opacity:1;animation:cutin .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes cutin{from{transform:translateY(-50%) scale(1.08);filter:brightness(2.2)}to{transform:translateY(-50%) scale(1);filter:none}}
+.i-name{position:absolute;left:6vw;top:50%;transform:translateY(-50%);font:800 clamp(64px,11vw,180px)/.85 'Big Shoulders Stencil Display';opacity:0;letter-spacing:.01em}
+.i-name span{display:block}.i-name span+span{color:var(--amber)}.i-name small{display:block;font:500 clamp(12px,1.2vw,16px) 'IBM Plex Mono';letter-spacing:.3em;color:#cfcabd;margin-top:18px}
+.i-name.on{opacity:1}.i-name.on span{animation:slam .5s cubic-bezier(.2,1.4,.4,1) both}.i-name.on span+span{animation-delay:.18s}.i-name.on small{animation:fade .6s .5s both}
+@keyframes slam{from{opacity:0;transform:translateX(-60px) skewX(-8deg)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}
+#drive{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.i-ch{position:absolute;left:6vw;bottom:12vh;opacity:0;max-width:640px;text-shadow:0 2px 20px #000}
+.i-ch small{display:block;font:600 12px 'IBM Plex Mono';letter-spacing:.24em;color:var(--amber)}
+.i-ch b{display:block;font:800 clamp(56px,8vw,120px)/.9 'Big Shoulders Stencil Display';color:#f4f2eb;margin:6px 0}
+.i-ch span{display:block;font:500 clamp(13px,1.3vw,16px) 'IBM Plex Mono';letter-spacing:.1em;color:#cfcabd}
+.i-ch em{display:inline-block;font:normal 700 clamp(20px,2.2vw,30px) 'IBM Plex Sans';color:#111;background:var(--amber);padding:2px 10px;margin-top:12px}
+.i-ch.on{animation:chin 3.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes chin{0%{opacity:0;transform:translateX(-40px)}10%{opacity:1;transform:none}86%{opacity:1}100%{opacity:0;transform:translateX(20px)}}
+.i-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font:600 11.5px 'IBM Plex Mono';letter-spacing:.18em;color:#cfcabd;background:rgba(5,6,7,.6);border:1px solid #333;padding:8px 14px;opacity:0;transition:opacity .4s;white-space:nowrap}
+.i-hint.on{opacity:1}.i-hint.b{color:#111;background:var(--amber);border-color:var(--amber)}
+.i-name{text-shadow:0 4px 40px #000}
+@media (max-width:900px){.i-ch{left:16px;right:16px;bottom:16vh}.i-hint{bottom:74px;font-size:10px}}
+.i-gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#050607;z-index:2;transition:opacity .4s}
+.i-gate.off{opacity:0;pointer-events:none}
+.i-tag{font:500 12px 'IBM Plex Mono';letter-spacing:.3em;color:var(--amber)}
+.i-go{font:800 clamp(34px,5vw,56px)/1 'Big Shoulders Stencil Display';letter-spacing:.04em;color:#f4f2eb;border:2px solid #f4f2eb;padding:18px 34px;transition:background .2s,color .2s}
+.i-go:hover,.i-go:focus-visible{background:var(--amber);border-color:var(--amber);color:#111}
+.i-gate small{font:500 12px 'IBM Plex Mono';letter-spacing:.14em;color:#7b8584}
+.i-skip{z-index:3;position:absolute;right:24px;bottom:22px;font:600 12px 'IBM Plex Mono';letter-spacing:.14em;color:#cfcabd;border:1px solid #333;padding:9px 14px}
+.i-skip:hover{color:var(--amber);border-color:var(--amber)}
+@media (max-width:900px){.i-cut{left:16px;right:16px;width:auto;top:62%}.i-name{left:16px;top:66%}.i-code{left:16px;top:80px;font-size:11px}}
+
+/* route */
+.route{position:relative;height:340vh;background:#0b1012;color:#efece3}
+.rt-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:70px 6vw 40px;overflow:hidden}
+.rt-head{max-width:1240px;margin:0 auto 0;width:100%}.route h2{color:#f4f2eb}.route .lead{color:#b8b3a6}
+.rt-track{position:relative;max-width:1240px;width:100%;margin:40px auto 0;height:430px}
+.rt-road{position:absolute;left:0;right:0;bottom:60px;height:34px;background:#181e21;border-top:2px solid #dfe6ea33;border-bottom:2px solid #dfe6ea33}
+.rt-road::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--amber) 0 26px,transparent 26px 50px);opacity:.8}
+.rt-stops{list-style:none}
+.stop{position:absolute;left:var(--x);bottom:60px;width:0}
+.stop .pin{position:absolute;left:-9px;bottom:8px;width:18px;height:18px;border-radius:50%;background:#0b1012;border:3px solid #5d666b;transition:all .3s}
+.stop .pin::after{content:"";position:absolute;left:50%;bottom:22px;width:2px;height:40px;background:#3d4c51;transform:translateX(-50%)}
+.stop .card{position:absolute;left:0;bottom:96px;width:min(232px,18.5vw);margin-left:calc(min(232px,18.5vw) / -2);padding:16px;border:1px solid #243035;background:#10171a;opacity:.38;transform:translateY(10px) scale(.94);transform-origin:bottom left;transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.stop .card{transform-origin:bottom center}.stop.on .card{z-index:2}
+.stop.on .card{opacity:1;transform:none;border-color:var(--amber);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.stop.on .pin{border-color:var(--amber);background:var(--amber);box-shadow:0 0 16px var(--amber)}
+.stop.passed .pin{border-color:var(--amber)}
+.stop .card small{font:600 11px 'IBM Plex Mono';letter-spacing:.1em;color:var(--amber)}
+.stop .card h3{font:700 22px/1.15 'IBM Plex Sans';margin:4px 0 2px;color:#f4f2eb}
+.stop .role{font:500 12.5px/1.4 'IBM Plex Mono';color:#9fa3a2}
+.stop .ln{font-size:14.5px;line-height:1.5;color:#dcd8cd;margin:10px 0 12px;display:none}
+.stop.on .ln{display:block}
+.stop .num b{display:block;font:700 26px 'IBM Plex Sans';letter-spacing:-.02em;color:var(--amber)}.stop .num span{font:500 11.5px 'IBM Plex Mono';color:#7b8584}
+.rt-car{position:absolute;left:0;bottom:78px;width:120px;transform:translateX(-50%);transition:left .12s linear;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.rt-car svg{display:block;width:120px}
+.rt-car::after{content:"";position:absolute;left:100px;top:22px;width:160px;height:40px;background:radial-gradient(60% 50% at 0 50%,rgba(255,242,220,.28),transparent);pointer-events:none}
+/* next assignment */
+.assign{background:#0f1416;color:#efece3;padding:100px 6vw 60px}
+.asin{max-width:1240px;margin:0 auto}.assign h2{color:#f4f2eb;max-width:22em}.assign .lead{color:#b8b3a6}
+.briefs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.brief-c{display:flex;flex-direction:column;text-decoration:none;color:#efece3;background:#10171a;border:1px solid #243035;transition:transform .25s,border-color .25s}
+.brief-c:hover{transform:translateY(-4px);border-color:var(--acc)}
+.bh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:var(--acc);color:#111}
+.brief-c:nth-child(2) .bh{color:#fff}
+.bh span{font:600 11.5px 'IBM Plex Mono';letter-spacing:.14em}.bh b{font:800 30px/1 'Big Shoulders Stencil Display';letter-spacing:.03em}
+.bb{padding:22px;flex:1}.bb small{display:block;font:600 11px 'IBM Plex Mono';letter-spacing:.14em;color:var(--amber);margin:4px 0 6px}
+.bb p{font-size:16px;line-height:1.55;color:#dcd8cd;margin-bottom:14px}
+.bf{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-top:1px solid #243035}
+.stp{font:700 12px 'Big Shoulders Stencil Display';letter-spacing:.14em;color:#c8102e;border:2px solid #c8102e;padding:3px 8px;transform:rotate(-4deg)}
+.bf em{font:normal 600 14px 'IBM Plex Sans';color:var(--acc2)}
+.brief-c:first-child .bf em{color:#f8cb46}
+.more2{margin-top:20px;font:500 13px 'IBM Plex Mono';color:#7b8584}.more2 a{color:#cfcabd}
 @media (max-width:900px){
- .bar{padding:10px 16px}.bar nav{display:none}
+ .route{height:auto}.rt-pin{position:relative;height:auto;padding:60px 16px}
+ .rt-track{height:auto;margin-top:26px;padding-left:46px}
+ .rt-road{left:14px;right:auto;top:0;bottom:0;width:24px;height:auto;border:0;border-left:2px solid #dfe6ea33;border-right:2px solid #dfe6ea33}
+ .rt-road::after{left:50%;right:auto;top:0;bottom:0;width:3px;height:auto;transform:translateX(-50%);background:repeating-linear-gradient(180deg,var(--amber) 0 22px,transparent 22px 42px)}
+ .stop{position:relative;left:0;bottom:auto;width:auto;margin-bottom:18px}
+ .stop .pin{left:-41px;top:18px;bottom:auto}.stop .pin::after{display:none}
+ .stop .card{position:relative;left:0;right:auto;bottom:auto;width:auto;margin-left:0;opacity:.5;transform:none}
+ .stop.on .card{opacity:1}.stop .ln{display:block}
+ .rt-car{left:26px!important;bottom:auto;top:0;width:56px;transform:translate(-50%,0) rotate(90deg);transition:top .12s linear}.rt-car svg{width:56px}.rt-car::after{display:none}
+ .assign{padding:60px 16px 40px}.briefs{grid-template-columns:1fr}
+}
+/* missions: mission-select board */
+.ops{background:#0b1012;color:#efece3;margin:90px 0 0;padding:90px 6vw;position:relative;overflow:hidden}
+.ops::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+.opsin{max-width:1240px;margin:0 auto;position:relative}
+.ops h2{color:#f4f2eb}.ops .lead{color:#b8b3a6}
+.board{display:grid;grid-template-columns:330px 1fr;gap:26px;margin-top:40px}
+.msel{display:flex;flex-direction:column;gap:10px}
+.m{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;text-align:left;padding:10px;border:1px solid #243035;background:#10171a;transition:border-color .2s,background .2s,transform .2s}
+.m img{width:64px;height:64px;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .3s}
+.m small{display:block;font:600 10.5px 'IBM Plex Mono';letter-spacing:.12em;color:#7b8584}
+.m b{display:block;font:700 18px 'IBM Plex Sans';color:#efece3;margin:2px 0}
+.m em{font:normal 600 13px 'IBM Plex Mono';color:var(--amber)}
+.m i{font:normal 600 10px 'IBM Plex Mono';letter-spacing:.1em;color:#7b8584;border:1px solid #2c3a3f;padding:3px 6px}
+.m i.lv{color:#6ee7a0;border-color:#2c5a44}
+.m:hover{border-color:#3d4c51}
+.m[aria-selected=true]{border-color:var(--amber);background:#171f20;transform:translateX(6px)}
+.m[aria-selected=true] img{filter:none}
+.mp{display:none;border:1px solid #243035;background:#10171a}
+.mp.on{display:block;animation:mpin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes mpin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cover{position:relative;height:300px;background:var(--img) center/cover;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:26px}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,18,.15),rgba(11,16,18,.92))}
+.cover>*{position:relative}
+.ct2 small{font:600 11px 'IBM Plex Mono';letter-spacing:.14em;color:var(--amber)}
+.ct2 h3{font:700 clamp(24px,2.6vw,34px)/1.12 'IBM Plex Sans';letter-spacing:-.02em;color:#fff;max-width:17em;margin-top:6px}
+.hero-n{text-align:right;flex-shrink:0}.hero-n b{display:block;white-space:nowrap;font:700 clamp(36px,4vw,56px)/1 'IBM Plex Sans';letter-spacing:-.04em;color:var(--amber)}
+.hero-n span{font:500 12px 'IBM Plex Mono';color:#cfcabd}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #243035;position:relative}
+.flow li{padding:22px 22px 24px;border-right:1px solid #243035;position:relative}
+.flow li:last-child{border-right:0;background:rgba(232,182,90,.06)}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:20px;width:22px;height:22px;border-radius:50%;background:#10171a;border:1px solid #3d4c51;color:var(--amber);font-size:12px;display:grid;place-items:center;z-index:1}
+.flow .k{display:block;font:600 11px 'IBM Plex Mono';letter-spacing:.12em;color:var(--amber);margin-bottom:8px}
+.flow p{font-size:15.5px;line-height:1.55;color:#dcd8cd}
+.flow mark{color:inherit;transition:background-size .7s cubic-bezier(.6,.1,.2,1),color .3s .3s}.flow mark.on{color:#111}
+.kpis{display:flex;flex-wrap:wrap;border-top:1px solid #243035}
+.kpis div{flex:1;min-width:120px;padding:16px 22px;border-right:1px solid #243035}.kpis div:last-child{border-right:0}
+.kpis b{display:block;font:700 24px 'IBM Plex Sans';letter-spacing:-.02em;color:#f4f2eb}.kpis span{font:500 12px 'IBM Plex Mono';color:#7b8584}
+.acts2{display:flex;flex-wrap:wrap;gap:10px;padding:18px 22px;border-top:1px solid #243035}
+.lk2{border:1.5px solid #3d4c51;color:#efece3;padding:10px 16px;font:600 14px 'IBM Plex Sans';text-decoration:none;display:inline-flex;gap:8px}
+.lk2:hover{border-color:var(--amber);color:var(--amber)}
+/* Q branch */
+.qb{background:#0a2236;background-image:linear-gradient(rgba(127,200,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(127,200,255,.07) 1px,transparent 1px);background-size:32px 32px;color:#e6f1fa;padding:90px 6vw}
+.qbin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
+.qb h2{color:#fff}.qb .lead{color:#a9c4da}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+.chips button{font:600 13px 'IBM Plex Mono';letter-spacing:.04em;border:1px solid #2d5375;padding:8px 12px;color:#cfe6f7}
+.chips button:hover,.chips button.on{background:#7fc8ff;color:#0a2236;border-color:#7fc8ff}
+.pcard{border:1px solid #2d5375;background:rgba(10,34,54,.8);padding:20px;min-height:170px}
+.pcard small{font:600 11px 'IBM Plex Mono';letter-spacing:.14em;color:#7fc8ff}
+.pcard b{display:block;font:700 44px/1 'IBM Plex Sans';letter-spacing:-.04em;color:var(--amber);margin:8px 0 4px}
+.pcard span{color:#e6f1fa;font-size:15px}.pcard p{color:#a9c4da;font-size:14.5px;margin:10px 0 12px}
+.bench{position:relative;height:560px;border:1px solid #2d5375;background:radial-gradient(60% 60% at 50% 60%,rgba(127,200,255,.12),transparent 70%)}
+#buggy{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.hint{position:absolute;left:14px;bottom:12px;font:500 11px 'IBM Plex Mono';letter-spacing:.12em;color:#7fa6c4}
+@media (max-width:900px){
+ .ops,.qb{padding:60px 16px}.board{grid-template-columns:1fr}
+ .msel{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 6px}.msel::-webkit-scrollbar{display:none}
+ .m{grid-template-columns:44px auto;min-width:210px}.m img{width:44px;height:44px}.m i{display:none}.m[aria-selected=true]{transform:none}
+ .cover{height:240px;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:18px}.hero-n{text-align:left}
+ .flow{grid-template-columns:1fr}.flow li{border-right:0;border-bottom:1px solid #243035}.flow li:not(:last-child)::after{content:"↓";right:auto;left:22px;top:auto;bottom:-11px}
+ .qbin{grid-template-columns:1fr}.bench{height:360px;order:-1}
+}
+@media (max-width:900px){
+ .bar{padding:10px 16px;gap:10px;white-space:nowrap}.bar nav{display:none}.bar>b{font-size:11px;letter-spacing:.08em}#skipBtn{display:none}.bar .cta{padding:7px 10px;font-size:11px}
  .hero{grid-template-columns:1fr;padding:84px 18px 40px;min-height:auto}
  #scan{position:relative;width:100%;height:58vw;max-height:420px;order:-1;margin-bottom:-10px}
  .stamp{display:none}.sheet,.sheet:nth-of-type(odd),.sheet:nth-of-type(even){transform:none}.hero .tag{margin-top:14px}
@@ -169,9 +325,18 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+ <canvas id="drive"></canvas>
+ <div class="i-code" id="icode"></div>
+ <div class="i-ch" id="ich"><small></small><b></b><span></span><em></em></div>
+ <div class="i-hint" id="ihint">HOLD TO BOOST · DRAG TO STEER</div>
+ <h2 class="i-name" id="iname"><span>SUMAHAR</span><span>PELLURI</span><small>FOUNDER'S OFFICE · OPERATOR</small></h2>
+ <div class="i-gate" id="igate"><div class="i-tag">CASE FILE 027 · SUMAHAR PELLURI</div><button class="i-go" id="igo">▶ Start the mission</button><small>about 20 seconds · hold to boost · best with sound on</small></div>
+ <button class="i-skip" id="iskip" aria-hidden="false">SKIP INTRO ›</button>
+</div>
 <header class="bar">
  <b>CASE FILE · S. PELLURI</b><span class="sp"></span>
- <nav><a href="#who">Who I am</a><a href="#record">Where I've worked</a><a href="#work">What I did</a><a href="#next">What's next</a></nav>
+ <nav><a href="#who">Who I am</a><a href="#record">The route</a><a href="#work">What I did</a><a href="#car">The car</a><a href="#next">What's next</a></nav>
  <button class="mono" id="skipBtn" style="font-size:12px;letter-spacing:.08em;opacity:.8">SKIP TO THE WORK</button>
  <a class="cta" href="#contact">Book a call</a>
 </header>
@@ -223,114 +388,126 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
  </div>
 </section>
 
-<section class="sheet" id="record" data-file="02 · THE RECORD">
- <div class="eyebrow">02 · WHERE I'VE WORKED</div>
- <h2>Engineer, then analyst, then operator.</h2>
- <p class="lead">Each step added one skill. The last one put them all to work.</p>
- <ol class="log">
-  <li><time>→ 2022</time><span class="dot"></span><div><h3>VIT, Vellore <small>B.Tech, Mechanical</small></h3><p>Designed the hybrid braking system on our BAJA buggy. The team placed <mark>All India Rank 8</mark> in Enduro.</p></div></li>
-  <li><time>JAN–JUN 22</time><span class="dot"></span><div><h3>Myntra <small>Data Analyst Intern</small></h3><p>Built a conversion-funnel analysis from scratch. It fed a <mark>CEO-level budget reallocation</mark> across acquisition channels.</p></div></li>
-  <li><time>JUL 22–JAN 24</time><span class="dot"></span><div><h3>Wipro <small>Project Engineer</small></h3><p>Client side: Zoho CRM reporting, acquisition and retention analysis for SMB accounts.</p></div></li>
-  <li class="big"><time>JAN 24–JUN 26</time><span class="dot"></span><div><h3>Rabbit Invest <small>2nd hire → Lead, Operations &amp; Automation</small></h3><p>Joined about a week after it started. Built operations from zero, fixed the data, and made the case for B2B2C. <mark>Promoted to Lead</mark> after about 18 months.</p></div></li>
-  <li><time>2026–27</time><span class="dot"></span><div><h3>Masters' Union <small>PGP in Technology &amp; Business Management</small></h3><p>Shipping AI products and leading the AI &amp; Analytics Wing as Vice President.</p></div></li>
- </ol>
+<section class="route" id="record" aria-labelledby="rth">
+ <div class="rt-pin">
+  <div class="rt-head"><div class="eyebrow" style="color:var(--amber)">02 · WHERE I'VE WORKED</div><h2 id="rth">The route so far.</h2><p class="lead">Engineer, then analyst, then operator. Scroll to drive it.</p></div>
+  <div class="rt-track"><div class="rt-road"></div><ol class="rt-stops"><li class="stop" data-i="0" style="--x:6%"><span class="pin"></span><div class="card"><small>→ 2022</small><h3>VIT, Vellore</h3><p class="role">B.Tech, Mechanical</p><p class="ln">Designed the hybrid braking system on our BAJA buggy.</p><div class="num"><b>AIR 8</b><span>BAJA SAE India, Enduro</span></div></div></li><li class="stop" data-i="1" style="--x:28%"><span class="pin"></span><div class="card"><small>JAN–JUN 2022</small><h3>Myntra</h3><p class="role">Data Analyst Intern</p><p class="ln">Built a conversion-funnel analysis from scratch.</p><div class="num"><b>CEO-level</b><span>budget reallocation it fed</span></div></div></li><li class="stop" data-i="2" style="--x:50%"><span class="pin"></span><div class="card"><small>JUL 2022–JAN 2024</small><h3>Wipro</h3><p class="role">Project Engineer</p><p class="ln">Client side: Zoho CRM reporting, acquisition and retention analysis for SMB accounts.</p><div class="num"><b>Client side</b><span>CRM and retention analysis</span></div></div></li><li class="stop big" data-i="3" style="--x:72%"><span class="pin"></span><div class="card"><small>JAN 2024–JUN 2026</small><h3>Rabbit Invest</h3><p class="role">2nd hire → Lead, Operations & Automation</p><p class="ln">Joined a week after it started. Built ops from zero, fixed the data, made the B2B2C case.</p><div class="num"><b>₹2,000 Cr</b><span>AUM on the B2B2C platform</span></div></div></li><li class="stop" data-i="4" style="--x:94%"><span class="pin"></span><div class="card"><small>2026–27</small><h3>Masters' Union</h3><p class="role">PGP-TBM · VP, AI & Analytics Wing</p><p class="ln">Shipping AI products and leading the AI & Analytics Wing.</p><div class="num"><b>4 builds</b><span>live AI and web products</span></div></div></li></ol><div class="rt-car" id="rtcar"><svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="#e8b65a" stroke-width="3" stroke-linejoin="round"><path d="M22 44 L34 14 L70 12 L86 30 L100 34"/><path d="M34 14 L46 44 M70 12 L64 44 M50 26 H78"/></g><rect x="40" y="30" width="16" height="12" rx="3" fill="#2a3338"/><path d="M14 46 H104 L98 52 H20 Z" fill="#1b2226" stroke="#e8b65a" stroke-width="1.5"/><text x="58" y="50" font-family="IBM Plex Mono" font-size="6" fill="#e8b65a" text-anchor="middle">08</text><circle cx="26" cy="54" r="13" fill="#0c0f11" stroke="#3d4c51" stroke-width="5"/><circle cx="26" cy="54" r="4" fill="#e8b65a"/><circle cx="94" cy="54" r="13" fill="#0c0f11" stroke="#3d4c51" stroke-width="5"/><circle cx="94" cy="54" r="4" fill="#e8b65a"/><path d="M104 36 l10 -2" stroke="#fff2dc" stroke-width="2"/></svg></div></div>
+ </div>
+</section>
+<section class="ops" id="work" aria-labelledby="workh">
+ <div class="opsin">
+  <div class="eyebrow" style="color:var(--amber)">03 · WHAT I DID</div>
+  <h2 id="workh">Four missions. Pick one.</h2>
+  <p class="lead">Each one: the problem, what I did, the result, and proof you can open. Mission 01 is the one I'd most like to be asked about.</p>
+  <div class="board">
+   <div class="msel" role="tablist" aria-label="Missions">
+    <button class="m" role="tab" aria-selected="true" aria-controls="mp1" id="m1" data-i="0"><img src="/assets/img/rabbit-team.webp" alt=""><span><small>MISSION 01 · FINTECH</small><b>Rabbit Invest</b><em>₹2,000 Cr</em></span><i>COMPLETE</i></button>
+    <button class="m" role="tab" aria-selected="false" aria-controls="mp2" id="m2" data-i="1"><img src="/assets/img/nutrisathi.webp" alt=""><span><small>MISSION 02 · AI PRODUCT</small><b>NutriSathi</b><em>Live</em></span><i class="lv">LIVE</i></button>
+    <button class="m" role="tab" aria-selected="false" aria-controls="mp3" id="m3" data-i="2"><img src="/assets/img/decco-stall.webp" alt=""><span><small>MISSION 03 · D2C</small><b>Decco Store</b><em>100 orders</em></span><i>COMPLETE</i></button>
+    <button class="m" role="tab" aria-selected="false" aria-controls="mp4" id="m4" data-i="3"><img src="/assets/img/boardiq.webp" alt=""><span><small>MISSION 04 · AI DECISIONS</small><b>BoardIQ</b><em>9 steps</em></span><i class="lv">LIVE</i></button>
+   </div>
+
+   <article class="mp on" id="mp1" role="tabpanel" aria-labelledby="m1">
+    <div class="cover" style="--img:url(/assets/img/rabbit-team.webp)"><div class="ct2"><small>MISSION 01 · OPERATIONS · FOUNDING TEAM</small><h3>From a small B2C app to a ₹2,000 Cr B2B2C platform</h3></div><div class="hero-n"><b>₹2,000 Cr</b><span>AUM on the platform</span></div></div>
+    <ol class="flow">
+     <li><span class="k">01 · THE PROBLEM</span><p>The B2C app reached about ₹2.5 Cr AUM in its first year. Investor data from CAMS, KFin and AMFI was only about 50% accurate, and operations were manual.</p></li>
+     <li><span class="k">02 · WHAT I DID</span><p>Built operations from zero: SOPs, KPIs and data checks at the source. Automated about 80% of repeat work. Built the case to sell the platform to mutual fund distributors (B2B2C).</p></li>
+     <li><span class="k">03 · THE RESULT</span><p>Live May 2025: <mark>55 distributors, 5,000 investors, ₹2,000 Cr AUM</mark>. Data accuracy 50% → 95%. Conversion 10% → 50%.</p></li>
+    </ol>
+    <div class="kpis"><div><b>50→95%</b><span>data accuracy</span></div><div><b>~80%</b><span>ops automated</span></div><div><b>10→50%</b><span>conversion</span></div><div><b>18 mo</b><span>to Lead</span></div></div>
+    <div class="acts2"><button class="lk2 voice" data-clip="story-5">▶ Hear me tell it</button><a class="lk2" href="https://wa.me/918331957491?text=Hi%20Sumahar%2C%20can%20you%20walk%20me%20through%20the%20Rabbit%20Invest%20work%3F" target="_blank" rel="noopener">Ask me for the walkthrough →</a></div>
+   </article>
+
+   <article class="mp" id="mp2" role="tabpanel" aria-labelledby="m2">
+    <div class="cover" style="--img:url(/assets/img/nutrisathi.webp)"><div class="ct2"><small>MISSION 02 · PRODUCT · SOLO BUILD</small><h3>NutriSathi: a food-label checker people use today</h3></div><div class="hero-n"><b>Live</b><span>nutrisathi.app</span></div></div>
+    <ol class="flow">
+     <li><span class="k">01 · THE PROBLEM</span><p>Packaged-food labels in India are hard to read. Most people can't tell what the ingredients mean for their own health.</p></li>
+     <li><span class="k">02 · WHAT I DID</span><p>Built and shipped it alone on Next.js, Supabase and Vercel. It reads ingredients against the user's health context and explains them in plain words.</p></li>
+     <li><span class="k">03 · THE RESULT</span><p><mark>Live at nutrisathi.app</mark>, with improvements going out almost every day.</p></li>
+    </ol>
+    <div class="kpis"><div><b>Solo</b><span>build</span></div><div><b>Live</b><span>public app</span></div><div><b>Daily</b><span>releases</span></div></div>
+    <div class="acts2"><a class="lk2" href="https://nutrisathi.app" target="_blank" rel="noopener">Open NutriSathi ↗</a></div>
+   </article>
+
+   <article class="mp" id="mp3" role="tabpanel" aria-labelledby="m3">
+    <div class="cover" style="--img:url(/assets/img/decco-stall.webp)"><div class="ct2"><small>MISSION 03 · D2C · TEAM PROJECT</small><h3>Decco Store: selling to strangers, online and face to face</h3></div><div class="hero-n"><b>100</b><span>orders</span></div></div>
+    <ol class="flow">
+     <li><span class="k">01 · THE PROBLEM</span><p>Launch a home-decor brand from nothing and get real people to pay for it.</p></li>
+     <li><span class="k">02 · WHAT I DID</span><p>With the team: the storefront, catalogue, pricing and campaigns, plus a physical stall where we sold in person.</p></li>
+     <li><span class="k">03 · THE RESULT</span><p><mark>100 orders</mark> from real customers.</p></li>
+    </ol>
+    <div class="kpis"><div><b>100</b><span>orders</span></div><div><b>Online</b><span>+ a stall</span></div></div>
+    <div class="acts2"><button class="lk2 voice" data-clip="tour-5b">▶ Hear me tell it</button><a class="lk2" href="https://decco-store.lovable.app" target="_blank" rel="noopener">Visit the store ↗</a></div>
+   </article>
+
+   <article class="mp" id="mp4" role="tabpanel" aria-labelledby="m4">
+    <div class="cover" style="--img:url(/assets/img/boardiq.webp)"><div class="ct2"><small>MISSION 04 · AI · SOLO BUILD</small><h3>BoardIQ: AI advice you can check before you trust it</h3></div><div class="hero-n"><b>9 steps</b><span>objective → board memo</span></div></div>
+    <ol class="flow">
+     <li><span class="k">01 · THE PROBLEM</span><p>Investors are asked to trust AI verdicts they can't inspect.</p></li>
+     <li><span class="k">02 · WHAT I DID</span><p>Built a platform on Gemini that frames the decision, checks the data first, then gives a verdict with every step of its reasoning shown.</p></li>
+     <li><span class="k">03 · THE RESULT</span><p><mark>Live</mark>, and my AI in Business capstone.</p></li>
+    </ol>
+    <div class="kpis"><div><b>9</b><span>steps shown</span></div><div><b>Live</b><span>on Render</span></div></div>
+    <div class="acts2"><a class="lk2" href="https://investment-analysis-engine.onrender.com" target="_blank" rel="noopener">Open BoardIQ ↗</a></div>
+   </article>
+  </div>
+ </div>
 </section>
 
-<section class="sheet" id="work" data-file="03 · THE OPERATIONS">
- <div class="eyebrow">03 · WHAT I DID</div>
- <h2>Four files. Each one: the problem, what I did, the result.</h2>
- <p class="lead">Start with the first. It is the one I'd most like to be asked about.</p>
- <div class="tabs" role="tablist">
-  <button class="tab" role="tab" aria-selected="true" aria-controls="c1" id="t1">FILE 01<b>Rabbit Invest</b></button>
-  <button class="tab" role="tab" aria-selected="false" aria-controls="c2" id="t2">FILE 02<b>NutriSathi</b></button>
-  <button class="tab" role="tab" aria-selected="false" aria-controls="c3" id="t3">FILE 03<b>Decco Store</b></button>
-  <button class="tab" role="tab" aria-selected="false" aria-controls="c4" id="t4">FILE 04<b>BoardIQ</b></button>
+<section class="qb" id="car" aria-labelledby="qbh">
+ <div class="qbin">
+  <div class="qtxt">
+   <div class="eyebrow" style="color:#7fc8ff">Q BRANCH · THE VEHICLE</div>
+   <h2 id="qbh">Every part of this car is a skill I've used in a real business.</h2>
+   <p class="lead">I helped build a BAJA buggy at VIT. Tap a part to see the skill and the number behind it.</p>
+   <div class="chips" role="group" aria-label="Car parts">
+    <button data-p="brakes">Brakes</button><button data-p="engine">Engine</button><button data-p="accelerator">Accelerator</button><button data-p="steering">Steering</button><button data-p="fuel">Fuel tank</button><button data-p="nav">Navigation</button><button data-p="cluster">Gauges</button>
+   </div>
+   <div class="pcard" id="pcard" aria-live="polite">
+    <small id="pk">TAP A PART</small><b id="pb">—</b><span id="pl">Start with the brakes. That's where my work started.</span>
+    <p id="pd"></p><button class="lk2" id="pgo" hidden>See the mission →</button>
+   </div>
+  </div>
+  <div class="bench"><canvas id="buggy" aria-label="3D BAJA buggy. Use the part buttons to explore."></canvas><div class="hint" id="hint">drag to turn · tap a part</div></div>
  </div>
- <div class="folder">
-  <article class="case on" id="c1" role="tabpanel" aria-labelledby="t1">
-   <div>
-    <div class="eyebrow">OPERATIONS · FINTECH · FOUNDING TEAM</div>
-    <h3>From a small B2C app to a ₹2,000 Cr B2B2C platform</h3>
-    <ol class="steps">
-     <li><b>THE PROBLEM</b><p>The B2C app reached about ₹2.5 Cr AUM in its first year. Investor data from CAMS, KFin and AMFI was only about 50% accurate, and most operations were manual.</p></li>
-     <li><b>WHAT I DID</b><p>Built operations from zero: SOPs, KPI tracking, and data checks at the source. Automated about 80% of the repeat work with Python and Apps Script. Ran a competitor teardown and a cost-vs-revenue case for selling the platform to mutual fund distributors (B2B2C).</p></li>
-     <li><b>THE RESULT</b><p>B2B2C went live in May 2025 and grew to <mark>55 distributors, 5,000 investors and ₹2,000 Cr AUM</mark>. Data accuracy went from 50% to 95%. Sales conversion went from 10% to 50%.</p></li>
-     <li><b>WHAT IT SHOWS</b><p>I can take a founder's messy problem, own it end to end, and leave a system behind.</p></li>
-    </ol>
-   </div>
-   <aside class="side"><img src="/assets/img/rabbit-team.webp" alt="The Rabbit Invest team at work" loading="lazy"><div class="big">₹2,000 Cr</div><div class="cap">AUM on the platform · May 2025 onwards</div>
-    <div class="links"><button class="lk voice" data-clip="story-5">▶ Hear me tell it <span>my voice</span></button><a class="lk" href="https://wa.me/918331957491?text=Hi%20Sumahar%2C%20can%20you%20walk%20me%20through%20the%20Rabbit%20Invest%20work%3F" target="_blank" rel="noopener">Ask me for the walkthrough <span>→</span></a></div></aside>
-  </article>
-  <article class="case" id="c2" role="tabpanel" aria-labelledby="t2">
-   <div>
-    <div class="eyebrow">PRODUCT · AI · SOLO BUILD</div>
-    <h3>NutriSathi: a food-label checker people can use today</h3>
-    <ol class="steps">
-     <li><b>THE PROBLEM</b><p>Packaged-food labels in India are hard to read. Most people can't tell what the ingredients mean for their own health.</p></li>
-     <li><b>WHAT I DID</b><p>Built and shipped it on my own with Next.js, Supabase and Vercel. It reads a label's ingredients against the user's health context and explains them in plain words.</p></li>
-     <li><b>THE RESULT</b><p><mark>Live at nutrisathi.app</mark>, with small improvements going out almost every day.</p></li>
-     <li><b>WHAT IT SHOWS</b><p>I don't stop at the slide. I ship, then keep improving.</p></li>
-    </ol>
-   </div>
-   <aside class="side"><img src="/assets/img/nutrisathi.webp" alt="NutriSathi app screen" loading="lazy"><div class="big">Live</div><div class="cap">nutrisathi.app</div>
-    <div class="links"><a class="lk" href="https://nutrisathi.app" target="_blank" rel="noopener">Open NutriSathi <span>↗</span></a></div></aside>
-  </article>
-  <article class="case" id="c3" role="tabpanel" aria-labelledby="t3">
-   <div>
-    <div class="eyebrow">D2C · GROWTH · TEAM PROJECT</div>
-    <h3>Decco Store: selling to strangers, online and face to face</h3>
-    <ol class="steps">
-     <li><b>THE PROBLEM</b><p>Launch a home-decor brand from nothing and get real people to pay for it.</p></li>
-     <li><b>WHAT I DID</b><p>With the team: the storefront, catalogue, pricing and campaigns, plus a physical stall where we sold in person.</p></li>
-     <li><b>THE RESULT</b><p><mark>100 orders</mark> from real customers.</p></li>
-     <li><b>WHAT IT SHOWS</b><p>I know what it takes to make a stranger buy, and I'm comfortable on the shop floor.</p></li>
-    </ol>
-   </div>
-   <aside class="side"><img src="/assets/img/decco-stall.webp" alt="The Decco Store stall" loading="lazy"><div class="big">100</div><div class="cap">orders</div>
-    <div class="links"><button class="lk voice" data-clip="tour-5b">▶ Hear me tell it <span>my voice</span></button><a class="lk" href="https://decco-store.lovable.app" target="_blank" rel="noopener">Visit the store <span>↗</span></a></div></aside>
-  </article>
-  <article class="case" id="c4" role="tabpanel" aria-labelledby="t4">
-   <div>
-    <div class="eyebrow">AI · DECISION-MAKING · SOLO BUILD</div>
-    <h3>BoardIQ: AI advice you can check before you trust it</h3>
-    <ol class="steps">
-     <li><b>THE PROBLEM</b><p>Investors are asked to trust AI verdicts they can't inspect.</p></li>
-     <li><b>WHAT I DID</b><p>Built a platform on Gemini that frames the decision, checks the data first, and only then gives a verdict, with every step of its reasoning shown.</p></li>
-     <li><b>THE RESULT</b><p><mark>Live</mark>: 9 steps from objective to board memo. My AI in Business capstone.</p></li>
-     <li><b>WHAT IT SHOWS</b><p>I use AI where it helps a decision, and I make it show its working.</p></li>
-    </ol>
-   </div>
-   <aside class="side"><img src="/assets/img/boardiq.webp" alt="BoardIQ screen" loading="lazy"><div class="big">9 steps</div><div class="cap">from objective to board memo</div>
-    <div class="links"><a class="lk" href="https://investment-analysis-engine.onrender.com" target="_blank" rel="noopener">Open BoardIQ <span>↗</span></a></div></aside>
-  </article>
- </div>
- <p class="more">More work: <a href="/garage.html">the 3D garage and full logbook</a><a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
 </section>
 
-<section class="sheet" id="next" data-file="04 · NEXT ASSIGNMENT">
- <div class="eyebrow">04 · WHAT I WANT TO DO NEXT</div>
- <h2>Do the same work at a company I already use.</h2>
- <p class="lead">I built one page for each, inside that company's own story. Pick one.</p>
- <div class="next">
-  <a class="co bk" href="/blinkit/"><span class="pin">FILE 05</span><span class="why">WHY BLINKIT</span><h3>10-minute delivery runs on operations.</h3><p>Promises that fast only hold when the data and the processes behind them are right. That is the work I did at Rabbit Invest.</p><span class="go">OPEN THE BLINKIT FILE →</span></a>
-  <a class="co tw" href="/thewholetruth/"><span class="pin">FILE 06</span><span class="why">WHY THE WHOLE TRUTH</span><h3>Nothing to hide, on the label and in the work.</h3><p>I built NutriSathi because food labels are hard to read. The Whole Truth puts the ingredients on the front. Same belief.</p><span class="go">OPEN THE WHOLE TRUTH FILE →</span></a>
+<section class="assign" id="next" aria-labelledby="nxh">
+ <div class="asin">
+  <div class="eyebrow" style="color:var(--amber)">04 · WHAT I WANT TO DO NEXT</div>
+  <h2 id="nxh">Next assignment: the same work, at a company I already use.</h2>
+  <p class="lead">For each one I studied a real problem from public reports, and wrote how I'd fix it. Inside their own look and story.</p>
+  <div class="briefs">
+   <a class="brief-c" href="/blinkit/" style="--acc:#f8cb46;--acc2:#0c831f">
+    <div class="bh"><span>ASSIGNMENT 05</span><b>BLINKIT</b></div>
+    <div class="bb"><small>THE PROBLEM</small><p>About 1.8% of order value lost to expired, damaged and missing stock in one quarter, while 750+ new stores open.</p>
+    <small>MY ANGLE</small><p>A first-60-days playbook for every new dark store: data checked at the source, every day.</p></div>
+    <div class="bf"><span class="stp">AWAITING YOUR CALL</span><em>Open the briefing →</em></div>
+   </a>
+   <a class="brief-c" href="/thewholetruth/" style="--acc:#93385d;--acc2:#c1fe64">
+    <div class="bh"><span>ASSIGNMENT 06</span><b>THE WHOLE TRUTH</b></div>
+    <div class="bb"><small>THE PROBLEM</small><p>Most people can't tell what's really in packaged food. The Whole Truth puts the ingredients on the front.</p>
+    <small>MY ANGLE</small><p>I built NutriSathi to read labels for people. Same belief, from the other side of the pack.</p></div>
+    <div class="bf"><span class="stp">AWAITING YOUR CALL</span><em>Open the briefing →</em></div>
+   </a>
+  </div>
+  <p class="more2">Also drafted: <a href="/zerodha/">Zerodha</a> · <a href="/smallcase/">smallcase</a> · <a href="/sarvam/">Sarvam AI</a></p>
  </div>
- <p class="more">Also drafted: <a href="/zerodha/">Zerodha</a><a href="/smallcase/">smallcase</a><a href="/sarvam/">Sarvam AI</a></p>
 </section>
 </main>
 
 <section class="contact" id="contact">
- <div class="eyebrow" style="color:var(--amber)">05 · LET'S TALK</div>
- <h2>Give me a problem. I'll come back with a plan.</h2>
- <p class="lead">A 15-minute call is enough to see if I'm useful to you.</p>
+ <div class="eyebrow" style="color:var(--amber)">05 · ACCEPT THE MISSION</div>
+ <h2>One 15-minute call. Bring a problem.</h2>
+ <p class="lead">I'll come back with where I'd look first. <span class="hand" style="color:var(--amber);font-size:22px">(this file will not self-destruct)</span></p>
  <div class="btns">
-  <a class="b1" href="https://wa.me/918331957491?text=Hi%20Sumahar%2C%20I%20saw%20your%20portfolio.%20Let%27s%20talk." target="_blank" rel="noopener">Book a call on WhatsApp</a>
+  <a class="b1" href="https://wa.me/918331957491?text=Hi%20Sumahar%2C%20I%20saw%20your%20portfolio.%20Let%27s%20talk." target="_blank" rel="noopener">Accept: book a call on WhatsApp</a>
   <a class="b2" href="mailto:sumahar.pelluri2027@mastersunion.org">Email me</a>
   <a class="b2" href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn</a>
   <a class="b2" href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
  </div>
 </section>
-<footer class="foot"><span>© Sumahar Pelluri</span><a href="/garage.html">The 3D garage</a><span>Company pages are independent concepts, not affiliated with those companies.</span></footer>
+<footer class="foot"><span>© Sumahar Pelluri</span><span>Company pages are independent concepts, not affiliated with those companies.</span></footer>
 
 <div class="brief" id="brief" role="status" aria-live="polite"><div class="w" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="cap"><small id="bstep">BRIEFING</small><span id="bcap"></span></div><button id="bstop">STOP</button></div>
 
@@ -341,7 +518,7 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
  <li><b>BoardIQ: AI investment decisions you can check</b><span>Solo build, live. <a href="https://investment-analysis-engine.onrender.com">Open</a>.</span></li>
  <li><b>Myntra: conversion-funnel analysis</b><span>Fed a CEO-level budget reallocation.</span></li>
  <li><b>VP, AI &amp; Analytics Wing, Masters' Union</b><span>Four problem statements shortlisted for Case Union 4.0; built the Wing's website.</span></li>
- <li><b>Everything else</b><span><a href="/garage.html">The 3D garage and logbook</a> · <a href="/assets/Sumahar-Pelluri-CV.pdf">CV</a></span></li>
+ <li><b>Everything else</b><span><a href="/assets/Sumahar-Pelluri-CV.pdf">CV (PDF)</a></span></li>
 </ol></div>
 <script type="module" src="/src/story/main.js"></script>
 </body>

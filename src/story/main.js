@@ -1,3 +1,4 @@
+import { playDriveScore } from './score.js';
 // The Sumahar File: identity-scan portrait, declassify-on-scroll, case tabs, voice briefing.
 import * as THREE from 'three';
 
@@ -68,7 +69,53 @@ function scan() {
   img.onerror = () => { cv.classList.add('fallback'); stamp(); };
 }
 function stamp() { $('#stamp').classList.add('on'); }
-scan();
+/* ---------- 1b. opening titles: my BAJA buggy drives through four chapter gates, then the page opens ---------- */
+const CHAPTERS = [
+  { word: 'ENGINEER', line: "VIT · MECHANICAL · BAJA SAE INDIA", big: 'All India Rank 8', img: '' },
+  { word: 'ANALYST', line: 'MYNTRA · CONVERSION-FUNNEL ANALYSIS', big: 'CEO-level budget call', img: '' },
+  { word: 'OPERATOR', line: 'RABBIT INVEST · 2ND HIRE → LEAD', big: '₹2,000 Cr platform', img: '' },
+  { word: 'BUILDER', line: "MASTERS' UNION · AI PRODUCTS", big: 'NutriSathi, live', img: '' },
+];
+function intro() {
+  const el = $('#intro');
+  let seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; } catch {}
+  if (still || seen || !el) { el && el.classList.add('gone'); scan(); return; }
+  document.documentElement.style.overflow = 'hidden';
+  el.style.setProperty('--x', innerWidth / 2 + 'px'); el.style.setProperty('--y', innerHeight / 2 + 'px');
+  const full = Math.hypot(innerWidth, innerHeight) / 2 + 40;
+  let music = null, drive = null, over = false, hintT = 0;
+  let raf = 0; const tweenR = (to, ms) => { cancelAnimationFrame(raf); const from = parseFloat(el.style.getPropertyValue('--r')) || 0, t0 = performance.now();
+    (function f(now) { const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; el.style.setProperty('--r', from + (to - from) * e + 'px'); if (k < 1) raf = requestAnimationFrame(f); })(t0); };
+  const finish = (fast) => {
+    if (over) return; over = true; try { sessionStorage.setItem('introSeen', '1'); } catch {}
+    clearTimeout(hintT); scan(); $('#igate').classList.add('off'); $('#ihint').classList.remove('on');
+    if (music) fast ? music.stop() : setTimeout(() => music.stop(), 3000);
+    tweenR(full, fast ? 450 : 1000);
+    setTimeout(() => { if (drive) drive.stop(); el.classList.add('gone'); document.documentElement.style.overflow = ''; }, (fast ? 450 : 1000) + 40);
+  };
+  const start = async () => {
+    $('#igate').classList.add('off');
+    try { music = playDriveScore(); window.__score = music; } catch {}
+    try { await document.fonts.ready; } catch {}
+    let mod; try { mod = await import('./drive.ts'); } catch { finish(true); return; }
+    try {
+      drive = mod.startDrive($('#drive'), CHAPTERS, {
+        onGate(i) { const c = CHAPTERS[i], ch = $('#ich'); ch.classList.remove('on'); void ch.offsetWidth;
+          ch.querySelector('small').textContent = 'CHAPTER 0' + (i + 1); ch.querySelector('b').textContent = c.word; ch.querySelector('span').textContent = c.line; ch.querySelector('em').textContent = c.big; ch.classList.add('on');
+          if (music) music.gate(i); },
+        onBoost(on) { $('#ihint').classList.toggle('b', on); $('#ihint').textContent = on ? 'BOOST' : 'HOLD TO BOOST · DRAG TO STEER'; if (music) music.boost(on); },
+        onFinale() { $('#ihint').classList.remove('on'); $('#ich').classList.remove('on'); $('#iname').classList.add('on'); if (music) music.finale(); setTimeout(() => finish(false), 3600); },
+      });
+    } catch { finish(true); return; }
+    $('#ihint').classList.add('on'); hintT = setTimeout(() => $('#ihint').classList.remove('on'), 6000);
+    const code = 'MISSION: MEET THE OPERATOR'; let i = 0; const ty = setInterval(() => { $('#icode').textContent = code.slice(0, ++i); if (i >= code.length) clearInterval(ty); }, 30);
+  };
+  $('#igo').addEventListener('click', start);
+  $('#igo').focus();
+  $('#iskip').addEventListener('click', () => finish(true));
+  addEventListener('keydown', function k(e) { if (e.key === 'Escape') { removeEventListener('keydown', k); finish(true); } });
+}
+intro();
 
 /* ---------- 2. declassify on scroll: redaction bars lift, highlighter swipes ---------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -87,17 +134,33 @@ function count(el) {
   (function f(now) { const k = Math.min(1, (now - t0) / 1300), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(f); })(t0);
 }
 
-/* ---------- 3. case-file tabs ---------- */
-const tabs = $$('.tab');
+/* ---------- 3. mission select ---------- */
+const tabs = $$('.m');
 function openTab(i, focus) {
   tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; $('#' + t.getAttribute('aria-controls')).classList.toggle('on', k === i); });
   if (focus) tabs[i].focus();
-  $$('#c' + (i + 1) + ' mark').forEach((m) => setTimeout(() => m.classList.add('on'), 150));
+  $$('#mp' + (i + 1) + ' mark').forEach((m) => setTimeout(() => m.classList.add('on'), 250));
 }
 tabs.forEach((t, i) => {
   t.addEventListener('click', () => openTab(i));
-  t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') openTab((i + 1) % tabs.length, true); if (e.key === 'ArrowLeft') openTab((i + tabs.length - 1) % tabs.length, true); });
+  t.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); openTab((i + 1) % tabs.length, true); } if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); openTab((i + tabs.length - 1) % tabs.length, true); } });
 });
+
+/* ---------- 3b. Q Branch: the car, loaded when it comes near the screen ---------- */
+let qb = null, PARTS = null;
+function showPart(id) {
+  const p = PARTS[id]; $('#pk').textContent = (p.name + ' · ' + p.skill).toUpperCase(); $('#pb').textContent = p.big; $('#pl').textContent = p.label; $('#pd').textContent = p.text;
+  const g = $('#pgo'); g.hidden = false; g.textContent = p.go.id === 'record' ? 'See where I\'ve worked →' : 'See the mission →'; g.onclick = () => { if (p.go.tab !== undefined) openTab(p.go.tab); $('#' + p.go.id).scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); };
+  $$('.chips button').forEach((b) => b.classList.toggle('on', b.dataset.p === id)); $('#hint').style.opacity = 0;
+  if (qb) qb.select(id);
+}
+const qo = new IntersectionObserver(async ([e]) => {
+  if (!e.isIntersecting) return; qo.disconnect();
+  const mod = await import('./qbranch.ts'); PARTS = mod.PARTS;
+  try { qb = mod.startQBranch($('#buggy'), showPart); } catch { $('#buggy').style.display = 'none'; }
+}, { rootMargin: '400px' });
+qo.observe($('#car'));
+$$('.chips button').forEach((b) => b.addEventListener('click', async () => { if (!PARTS) PARTS = (await import('./qbranch.ts')).PARTS; showPart(b.dataset.p); }));
 
 /* ---------- 4. voice: one unlocked player, single clips and the 60-second briefing ---------- */
 const player = new Audio(); player.preload = 'none';
@@ -149,4 +212,26 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') { skip.classList.re
 /* ---------- 6. top-bar section highlight ---------- */
 const links = $$('.bar nav a');
 const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['who', 'record', 'work', 'next'].forEach((id) => so.observe($('#' + id)));
+['who', 'record', 'work', 'car', 'next'].forEach((id) => so.observe($('#' + id)));
+
+/* ---------- 7. the route: the buggy drives my career as you scroll ---------- */
+(() => {
+  const sec = $('#record'), track = $('.rt-track'), car = $('#rtcar'), stops = $$('.stop');
+  if (!sec || !car) return;
+  const upd = () => {
+    const mobile = innerWidth < 900;
+    let p, act = 0;
+    if (!mobile) {
+      const top = sec.getBoundingClientRect().top, span = sec.offsetHeight - innerHeight;
+      p = Math.max(0, Math.min(1, -top / span));
+      car.style.left = 6 + p * 88 + '%'; car.style.top = '';
+      act = Math.round(p * (stops.length - 1));
+    } else {
+      const b = track.getBoundingClientRect(); p = Math.max(0, Math.min(1, (innerHeight * 0.45 - b.top) / b.height));
+      car.style.top = p * (b.height - 40) + 'px';
+      let best = 1e9; stops.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * 0.45); if (d < best) { best = d; act = i; } });
+    }
+    stops.forEach((s, i) => { s.classList.toggle('on', i === act); s.classList.toggle('passed', i < act); });
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+})();

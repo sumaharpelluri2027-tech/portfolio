@@ -189,31 +189,49 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
 .i-skip:hover{color:var(--amber);border-color:var(--amber)}
 @media (max-width:900px){.i-cut{left:16px;right:16px;width:auto;top:62%}.i-name{left:16px;top:66%}.i-code{left:16px;top:80px;font-size:11px}}
 
-/* route */
-.route{position:relative;height:340vh;background:#0b1012;color:#efece3}
-.rt-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:70px 6vw 40px;overflow:hidden}
-.rt-head{max-width:1240px;margin:0 auto 0;width:100%}.route h2{color:#f4f2eb}.route .lead{color:#b8b3a6}
-.rt-track{position:relative;max-width:1240px;width:100%;margin:40px auto 0;height:430px}
-.rt-road{position:absolute;left:0;right:0;bottom:60px;height:34px;background:#181e21;border-top:2px solid #dfe6ea33;border-bottom:2px solid #dfe6ea33}
+/* route: the story */
+.route{position:relative;height:calc(var(--n) * 85vh + 100vh);background:#0b1012;color:#efece3}
+.rt-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:78px 6vw 22px;overflow:hidden;max-width:1360px;margin:0 auto}
+.rt-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.route h2{color:#f4f2eb;font-size:clamp(28px,3.4vw,46px);margin:0}
+.play{white-space:nowrap}.play span{font:500 11px 'IBM Plex Mono';opacity:.7;margin-left:4px}
+.stage{position:relative;flex:1;margin:22px 0 10px;min-height:0}
+.pan{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:40px;align-items:center;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;pointer-events:none}
+.pan.on{opacity:1;transform:none;pointer-events:auto}
+.pmed{position:relative;height:100%;max-height:420px;display:flex;align-items:center;justify-content:center}
+.pmed img{width:100%;height:100%;max-height:400px;object-fit:cover;border:8px solid #f4f2eb;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:rotate(-1.5deg)}
+.pmed img.sm{position:absolute;right:-14px;bottom:-14px;width:44%;height:auto;max-height:none;aspect-ratio:4/3;transform:rotate(3deg);border-width:6px}
+.viz{width:100%;max-width:440px;height:auto;max-height:100%}
+.viz.tx{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border:1px solid #243035;padding:40px;background:#10171a;min-height:260px}
+.viz.tx b{font:800 clamp(56px,6vw,88px)/.9 'Big Shoulders Stencil Display';color:#f4f2eb}.viz.tx span{font:500 14px 'IBM Plex Mono';color:#9fa3a2;margin-top:10px}
+.ptx small{font:600 11.5px 'IBM Plex Mono';letter-spacing:.14em;color:var(--amber)}
+.ptx h3{font:700 clamp(26px,2.8vw,40px)/1.1 'IBM Plex Sans';letter-spacing:-.02em;color:#f4f2eb;margin:8px 0 16px}
+.beats{list-style:none}.beats li{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:9px 0;border-top:1px solid #243035}
+.beats span{font:600 10.5px 'IBM Plex Mono';letter-spacing:.12em;color:#7b8584;padding-top:4px}.beats p{font-size:16.5px;line-height:1.5;color:#e2ded3}
+.pbig{margin-top:14px}.pbig b{display:block;font:700 clamp(34px,3.4vw,48px)/1 'IBM Plex Sans';letter-spacing:-.03em;color:var(--amber)}.pbig span{font:500 12px 'IBM Plex Mono';color:#9fa3a2}
+.rt-track{position:relative;height:96px;flex-shrink:0}
+.rt-road{position:absolute;left:0;right:0;bottom:22px;height:30px;background:#181e21;border-top:2px solid #dfe6ea33;border-bottom:2px solid #dfe6ea33}
 .rt-road::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--amber) 0 26px,transparent 26px 50px);opacity:.8}
 .rt-stops{list-style:none}
-.stop{position:absolute;left:var(--x);bottom:60px;width:0}
-.stop .pin{position:absolute;left:-9px;bottom:8px;width:18px;height:18px;border-radius:50%;background:#0b1012;border:3px solid #5d666b;transition:all .3s}
-.stop .pin::after{content:"";position:absolute;left:50%;bottom:22px;width:2px;height:40px;background:#3d4c51;transform:translateX(-50%)}
-.stop .card{position:absolute;left:0;bottom:96px;width:min(232px,18.5vw);margin-left:calc(min(232px,18.5vw) / -2);padding:16px;border:1px solid #243035;background:#10171a;opacity:.38;transform:translateY(10px) scale(.94);transform-origin:bottom left;transition:all .45s cubic-bezier(.2,.8,.2,1)}
-.stop .card{transform-origin:bottom center}.stop.on .card{z-index:2}
-.stop.on .card{opacity:1;transform:none;border-color:var(--amber);box-shadow:0 20px 40px rgba(0,0,0,.5)}
-.stop.on .pin{border-color:var(--amber);background:var(--amber);box-shadow:0 0 16px var(--amber)}
-.stop.passed .pin{border-color:var(--amber)}
-.stop .card small{font:600 11px 'IBM Plex Mono';letter-spacing:.1em;color:var(--amber)}
-.stop .card h3{font:700 22px/1.15 'IBM Plex Sans';margin:4px 0 2px;color:#f4f2eb}
-.stop .role{font:500 12.5px/1.4 'IBM Plex Mono';color:#9fa3a2}
-.stop .ln{font-size:14.5px;line-height:1.5;color:#dcd8cd;margin:10px 0 12px;display:none}
-.stop.on .ln{display:block}
-.stop .num b{display:block;font:700 26px 'IBM Plex Sans';letter-spacing:-.02em;color:var(--amber)}.stop .num span{font:500 11.5px 'IBM Plex Mono';color:#7b8584}
-.rt-car{position:absolute;left:0;bottom:78px;width:120px;transform:translateX(-50%);transition:left .12s linear;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
-.rt-car svg{display:block;width:120px}
-.rt-car::after{content:"";position:absolute;left:100px;top:22px;width:160px;height:40px;background:radial-gradient(60% 50% at 0 50%,rgba(255,242,220,.28),transparent);pointer-events:none}
+.st2{position:absolute;left:var(--x);bottom:0;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.st2 .pin{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto 4px;background:#0b1012;border:3px solid #5d666b;position:relative;top:-52px}
+.st2 b{display:none;position:absolute;bottom:62px;left:50%;transform:translateX(-50%);font:600 10.5px 'IBM Plex Mono';color:#7b8584}
+.st2 em{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);font:normal 600 12px 'IBM Plex Sans';color:#9fa3a2}
+.st2.on .pin{border-color:var(--amber);background:var(--amber);box-shadow:0 0 14px var(--amber)}.st2.on em{color:var(--amber)}.st2.passed .pin{border-color:var(--amber)}
+.rt-car{position:absolute;left:0;bottom:36px;width:96px;transform:translateX(-50%);transition:left .15s linear;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.rt-car svg{display:block;width:96px}
+.rt-close{text-align:center;font-size:15px;color:#9fa3a2;opacity:0;transition:opacity .5s;height:0}.rt-close b{color:var(--amber)}.rt-close.on{opacity:1}
+.speaking .pan.on .ptx{position:relative}
+@media (max-width:900px){
+ .route{height:auto}.rt-pin{position:relative;height:auto;padding:60px 16px 30px}
+ .rt-head{flex-direction:column;align-items:flex-start}
+ .stage{margin:20px 0 0}.pan{position:relative;inset:auto;opacity:1;transform:none;grid-template-columns:1fr;gap:18px;margin-bottom:46px;padding-left:34px;pointer-events:auto}
+ .pan::before{content:"";position:absolute;left:8px;top:0;bottom:-46px;width:3px;background:repeating-linear-gradient(180deg,var(--amber) 0 16px,transparent 16px 30px);opacity:.6}
+ .pan::after{content:"";position:absolute;left:2px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--amber)}
+ .pmed{height:auto;max-height:none}.pmed img{max-height:230px;height:230px;transform:none}.pmed img.sm{width:40%;height:auto;right:-6px;bottom:-10px}
+ .viz{max-width:100%}.viz.tx{min-height:150px;padding:24px}
+ .beats li{grid-template-columns:1fr;gap:2px}
+ .rt-track{display:none}.rt-close{opacity:1;height:auto;text-align:left;padding-left:34px}
+}
 /* next assignment */
 .assign{background:#0f1416;color:#efece3;padding:100px 6vw 60px}
 .asin{max-width:1240px;margin:0 auto}.assign h2{color:#f4f2eb;max-width:22em}.assign .lead{color:#b8b3a6}
@@ -336,7 +354,7 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
 </div>
 <header class="bar">
  <b>CASE FILE · S. PELLURI</b><span class="sp"></span>
- <nav><a href="#who">Who I am</a><a href="#record">The route</a><a href="#work">What I did</a><a href="#car">The car</a><a href="#next">What's next</a></nav>
+ <nav><a href="#who">Who I am</a><a href="#record">My story</a><a href="#work">What I did</a><a href="#car">The car</a></nav>
  <button class="mono" id="skipBtn" style="font-size:12px;letter-spacing:.08em;opacity:.8">SKIP TO THE WORK</button>
  <a class="cta" href="#contact">Book a call</a>
 </header>
@@ -356,7 +374,7 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
   </div>
   <div class="btns">
    <a class="b1" href="#who">Open the file ↓</a>
-   <button class="b2" id="briefBtn">▶ Hear my 60-second briefing</button>
+   <button class="b2" id="briefBtn">▶ Play my story</button>
   </div>
  </div>
  <div class="stamp" id="stamp">IDENTITY CONFIRMED</div>
@@ -364,7 +382,7 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
 </section>
 
 <nav class="index" aria-label="Sections">
- <a href="#who"><b>01</b>WHO I AM</a><a href="#record"><b>02</b>WHERE I'VE WORKED</a><a href="#work"><b>03</b>WHAT I DID</a><a href="#next"><b>04</b>WHAT I WANT TO DO NEXT</a>
+ <a href="#who"><b>01</b>WHO I AM</a><a href="#record"><b>02</b>MY STORY</a><a href="#work"><b>03</b>WHAT I DID</a><a href="#car"><b>04</b>THE CAR</a><a href="#contact"><b>05</b>LET'S TALK</a>
 </nav>
 
 <section class="sheet" id="who" data-file="01 · THE SUBJECT">
@@ -388,10 +406,13 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
  </div>
 </section>
 
-<section class="route" id="record" aria-labelledby="rth">
+<section class="route" id="record" aria-labelledby="rth" style="--n:7">
  <div class="rt-pin">
-  <div class="rt-head"><div class="eyebrow" style="color:var(--amber)">02 · WHERE I'VE WORKED</div><h2 id="rth">The route so far.</h2><p class="lead">Engineer, then analyst, then operator. Scroll to drive it.</p></div>
-  <div class="rt-track"><div class="rt-road"></div><ol class="rt-stops"><li class="stop" data-i="0" style="--x:6%"><span class="pin"></span><div class="card"><small>→ 2022</small><h3>VIT, Vellore</h3><p class="role">B.Tech, Mechanical</p><p class="ln">Designed the hybrid braking system on our BAJA buggy.</p><div class="num"><b>AIR 8</b><span>BAJA SAE India, Enduro</span></div></div></li><li class="stop" data-i="1" style="--x:28%"><span class="pin"></span><div class="card"><small>JAN–JUN 2022</small><h3>Myntra</h3><p class="role">Data Analyst Intern</p><p class="ln">Built a conversion-funnel analysis from scratch.</p><div class="num"><b>CEO-level</b><span>budget reallocation it fed</span></div></div></li><li class="stop" data-i="2" style="--x:50%"><span class="pin"></span><div class="card"><small>JUL 2022–JAN 2024</small><h3>Wipro</h3><p class="role">Project Engineer</p><p class="ln">Client side: Zoho CRM reporting, acquisition and retention analysis for SMB accounts.</p><div class="num"><b>Client side</b><span>CRM and retention analysis</span></div></div></li><li class="stop big" data-i="3" style="--x:72%"><span class="pin"></span><div class="card"><small>JAN 2024–JUN 2026</small><h3>Rabbit Invest</h3><p class="role">2nd hire → Lead, Operations & Automation</p><p class="ln">Joined a week after it started. Built ops from zero, fixed the data, made the B2B2C case.</p><div class="num"><b>₹2,000 Cr</b><span>AUM on the B2B2C platform</span></div></div></li><li class="stop" data-i="4" style="--x:94%"><span class="pin"></span><div class="card"><small>2026–27</small><h3>Masters' Union</h3><p class="role">PGP-TBM · VP, AI & Analytics Wing</p><p class="ln">Shipping AI products and leading the AI & Analytics Wing.</p><div class="num"><b>4 builds</b><span>live AI and web products</span></div></div></li></ol><div class="rt-car" id="rtcar"><svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="#e8b65a" stroke-width="3" stroke-linejoin="round"><path d="M22 44 L34 14 L70 12 L86 30 L100 34"/><path d="M34 14 L46 44 M70 12 L64 44 M50 26 H78"/></g><rect x="40" y="30" width="16" height="12" rx="3" fill="#2a3338"/><path d="M14 46 H104 L98 52 H20 Z" fill="#1b2226" stroke="#e8b65a" stroke-width="1.5"/><text x="58" y="50" font-family="IBM Plex Mono" font-size="6" fill="#e8b65a" text-anchor="middle">08</text><circle cx="26" cy="54" r="13" fill="#0c0f11" stroke="#3d4c51" stroke-width="5"/><circle cx="26" cy="54" r="4" fill="#e8b65a"/><circle cx="94" cy="54" r="13" fill="#0c0f11" stroke="#3d4c51" stroke-width="5"/><circle cx="94" cy="54" r="4" fill="#e8b65a"/><path d="M104 36 l10 -2" stroke="#fff2dc" stroke-width="2"/></svg></div></div>
+  <div class="rt-head"><div><div class="eyebrow" style="color:var(--amber)">02 · MY STORY</div><h2 id="rth">Engineer. Analyst. Operator. Builder.</h2></div><button class="b1 play" id="playStory">▶ Play my story <span>about 90 s</span></button></div>
+  <div class="stage"><article class="pan on" data-i="0" data-stop="0" data-say="I started as a mechanical engineer at VIT. On our BAJA buggy, I designed the hybrid braking system, and our team placed All India Rank 8."><div class="pmed"><img src="/assets/img/baja-team.webp" alt="Team Kshatriya, VIT's BAJA team"><img class="sm" src="/assets/img/vit-convocation.webp" alt="VIT convocation, 2022"></div><div class="ptx"><small>→ 2022 · VIT, VELLORE</small><h3>The engineer</h3><ol class="beats"><li><span>WHERE</span><p>Mechanical engineering at VIT, Vellore.</p></li><li><span>WHAT I DID</span><p>On our BAJA buggy, I designed the hybrid braking system.</p></li><li><span>RESULT</span><p>Our team placed All India Rank 8 in Enduro.</p></li></ol><div class="pbig"><b>AIR 8</b><span>BAJA SAE India</span></div></div></article><article class="pan" data-i="1" data-stop="1" data-say="Then Myntra. Add to cart to purchase was falling about five percent a year. I cut the funnel category by category, found where it broke, and my deck reached the CEO."><div class="pmed"><svg viewBox="0 0 320 240" class="viz" aria-label="Funnel: visits, add to cart, purchase, with the drop between add to cart and purchase marked"><g font-family="IBM Plex Mono" font-size="11" fill="#cfcabd"><path d="M20 20H300L260 80H60Z" fill="#243035"/><text x="160" y="55" text-anchor="middle">VISITS</text><path d="M60 92H260L230 152H90Z" fill="#2c3a3f"/><text x="160" y="127" text-anchor="middle">ADD TO CART</text><path d="M90 164H230L210 224H110Z" fill="#e8b65a"/><text x="160" y="199" text-anchor="middle" fill="#111">PURCHASE</text></g><g stroke="#c8102e" stroke-width="2" fill="none"><path d="M240 150 C285 160 285 190 236 196"/></g><text x="312" y="140" font-family="Big Shoulders Stencil Display" font-weight="800" font-size="22" fill="#c8102e" text-anchor="end">−5% a year</text></svg></div><div class="ptx"><small>JAN–JUN 2022 · MYNTRA · DATA ANALYST INTERN</small><h3>The analyst</h3><ol class="beats"><li><span>WHY</span><p>Add-to-cart to purchase was falling about 5% a year. Nobody knew why.</p></li><li><span>HOW</span><p>I cut the funnel by category, SKU and region. Men&#x27;s footwear and streetwear stood out.</p></li><li><span>RESULT</span><p>My deck went to the director, and from him to the CEO.</p></li></ol><div class="pbig"><b>Reached the CEO</b><span>lesson: write the flow first, then the query</span></div></div></article><article class="pan" data-i="2" data-stop="2" data-say="Then Wipro, as a project engineer. It taught me what I wanted: work every single day, close to a founder."><div class="pmed"><div class="viz tx"><b>2022–23</b><span>Project Engineer · Hyderabad</span></div></div><div class="ptx"><small>2022–23 · WIPRO</small><h3>The services firm</h3><ol class="beats"><li><span>ROLE</span><p>Project Engineer at Wipro, Hyderabad.</p></li><li><span>WHAT I LEARNED</span><p>I want work every day, close to a founder. So I went looking for that.</p></li></ol></div></article><article class="pan" data-i="3" data-stop="3" data-say="In January 2024, I joined Rabbit Invest, a week old fintech, as its second hire. I benchmarked the KYC flows, picked the exchange, and built our fund recommendation engine in two to three days."><div class="pmed"><img src="/assets/img/rabbit-team.webp" alt="The Rabbit Invest team at work"></div><div class="ptx"><small>JAN 2024 · RABBIT INVEST · WEEK ONE</small><h3>The 2nd hire at a week-old fintech</h3><ol class="beats"><li><span>THE ASK</span><p>The founder wanted a mutual fund app, like Groww or Zerodha.</p></li><li><span>WHAT I DID</span><p>Benchmarked their KYC flows, picked NSE to start, and built the fund recommendation engine in 2–3 days.</p></li><li><span>RESULT</span><p>The B2C app went live in mid-2024.</p></li></ol><div class="pbig"><b>2nd hire</b><span>reporting to the founder</span></div></div></article><article class="pan" data-i="4" data-stop="3" data-say="After a year, B2C stalled at about two and a half crore. The real money sat with trusted local distributors. So I made the case to sell our platform to them. B2B2C."><div class="pmed"><svg viewBox="0 0 320 240" class="viz" aria-label="B2C: the app sells to each investor. B2B2C: the platform is sold to distributors, who serve their investors"><g font-family="IBM Plex Mono" font-size="11" fill="#cfcabd"><text x="16" y="22" fill="#7b8584">BEFORE · B2C</text><rect x="16" y="32" width="70" height="34" fill="#243035"/><text x="51" y="53" text-anchor="middle">APP</text><g fill="#2c3a3f"><circle cx="140" cy="49" r="9"/><circle cx="170" cy="49" r="9"/><circle cx="200" cy="49" r="9"/></g><path d="M88 49H128" stroke="#7b8584" stroke-width="2"/><text x="214" y="53">one by one</text>
+<text x="16" y="114" fill="#e8b65a">AFTER · B2B2C</text><rect x="16" y="124" width="70" height="34" fill="#e8b65a"/><text x="51" y="145" text-anchor="middle" fill="#111">PLATFORM</text><path d="M88 141H120" stroke="#e8b65a" stroke-width="2"/><rect x="122" y="124" width="84" height="34" fill="#243035"/><text x="164" y="145" text-anchor="middle">DISTRIBUTOR</text><path d="M206 141 L226 120 M206 141H226 M206 141 L226 162" stroke="#e8b65a" stroke-width="2"/><g fill="#e8b65a"><circle cx="236" cy="118" r="7"/><circle cx="236" cy="141" r="7"/><circle cx="236" cy="164" r="7"/><circle cx="258" cy="118" r="7"/><circle cx="258" cy="141" r="7"/><circle cx="258" cy="164" r="7"/><circle cx="280" cy="129" r="7"/><circle cx="280" cy="152" r="7"/></g><text x="16" y="200">their investors, years of trust,</text><text x="16" y="216">now with a digital app</text></g></svg></div><div class="ptx"><small>FEB 2025 · RABBIT INVEST · THE PIVOT</small><h3>B2C stalled. I proposed B2B2C.</h3><ol class="beats"><li><span>WHY</span><p>After a year, B2C sat at about ₹2.5 Cr AUM: small tickets, hard to market.</p></li><li><span>THE INSIGHT</span><p>The big money sat with trusted local distributors, not apps.</p></li><li><span>WHAT I DID</span><p>Built the case, with a competitor teardown and cost vs revenue, to sell our platform to them.</p></li></ol><div class="pbig"><b>₹2.5 Cr</b><span>where B2C plateaued</span></div></div></article><article class="pan" data-i="5" data-stop="3" data-say="The data was a mess, thirty years of it, and we lost three early distributors. I fixed it folio by folio, from fifty to ninety five percent accurate. We hit a hundred crore in a month, a thousand in three, and two thousand crore by the time I left. I was promoted to Lead."><div class="pmed"><svg viewBox="0 0 320 240" class="viz" aria-label="AUM after launch: about 100 crore in one month, 1,000 crore in three months, about 2,000 crore by the time I left"><g font-family="IBM Plex Mono" font-size="11" fill="#cfcabd"><path d="M30 200H300" stroke="#3d4c51"/><rect x="50" y="190" width="54" height="10" fill="#5d666b"/><rect x="133" y="110" width="54" height="90" fill="#9c7a45"/><rect x="216" y="20" width="54" height="180" fill="#e8b65a"/><text x="77" y="182" text-anchor="middle">₹100 Cr</text><text x="160" y="102" text-anchor="middle">₹1,000 Cr</text><text x="243" y="14" text-anchor="middle" fill="#e8b65a">₹2,000 Cr</text><text x="77" y="218" text-anchor="middle">1 month</text><text x="160" y="218" text-anchor="middle">3 months</text><text x="243" y="218" text-anchor="middle">at exit</text></g></svg></div><div class="ptx"><small>MAY 2025 – JUN 2026 · RABBIT INVEST · THE HARD PART</small><h3>Thirty years of messy data, fixed folio by folio</h3><ol class="beats"><li><span>THE PROBLEM</span><p>30–40 transaction types from decades of records. We lost 3 of our first distributors.</p></li><li><span>WHAT I DID</span><p>Checked it folio by folio: AUM match 50% → 95%. Automated about 80% of repeat ops; conversion went from 10% to 50%.</p></li><li><span>RESULT</span><p>₹2,000 Cr AUM, 55 distributors, 5,000 investors. Promoted to Lead.</p></li></ol><div class="pbig"><b>₹2,000 Cr</b><span>AUM by the time I left</span></div></div></article><article class="pan" data-i="6" data-stop="4" data-say="Now at Masters&#x27; Union, I ran Decco Store with a team of seven: about two lakh in sales, and an A grade. I&#x27;m VP of the AI Wing, and I keep shipping AI products. Four years, always close to the founder. Next, I want to do this in a founder&#x27;s office."><div class="pmed"><img src="/assets/img/decco-stall.webp" alt="Selling at the Decco Store stall"><img class="sm" src="/assets/img/aiaw-team.webp" alt="The AI &amp; Analytics Wing team"></div><div class="ptx"><small>2026– · MASTERS' UNION</small><h3>The builder</h3><ol class="beats"><li><span>NOW</span><p>PGP in Technology &amp; Business Management, and VP of the AI &amp; Analytics Wing.</p></li><li><span>DECCO STORE</span><p>A team of 7 selling at stalls and online: about ₹2 lakh, and an A grade.</p></li><li><span>ALSO</span><p>Shipping AI products, like NutriSathi.</p></li></ol><div class="pbig"><b>A grade</b><span>Decco Store, about ₹2 lakh</span></div></div></article></div>
+  <div class="rt-track"><div class="rt-road"></div><ol class="rt-stops"><li class="st2" data-s="0" style="--x:5%"><span class="pin"></span><b>→ 2022</b><em>VIT</em></li><li class="st2" data-s="1" style="--x:25%"><span class="pin"></span><b>2022</b><em>Myntra</em></li><li class="st2" data-s="2" style="--x:45%"><span class="pin"></span><b>2022–23</b><em>Wipro</em></li><li class="st2" data-s="3" style="--x:70%"><span class="pin"></span><b>2024–26</b><em>Rabbit Invest</em></li><li class="st2" data-s="4" style="--x:95%"><span class="pin"></span><b>2026–</b><em>Masters' Union</em></li></ol><div class="rt-car" id="rtcar"><svg viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="#e8b65a" stroke-width="3" stroke-linejoin="round"><path d="M22 44 L34 14 L70 12 L86 30 L100 34"/><path d="M34 14 L46 44 M70 12 L64 44 M50 26 H78"/></g><rect x="40" y="30" width="16" height="12" rx="3" fill="#2a3338"/><path d="M14 46 H104 L98 52 H20 Z" fill="#1b2226" stroke="#e8b65a" stroke-width="1.5"/><text x="58" y="50" font-family="IBM Plex Mono" font-size="6" fill="#e8b65a" text-anchor="middle">08</text><circle cx="26" cy="54" r="13" fill="#0c0f11" stroke="#3d4c51" stroke-width="5"/><circle cx="26" cy="54" r="4" fill="#e8b65a"/><circle cx="94" cy="54" r="13" fill="#0c0f11" stroke="#3d4c51" stroke-width="5"/><circle cx="94" cy="54" r="4" fill="#e8b65a"/><path d="M104 36 l10 -2" stroke="#fff2dc" stroke-width="2"/></svg></div></div>
+  <p class="rt-close" id="rtclose">Four years, always close to the founder. <b>Next: a founder's office.</b></p>
  </div>
 </section>
 <section class="ops" id="work" aria-labelledby="workh">
@@ -403,7 +424,7 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
    <div class="msel" role="tablist" aria-label="Missions">
     <button class="m" role="tab" aria-selected="true" aria-controls="mp1" id="m1" data-i="0"><img src="/assets/img/rabbit-team.webp" alt=""><span><small>MISSION 01 · FINTECH</small><b>Rabbit Invest</b><em>₹2,000 Cr</em></span><i>COMPLETE</i></button>
     <button class="m" role="tab" aria-selected="false" aria-controls="mp2" id="m2" data-i="1"><img src="/assets/img/nutrisathi.webp" alt=""><span><small>MISSION 02 · AI PRODUCT</small><b>NutriSathi</b><em>Live</em></span><i class="lv">LIVE</i></button>
-    <button class="m" role="tab" aria-selected="false" aria-controls="mp3" id="m3" data-i="2"><img src="/assets/img/decco-stall.webp" alt=""><span><small>MISSION 03 · D2C</small><b>Decco Store</b><em>100 orders</em></span><i>COMPLETE</i></button>
+    <button class="m" role="tab" aria-selected="false" aria-controls="mp3" id="m3" data-i="2"><img src="/assets/img/decco-stall.webp" alt=""><span><small>MISSION 03 · D2C</small><b>Decco Store</b><em>≈₹2 lakh · A grade</em></span><i>COMPLETE</i></button>
     <button class="m" role="tab" aria-selected="false" aria-controls="mp4" id="m4" data-i="3"><img src="/assets/img/boardiq.webp" alt=""><span><small>MISSION 04 · AI DECISIONS</small><b>BoardIQ</b><em>9 steps</em></span><i class="lv">LIVE</i></button>
    </div>
 
@@ -430,13 +451,13 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
    </article>
 
    <article class="mp" id="mp3" role="tabpanel" aria-labelledby="m3">
-    <div class="cover" style="--img:url(/assets/img/decco-stall.webp)"><div class="ct2"><small>MISSION 03 · D2C · TEAM PROJECT</small><h3>Decco Store: selling to strangers, online and face to face</h3></div><div class="hero-n"><b>100</b><span>orders</span></div></div>
+    <div class="cover" style="--img:url(/assets/img/decco-stall.webp)"><div class="ct2"><small>MISSION 03 · D2C · TEAM OF 7</small><h3>Decco Store: selling to strangers, online and face to face</h3></div><div class="hero-n"><b>≈₹2 lakh</b><span>revenue · A grade</span></div></div>
     <ol class="flow">
      <li><span class="k">01 · THE PROBLEM</span><p>Launch a home-decor brand from nothing and get real people to pay for it.</p></li>
-     <li><span class="k">02 · WHAT I DID</span><p>With the team: the storefront, catalogue, pricing and campaigns, plus a physical stall where we sold in person.</p></li>
-     <li><span class="k">03 · THE RESULT</span><p><mark>100 orders</mark> from real customers.</p></li>
+     <li><span class="k">02 · WHAT I DID</span><p>I ran ops: the Shopify store, vendors and flows. We sold online and at stalls, and sold surplus stock in bulk to other stall owners.</p></li>
+     <li><span class="k">03 · THE RESULT</span><p><mark>About ₹2 lakh</mark> in revenue, mostly from stalls, and an A grade.</p></li>
     </ol>
-    <div class="kpis"><div><b>100</b><span>orders</span></div><div><b>Online</b><span>+ a stall</span></div></div>
+    <div class="kpis"><div><b>≈₹2 lakh</b><span>revenue</span></div><div><b>A</b><span>grade</span></div><div><b>7</b><span>people</span></div></div>
     <div class="acts2"><button class="lk2 voice" data-clip="tour-5b">▶ Hear me tell it</button><a class="lk2" href="https://decco-store.lovable.app" target="_blank" rel="noopener">Visit the store ↗</a></div>
    </article>
 
@@ -472,32 +493,10 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
  </div>
 </section>
 
-<section class="assign" id="next" aria-labelledby="nxh">
- <div class="asin">
-  <div class="eyebrow" style="color:var(--amber)">04 · WHAT I WANT TO DO NEXT</div>
-  <h2 id="nxh">Next assignment: the same work, at a company I already use.</h2>
-  <p class="lead">For each one I studied a real problem from public reports, and wrote how I'd fix it. Inside their own look and story.</p>
-  <div class="briefs">
-   <a class="brief-c" href="/blinkit/" style="--acc:#f8cb46;--acc2:#0c831f">
-    <div class="bh"><span>ASSIGNMENT 05</span><b>BLINKIT</b></div>
-    <div class="bb"><small>THE PROBLEM</small><p>About 1.8% of order value lost to expired, damaged and missing stock in one quarter, while 750+ new stores open.</p>
-    <small>MY ANGLE</small><p>A first-60-days playbook for every new dark store: data checked at the source, every day.</p></div>
-    <div class="bf"><span class="stp">AWAITING YOUR CALL</span><em>Open the briefing →</em></div>
-   </a>
-   <a class="brief-c" href="/thewholetruth/" style="--acc:#93385d;--acc2:#c1fe64">
-    <div class="bh"><span>ASSIGNMENT 06</span><b>THE WHOLE TRUTH</b></div>
-    <div class="bb"><small>THE PROBLEM</small><p>Most people can't tell what's really in packaged food. The Whole Truth puts the ingredients on the front.</p>
-    <small>MY ANGLE</small><p>I built NutriSathi to read labels for people. Same belief, from the other side of the pack.</p></div>
-    <div class="bf"><span class="stp">AWAITING YOUR CALL</span><em>Open the briefing →</em></div>
-   </a>
-  </div>
-  <p class="more2">Also drafted: <a href="/zerodha/">Zerodha</a> · <a href="/smallcase/">smallcase</a> · <a href="/sarvam/">Sarvam AI</a></p>
- </div>
-</section>
 </main>
 
 <section class="contact" id="contact">
- <div class="eyebrow" style="color:var(--amber)">05 · ACCEPT THE MISSION</div>
+ <div class="eyebrow" style="color:var(--amber)">04 · ACCEPT THE MISSION</div>
  <h2>One 15-minute call. Bring a problem.</h2>
  <p class="lead">I'll come back with where I'd look first. <span class="hand" style="color:var(--amber);font-size:22px">(this file will not self-destruct)</span></p>
  <div class="btns">
@@ -507,16 +506,16 @@ mark.on,.nojs mark,html:not(.js) mark{background-size:100% 100%}
   <a class="b2" href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
  </div>
 </section>
-<footer class="foot"><span>© Sumahar Pelluri</span><span>Company pages are independent concepts, not affiliated with those companies.</span></footer>
+<footer class="foot"><span>© Sumahar Pelluri</span></footer>
 
 <div class="brief" id="brief" role="status" aria-live="polite"><div class="w" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="cap"><small id="bstep">BRIEFING</small><span id="bcap"></span></div><button id="bstop">STOP</button></div>
 
 <div class="skip" id="skip" role="dialog" aria-label="All my work as a list"><button class="x" id="skipX">CLOSE ✕</button><h3>The work, as a plain list</h3><ol>
  <li><b>Rabbit Invest: from B2C app to ₹2,000 Cr B2B2C platform</b><span>Built ops from zero, data accuracy 50% → 95%, conversion 10% → 50%, ~80% of manual ops automated.</span></li>
  <li><b>NutriSathi: food-label checker</b><span>Solo build, live at <a href="https://nutrisathi.app">nutrisathi.app</a>.</span></li>
- <li><b>Decco Store: D2C home decor</b><span>Team build, 100 orders. <a href="https://decco-store.lovable.app">Store</a>.</span></li>
+ <li><b>Decco Store: D2C home decor</b><span>Team of 7, about ₹2 lakh in revenue, A grade. <a href="https://decco-store.lovable.app">Store</a>.</span></li>
  <li><b>BoardIQ: AI investment decisions you can check</b><span>Solo build, live. <a href="https://investment-analysis-engine.onrender.com">Open</a>.</span></li>
- <li><b>Myntra: conversion-funnel analysis</b><span>Fed a CEO-level budget reallocation.</span></li>
+ <li><b>Myntra: conversion-funnel analysis</b><span>Traced a ~5% yearly add-to-cart → purchase drop; the deck reached the CEO.</span></li>
  <li><b>VP, AI &amp; Analytics Wing, Masters' Union</b><span>Four problem statements shortlisted for Case Union 4.0; built the Wing's website.</span></li>
  <li><b>Everything else</b><span><a href="/assets/Sumahar-Pelluri-CV.pdf">CV (PDF)</a></span></li>
 </ol></div>

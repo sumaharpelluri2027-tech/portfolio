@@ -10,7 +10,7 @@ export const PARTS: Record<PartId, { name: string; skill: string; big: string; l
   steering: { name: "Steering", skill: "Strategy", big: "₹2,000 Cr", label: "AUM after the B2B2C pivot", text: "A competitor teardown and a cost-vs-revenue case for selling the platform to mutual fund distributors. Live May 2025: 55 distributors, 5,000 investors.", go: { tab: 0, id: "work" } },
   fuel: { name: "Fuel tank", skill: "Finance", big: "~₹2.5 Cr", label: "AUM in the B2C app's first year", text: "Researched the B2C MVP with the founder and built the fund recommendation engine in 2–3 days.", go: { tab: 0, id: "work" } },
   nav: { name: "Navigation", skill: "AI products", big: "9 steps", label: "objective to board memo, live", text: "BoardIQ: an AI that checks the data first and shows every step of its reasoning.", go: { tab: 3, id: "work" } },
-  cluster: { name: "Gauges", skill: "Reporting", big: "CEO-level", label: "budget call from my Myntra analysis", text: "Where the data habit started: a conversion-funnel analysis at Myntra that fed a budget reallocation across acquisition channels.", go: { id: "record" } },
+  cluster: { name: "Gauges", skill: "Reporting", big: "~5%", label: "yearly drop I traced at Myntra", text: "Where the data habit started: add-to-cart to purchase was falling about 5% a year. I cut the funnel by category and SKU, and the deck reached the CEO.", go: { id: "record" } },
 };
 
 export function startQBranch(canvas: HTMLCanvasElement, onPick: (p: PartId) => void) {

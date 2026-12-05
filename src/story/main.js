@@ -72,7 +72,7 @@ function stamp() { $('#stamp').classList.add('on'); }
 /* ---------- 1b. opening titles: my BAJA buggy drives through four chapter gates, then the page opens ---------- */
 const CHAPTERS = [
   { word: 'ENGINEER', line: "VIT · MECHANICAL · BAJA SAE INDIA", big: 'All India Rank 8', img: '' },
-  { word: 'ANALYST', line: 'MYNTRA · CONVERSION-FUNNEL ANALYSIS', big: 'CEO-level budget call', img: '' },
+  { word: 'ANALYST', line: 'MYNTRA · CONVERSION-FUNNEL ANALYSIS', big: 'Deck reached the CEO', img: '' },
   { word: 'OPERATOR', line: 'RABBIT INVEST · 2ND HIRE → LEAD', big: '₹2,000 Cr platform', img: '' },
   { word: 'BUILDER', line: "MASTERS' UNION · AI PRODUCTS", big: 'NutriSathi, live', img: '' },
 ];
@@ -196,7 +196,7 @@ async function briefing() {
   }
   if (id === run) bar.classList.remove('on');
 }
-$('#briefBtn').addEventListener('click', briefing);
+
 $('#bstop').addEventListener('click', stop);
 $$('[data-clip]').forEach((b) => b.addEventListener('click', async () => {
   const id = ++run; const s = BRIEF.find((x) => x.k === b.dataset.clip);
@@ -212,26 +212,63 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') { skip.classList.re
 /* ---------- 6. top-bar section highlight ---------- */
 const links = $$('.bar nav a');
 const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-['who', 'record', 'work', 'car', 'next'].forEach((id) => so.observe($('#' + id)));
+['who', 'record', 'work', 'car'].forEach((id) => { const e = $('#' + id); if (e) so.observe(e); });
 
-/* ---------- 7. the route: the buggy drives my career as you scroll ---------- */
+/* ---------- 7. my story: the buggy drives the chapters as you scroll; "Play my story" narrates them ---------- */
 (() => {
-  const sec = $('#record'), track = $('.rt-track'), car = $('#rtcar'), stops = $$('.stop');
-  if (!sec || !car) return;
-  const upd = () => {
-    const mobile = innerWidth < 900;
-    let p, act = 0;
-    if (!mobile) {
-      const top = sec.getBoundingClientRect().top, span = sec.offsetHeight - innerHeight;
-      p = Math.max(0, Math.min(1, -top / span));
-      car.style.left = 6 + p * 88 + '%'; car.style.top = '';
-      act = Math.round(p * (stops.length - 1));
-    } else {
-      const b = track.getBoundingClientRect(); p = Math.max(0, Math.min(1, (innerHeight * 0.45 - b.top) / b.height));
-      car.style.top = p * (b.height - 40) + 'px';
-      let best = 1e9; stops.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * 0.45); if (d < best) { best = d; act = i; } });
-    }
-    stops.forEach((s, i) => { s.classList.toggle('on', i === act); s.classList.toggle('passed', i < act); });
+  const sec = $('#record'), car = $('#rtcar'), pans = $$('.pan'), stops = $$('.st2'), close = $('#rtclose');
+  if (!sec || !pans.length) return;
+  const X = [5, 25, 45, 70, 95];
+  const rabbit = pans.filter((p) => p.dataset.stop === '3').map((p) => +p.dataset.i);
+  const carX = (i) => { const st = +pans[i].dataset.stop; if (st !== 3) return X[st]; const k = rabbit.indexOf(i); return 62 + k * 8; };
+  let cur = -1;
+  const show = (i) => {
+    if (i === cur) return; cur = i;
+    pans.forEach((p, k) => p.classList.toggle('on', k === i));
+    const st = +pans[i].dataset.stop; stops.forEach((s, k) => { s.classList.toggle('on', k === st); s.classList.toggle('passed', k < st); });
+    car.style.left = carX(i) + '%';
+    close.classList.toggle('on', i === pans.length - 1);
+    $$('mark', pans[i]).forEach((m) => m.classList.add('on'));
   };
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  const upd = () => {
+    if (innerWidth < 900) return;
+    const top = sec.getBoundingClientRect().top, span = sec.offsetHeight - innerHeight;
+    const p = Math.max(0, Math.min(0.999, -top / span));
+    show(Math.floor(p * pans.length));
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); if (cur < 0) show(0);
+  const scrollToPanel = (i) => {
+    if (innerWidth < 900) { pans[i].scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); return; }
+    const span = sec.offsetHeight - innerHeight; window.scrollTo({ top: sec.offsetTop + span * ((i + 0.5) / pans.length), behavior: still ? 'auto' : 'smooth' });
+  };
+
+  // narration: an AI voice for now (the browser's), my own recordings can replace it later
+  const synth = window.speechSynthesis; let token = 0;
+  const pickVoice = () => { const v = synth ? synth.getVoices() : []; return v.find((x) => /en-IN/i.test(x.lang)) || v.find((x) => /en-GB/i.test(x.lang)) || v.find((x) => /^en/i.test(x.lang)) || null; };
+  const say = (text) => new Promise((res) => {
+    if (!synth) { setTimeout(res, Math.max(2500, text.length * 55)); return; }
+    const u = new SpeechSynthesisUtterance(text); const v = pickVoice(); if (v) u.voice = v; u.rate = 1; u.pitch = 1;
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    u.onend = fin; u.onerror = fin; setTimeout(fin, Math.max(4000, text.length * 95));
+    synth.speak(u);
+  });
+  const bar = $('#brief'), bcap = $('#bcap'), bstep = $('#bstep');
+  const stopStory = () => { token++; if (synth) synth.cancel(); bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>about 90 s</span>'; };
+  const playStory = async () => {
+    if (document.body.classList.contains('speaking')) { stopStory(); return; }
+    const me = ++token; document.body.classList.add('speaking'); $('#playStory').innerHTML = '■ Stop';
+    for (let i = 0; i < pans.length; i++) {
+      if (me !== token) return;
+      scrollToPanel(i); await new Promise((r) => setTimeout(r, 700)); show(i);
+      bstep.textContent = (pans[i].querySelector('small').textContent || '').split('·').slice(-1)[0].trim() || 'MY STORY';
+      bcap.textContent = pans[i].dataset.say; bar.classList.add('on');
+      await say(pans[i].dataset.say);
+      await new Promise((r) => setTimeout(r, 300));
+    }
+    if (me === token) stopStory();
+  };
+  $('#playStory').addEventListener('click', playStory);
+  $('#briefBtn').addEventListener('click', () => { sec.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); setTimeout(playStory, 600); });
+  $('#bstop').addEventListener('click', stopStory);
+  if (synth) synth.getVoices();
 })();

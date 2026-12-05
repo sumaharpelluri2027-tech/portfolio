@@ -103,6 +103,7 @@ function intro() {
         onGate(i) { const c = CHAPTERS[i], ch = $('#ich'); ch.classList.remove('on'); void ch.offsetWidth;
           ch.querySelector('small').textContent = 'CHAPTER 0' + (i + 1); ch.querySelector('b').textContent = c.word; ch.querySelector('span').textContent = c.line; ch.querySelector('em').textContent = c.big; ch.classList.add('on');
           if (music) music.gate(i); },
+        onFx(name, d) { if (music && music.sfx) music.sfx(name, d); },
         onBoost(on) { $('#ihint').classList.toggle('b', on); $('#ihint').textContent = on ? 'BOOST' : 'HOLD TO BOOST · DRAG TO STEER'; if (music) music.boost(on); },
         onFinale() { $('#ihint').classList.remove('on'); $('#ich').classList.remove('on'); $('#iname').classList.add('on'); if (music) music.finale(); setTimeout(() => finish(false), 3600); },
       });

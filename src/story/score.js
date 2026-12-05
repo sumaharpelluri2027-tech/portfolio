@@ -2,7 +2,7 @@
 // A tense 5/4 bass figure of my own over a low drone and hats; the filter opens when you boost;
 // a brass stab and crash on each chapter gate; a boom and a long minor-major chord on the finale.
 export function playDriveScore() {
-  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return { gate() {}, boost() {}, finale() {}, stop() {} };
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return { gate() {}, boost() {}, finale() {}, stop() {}, sfx() {} };
   const ctx = new AC();
   const out = ctx.createGain(); out.gain.value = 0.85;
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; out.connect(comp).connect(ctx.destination);
@@ -53,6 +53,22 @@ export function playDriveScore() {
   return {
     ctx,
     gate(i) { const t = ctx.currentTime + 0.01; stab(t, CH[i % CH.length], 0.06, 0.5); crash(t, 0.16, 0.9); },
+
+    sfx(name, delay = 0) {
+      const t = ctx.currentTime + 0.01 + delay;
+      if (name === 'brake') { // tyre screech + low thud
+        const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.setValueAtTime(1900, t); o.frequency.linearRampToValueAtTime(1300, t + 1.1);
+        f.type = 'bandpass'; f.frequency.value = 1700; f.Q.value = 6; env(g, t, 0.05, 0.08, 0.7, 0.4); o.connect(f).connect(g); send(g, 0.3); o.start(t); o.stop(t + 1.4);
+        const s = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain(); s.buffer = noise; nf.type = 'highpass'; nf.frequency.value = 2500; env(ng, t, 0.05, 0.12, 0.8, 0.5); s.connect(nf).connect(ng).connect(out); s.start(t); s.stop(t + 1.6);
+      } else if (name === 'blip') { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.setValueAtTime(1320, t); o.frequency.setValueAtTime(1760, t + 0.05); env(g, t, 0.004, 0.06, 0.06, 0.08); o.connect(g); send(g, 0.4); o.start(t); o.stop(t + 0.2);
+      } else if (name === 'alarm') { [0, 0.22].forEach((d) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = 330; env(g, t + d, 0.01, 0.12, 0.1, 0.1); o.connect(g); send(g, 0.4); o.start(t + d); o.stop(t + d + 0.3); });
+      } else if (name === 'shot') { // a short suppressed shot: noise crack + thump
+        const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; f.type = 'lowpass'; f.frequency.setValueAtTime(5000, t); f.frequency.exponentialRampToValueAtTime(400, t + 0.18); env(g, t, 0.001, 0.55, 0.01, 0.2); s.connect(f).connect(g); send(g, 0.5); s.start(t); s.stop(t + 0.3);
+        const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.12); env(og, t, 0.002, 0.5, 0.01, 0.12); o.connect(og).connect(out); o.start(t); o.stop(t + 0.2);
+      } else if (name === 'ping') { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(2600, t); o.frequency.exponentialRampToValueAtTime(1400, t + 0.3); env(g, t, 0.002, 0.07, 0.02, 0.35); o.connect(g); send(g, 0.6); o.start(t); o.stop(t + 0.45);
+      } else if (name === 'build') { [0, 0.09, 0.18].forEach((d, k) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = hz([64, 67, 71][k]); env(g, t + d, 0.003, 0.08, 0.02, 0.4); o.connect(g); send(g, 0.5); o.start(t + d); o.stop(t + d + 0.5); });
+      }
+    },
     boost(on) { bassCut = on ? 1500 : 700; df.frequency.setTargetAtTime(on ? 520 : 260, ctx.currentTime, 0.2); },
     finale() {
       running = false; clearInterval(timer); const t = ctx.currentTime + 0.02;

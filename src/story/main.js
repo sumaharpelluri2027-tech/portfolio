@@ -102,6 +102,7 @@ function intro() {
       drive = mod.startDrive($('#drive'), CHAPTERS, {
         onGate(i) { const c = CHAPTERS[i], ch = $('#ich'); ch.classList.remove('on'); void ch.offsetWidth;
           ch.querySelector('small').textContent = 'CHAPTER 0' + (i + 1); ch.querySelector('b').textContent = c.word; ch.querySelector('span').textContent = c.line; ch.querySelector('em').textContent = c.big; ch.classList.add('on');
+          clearInterval(window.__ty); const PL = ['VELLORE · 2018–22', 'BENGALURU · 2022', 'NEW DELHI · 2024–26', 'GURUGRAM · 2026–']; if (PL[i]) $('#icode').textContent = 'NOW ENTERING: ' + PL[i];
           if (music) music.gate(i); },
         onFx(name, d) { if (music && music.sfx) music.sfx(name, d); },
         onBoost(on) { $('#ihint').classList.toggle('b', on); $('#ihint').textContent = on ? 'BOOST' : 'HOLD TO BOOST · DRAG TO STEER'; if (music) music.boost(on); },
@@ -109,7 +110,7 @@ function intro() {
       });
     } catch { finish(true); return; }
     $('#ihint').classList.add('on'); hintT = setTimeout(() => $('#ihint').classList.remove('on'), 6000);
-    const code = 'MISSION: MEET THE OPERATOR'; let i = 0; const ty = setInterval(() => { $('#icode').textContent = code.slice(0, ++i); if (i >= code.length) clearInterval(ty); }, 30);
+    const code = 'MISSION: MEET THE OPERATOR · SRIKAKULAM'; let i = 0; const ty = window.__ty = setInterval(() => { $('#icode').textContent = code.slice(0, ++i); if (i >= code.length) clearInterval(ty); }, 30);
   };
   $('#igo').addEventListener('click', start);
   $('#igo').focus();
@@ -171,7 +172,7 @@ const BRIEF = [
   { k: 'story-3', step: 'FIRST JOB', t: 'Then Myntra. My funnel analysis reached a CEO-level budget call.', go: '#record' },
   { k: 'story-5', step: 'THE BIG ONE', t: 'At Rabbit Invest, I built ops from zero and made the case for B2B2C. The platform grew to two thousand crore in assets.', go: '#work', tab: 0 },
   { k: 'story-6', step: 'NOW', t: "Now at Masters' Union: shipping AI products, and leading the AI Wing.", go: '#work', tab: 1 },
-  { k: 'tour-5b', step: 'SELLING', t: 'I also sold for our D2C brand, Decco Store.', go: '#work', tab: 2 },
+  { k: 'tour-5b', step: 'SELLING', t: 'I also sold for our D2C brand, Decco Store.', go: '#work', tab: 3 },
   { k: 'tour-6a', step: 'YOUR MOVE', t: 'And my CV, email and WhatsApp are here.', go: '#contact' },
 ];
 const bar = $('#brief'), cap = $('#bcap'), stepEl = $('#bstep');
@@ -241,7 +242,10 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     if (i === cur) return; const prev = cur; cur = i; side = null;
     pans.forEach((p, k) => p.classList.toggle('on', k === i)); setSide(false);
     const st = +pans[i].dataset.stop; stops.forEach((s, k) => { s.classList.toggle('on', k === st); s.classList.toggle('passed', k < st); });
-    const x = carX(i); car.style.left = x + '%'; lms.forEach((l) => l.classList.toggle('lit', +l.dataset.x <= x + 1));
+    const x = carX(i); car.style.left = x + '%';
+    const vi = Math.min(st, 5), VL = ['STUDENT', 'ENGINEER', 'ANALYST', 'PROJECT ENGINEER', 'OPERATOR', 'BUILDER'];
+    $$('.vh', car).forEach((v) => v.classList.toggle('on', +v.dataset.v === vi));
+    let vl = car.querySelector('.vlab'); if (!vl) { vl = document.createElement('span'); vl.className = 'vlab'; car.appendChild(vl); } vl.textContent = VL[vi]; lms.forEach((l) => l.classList.toggle('lit', +l.dataset.x <= x + 1));
     if (prev >= 0 && !still) { car.classList.add('go'); clearTimeout(goT); goT = setTimeout(() => car.classList.remove('go'), 500);
       if (dust) { dust.style.left = x + '%'; for (let k = 0; k < 4; k++) { const d = document.createElement('i'); d.style.left = (-40 - k * 8) + 'px'; d.style.animationDelay = k * 60 + 'ms'; dust.appendChild(d); setTimeout(() => d.remove(), 1000); } } }
     close.classList.toggle('on', i === pans.length - 1);
@@ -296,4 +300,14 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   $('#briefBtn').addEventListener('click', () => { sec.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); setTimeout(playStory, 600); });
   $('#bstop').addEventListener('click', stopStory);
   if (synth) synth.getVoices();
+})();
+
+/* ---------- side missions: filter by skill, open a file ---------- */
+(() => {
+  const cards = $$('.sm2'); if (!cards.length) return;
+  $$('.sm2-fil button').forEach((b) => b.addEventListener('click', () => {
+    $$('.sm2-fil button').forEach((x) => x.classList.toggle('on', x === b));
+    const f = b.dataset.f; cards.forEach((c) => c.classList.toggle('off', f !== 'all' && !c.dataset.k.split(' ').includes(f)));
+  }));
+  cards.forEach((c) => { const t = c.querySelector('.sm2-f'); t.addEventListener('click', () => { const o = c.classList.toggle('open'); t.setAttribute('aria-expanded', o); c.querySelector('.sm2-x').textContent = o ? 'CLOSE FILE −' : 'OPEN FILE +'; }); });
 })();

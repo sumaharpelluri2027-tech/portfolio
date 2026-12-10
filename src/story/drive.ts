@@ -8,6 +8,14 @@ export interface Chapter { word: string; line: string; big: string; img: string 
 export interface DriveHooks { onGate(i: number): void; onFinale(): void; onBoost(on: boolean): void; onFx?(name: string, delay: number): void }
 
 const GAP = 62, FIRST = 46;
+// the world changes with my timeline: hometown dawn -> VIT dusk -> Bengaluru commerce -> Delhi fintech night -> Gurugram glass and AI
+const THEMES = [
+  { bg: 0x120d16, lamp: 0xffb36b, win: 0xffcf8a, bld: 0x0e0b10, hemi: 0x9a7fb0, lo: 3, hi: 8 },
+  { bg: 0x170d07, lamp: 0xff9a3c, win: 0xffb35c, bld: 0x120c08, hemi: 0xc48a5a, lo: 5, hi: 14 },
+  { bg: 0x13081a, lamp: 0xff6fae, win: 0xff9fd0, bld: 0x100a14, hemi: 0xb07fb8, lo: 8, hi: 22 },
+  { bg: 0x05110f, lamp: 0xe8c25a, win: 0x6ee7a0, bld: 0x08110e, hemi: 0x6fb89a, lo: 10, hi: 28 },
+  { bg: 0x050b17, lamp: 0x7fc8ff, win: 0x9fd8ff, bld: 0x0c1528, hemi: 0x7fa6e0, lo: 18, hi: 40 },
+];
 
 function gateTexture(c: Chapter, no: number) {
   const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 300; const x = cv.getContext("2d")!;
@@ -26,12 +34,20 @@ export function startDrive(canvas: HTMLCanvasElement, chapters: Chapter[], hooks
   r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0x05070a); scene.fog = new THREE.Fog(0x05070a, 30, 150);
   const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
-  scene.add(new THREE.HemisphereLight(0x7fa6c4, 0x0a0a0a, 0.35));
+  const hemi = new THREE.HemisphereLight(0x7fa6c4, 0x0a0a0a, 0.35); scene.add(hemi);
   const moon = new THREE.DirectionalLight(0xbfd4ff, 1.1); moon.position.set(-6, 10, 4); scene.add(moon);
   const cam = new THREE.PerspectiveCamera(52, 1, 0.1, 400);
 
   // road
   const LEN = FIRST + GAP * chapters.length + 120;
+  const gateZ = chapters.map((_, i) => -(FIRST + i * GAP));
+  const zoneOf = (z: number) => { let k = 0; gateZ.forEach((g, i) => { if (z < g - 4) k = i + 1; }); return Math.min(k, THEMES.length - 1); };
+  const tmpA = new THREE.Color(), tmpB = new THREE.Color();
+  const themeColor = (z: number, key: "bg" | "lamp" | "win" | "bld" | "hemi", out: THREE.Color) => {
+    out.set(THEMES[0][key]);
+    gateZ.forEach((g, i) => { if (i + 1 >= THEMES.length) return; const k = Math.min(1, Math.max(0, (g + 10 - z) / 26)); const e = k * k * (3 - 2 * k); if (e > 0) out.lerp(tmpA.set(THEMES[i + 1][key]), e); });
+    return out;
+  };
   const road = new THREE.Mesh(new THREE.PlaneGeometry(9, LEN + 200), new THREE.MeshStandardMaterial({ color: 0x15181b, roughness: 0.75, metalness: 0.1 }));
   road.rotation.x = -Math.PI / 2; road.position.z = -(LEN / 2); scene.add(road);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, LEN + 400), new THREE.MeshStandardMaterial({ color: 0x07090b, roughness: 1 }));
@@ -43,27 +59,61 @@ export function startDrive(canvas: HTMLCanvasElement, chapters: Chapter[], hooks
   for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.PlaneGeometry(0.12, LEN + 200), new THREE.MeshBasicMaterial({ color: 0xdfe6ea })); e.rotation.x = -Math.PI / 2; e.position.set(4.2 * s, 0.01, -(LEN / 2)); scene.add(e); }
   // street lights
   const poleG = new THREE.CylinderGeometry(0.06, 0.08, 6, 6), poleM = new THREE.MeshStandardMaterial({ color: 0x2a2f33, metalness: 0.6, roughness: 0.4 });
-  const lampG = new THREE.SphereGeometry(0.22, 10, 8), lampM = new THREE.MeshBasicMaterial({ color: 0xffc56b });
+  const lampG = new THREE.SphereGeometry(0.22, 10, 8), lampM = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const nP = Math.ceil(LEN / 18) + 6, poles = new THREE.InstancedMesh(poleG, poleM, nP * 2), lamps = new THREE.InstancedMesh(lampG, lampM, nP * 2);
-  for (let i = 0; i < nP; i++) for (const [k, s] of [[0, -1], [1, 1]] as const) { const z = 10 - i * 18; m4.makeTranslation(6.2 * s, 3, z); poles.setMatrixAt(i * 2 + k, m4); m4.makeTranslation(5.6 * s, 6, z); lamps.setMatrixAt(i * 2 + k, m4); }
+  for (let i = 0; i < nP; i++) for (const [k, s] of [[0, -1], [1, 1]] as const) { const z = 10 - i * 18; m4.makeTranslation(6.2 * s, 3, z); poles.setMatrixAt(i * 2 + k, m4); m4.makeTranslation(5.6 * s, 6, z); lamps.setMatrixAt(i * 2 + k, m4); lamps.setColorAt(i * 2 + k, themeColor(z, "lamp", tmpB)); }
   scene.add(poles, lamps);
-  const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d")!; const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,197,107,.9)"); g.addColorStop(1, "rgba(255,197,107,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-  for (let i = 0; i < nP; i++) for (const s of [-1, 1]) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.set(3, 3, 1); sp.position.set(5.6 * s, 6, 10 - i * 18); scene.add(sp); }
+  const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d")!; const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  for (let i = 0; i < nP; i++) for (const s of [-1, 1]) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: themeColor(10 - i * 18, "lamp", new THREE.Color()) })); sp.scale.set(3, 3, 1); sp.position.set(5.6 * s, 6, 10 - i * 18); scene.add(sp); }
   // pools of light on the road
-  const poolTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d")!; const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,190,100,.28)"); g.addColorStop(1, "rgba(255,190,100,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  const poolTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d")!; const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,.26)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
   const poolM = new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
-  for (let i = 0; i < nP; i++) for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), poolM); p.rotation.x = -Math.PI / 2; p.position.set(3.2 * s, 0.02, 10 - i * 18); scene.add(p); }
+  for (let i = 0; i < nP; i++) for (const s of [-1, 1]) { const pm2 = poolM.clone(); pm2.color = themeColor(10 - i * 18, "lamp", new THREE.Color()); const p = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), pm2); p.rotation.x = -Math.PI / 2; p.position.set(3.2 * s, 0.02, 10 - i * 18); scene.add(p); }
   // city silhouette
-  const bG = new THREE.BoxGeometry(1, 1, 1), bM = new THREE.MeshStandardMaterial({ color: 0x0b0e12, roughness: 1 }), nB = 120, blds = new THREE.InstancedMesh(bG, bM, nB);
-  for (let i = 0; i < nB; i++) { const s = i % 2 ? 1 : -1, h = 6 + Math.random() * 26, w = 4 + Math.random() * 8; m4.compose(new THREE.Vector3(s * (16 + Math.random() * 30), h / 2, 20 - Math.random() * (LEN + 60)), new THREE.Quaternion(), new THREE.Vector3(w, h, w)); blds.setMatrixAt(i, m4); }
+  const bG = new THREE.BoxGeometry(1, 1, 1), bM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 }), nB = 120, blds = new THREE.InstancedMesh(bG, bM, nB);
+  const towers: { x: number; z: number; w: number; h: number }[] = [];
+  for (let i = 0; i < nB; i++) { const s = i % 2 ? 1 : -1, bz = 20 - Math.random() * (LEN + 60), th = THEMES[zoneOf(bz)], h = th.lo + Math.random() * (th.hi - th.lo), w = 4 + Math.random() * 8, bx = s * (16 + Math.random() * 30);
+    m4.compose(new THREE.Vector3(bx, h / 2, bz), new THREE.Quaternion(), new THREE.Vector3(w, h, w)); blds.setMatrixAt(i, m4); blds.setColorAt(i, themeColor(bz, "bld", tmpB)); if (zoneOf(bz) === 4 && h > 26) towers.push({ x: bx, z: bz, w, h }); }
   scene.add(blds);
   // window lights
-  const wG = new THREE.PlaneGeometry(0.6, 0.9), wM = new THREE.MeshBasicMaterial({ color: 0xffd28a }), nW = 500, wins = new THREE.InstancedMesh(wG, wM, nW);
-  for (let i = 0; i < nW; i++) { const s = Math.random() < 0.5 ? 1 : -1; m4.compose(new THREE.Vector3(s * (14 + Math.random() * 4), 2 + Math.random() * 18, 20 - Math.random() * (LEN + 60)), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0)), new THREE.Vector3(1, 1, 1)); wins.setMatrixAt(i, m4); }
+  const wG = new THREE.PlaneGeometry(0.6, 0.9), wM = new THREE.MeshBasicMaterial({ color: 0xffffff }), nW = 500, wins = new THREE.InstancedMesh(wG, wM, nW);
+  for (let i = 0; i < nW; i++) { const s = Math.random() < 0.5 ? 1 : -1, wz = 20 - Math.random() * (LEN + 60), wth = THEMES[zoneOf(wz)]; wins.setColorAt(i, themeColor(wz, "win", tmpB)); m4.compose(new THREE.Vector3(s * (14 + Math.random() * 4), 1.5 + Math.random() * Math.min(18, wth.hi - 2), wz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, s > 0 ? -Math.PI / 2 : Math.PI / 2, 0)), new THREE.Vector3(1, 1, 1)); wins.setMatrixAt(i, m4); }
   scene.add(wins);
 
+  // landmarks that place each stretch of the road in my timeline
+  const board = (lines: string[], fg: string, bg: string, bx: number, bz: number, w = 7, h = 3.4, y = 5) => {
+    const c = document.createElement("canvas"); c.width = 512; c.height = 248; const g = c.getContext("2d")!;
+    g.fillStyle = bg; g.fillRect(0, 0, 512, 248); g.strokeStyle = fg; g.lineWidth = 8; g.strokeRect(6, 6, 500, 236); g.fillStyle = fg; g.textAlign = "center";
+    g.font = "600 28px 'IBM Plex Mono', monospace"; g.fillText(lines[0], 256, 62);
+    g.font = "800 86px 'Big Shoulders Stencil Display', Impact, sans-serif"; g.fillText(lines[1], 256, 160);
+    if (lines[2]) { g.font = "500 26px 'IBM Plex Mono', monospace"; g.fillText(lines[2], 256, 212); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const grp = new THREE.Group(); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+    m.position.y = y; m.rotation.y = bx > 0 ? -0.5 : 0.5; grp.add(m);
+    for (const sx of [-w * 0.3, w * 0.3]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.15, y - h / 2, 0.15), new THREE.MeshStandardMaterial({ color: 0x222222 })); leg.position.set(sx * Math.cos(m.rotation.y), (y - h / 2) / 2, -sx * Math.sin(m.rotation.y)); grp.add(leg); }
+    grp.position.set(bx, 0, bz); scene.add(grp);
+  };
+  // hometown: coconut palms along the road
+  const trunkM = new THREE.MeshStandardMaterial({ color: 0x3a2a1c, roughness: 1 }), leafM = new THREE.MeshStandardMaterial({ color: 0x1d3a22, roughness: 1, side: THREE.DoubleSide });
+  for (let i = 0; i < 8; i++) for (const s of [-1, 1]) { const tz = 6 - i * 7 - (s > 0 ? 3 : 0); if (zoneOf(tz) !== 0) continue; const tree = new THREE.Group();
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, 6, 6), trunkM); tr.position.y = 3; tr.rotation.z = s * 0.08; tree.add(tr);
+    for (let k = 0; k < 6; k++) { const lf = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 2.6), leafM); lf.position.set(Math.cos(k) * 0.9 + s * 0.24, 6, Math.sin(k) * 0.9); lf.rotation.set(Math.PI / 2.6, k * 1.05, 0); tree.add(lf); }
+    tree.position.set(s * (8 + (i % 3)), 0, tz); scene.add(tree); }
+  board(["SRIKAKULAM", "THE START", "a kid who built things"], "#ffcf8a", "#1a1218", -9.5, -22);
+  board(["VIT · VELLORE", "BAJA SAE", "Team Kshatriya · AIR 8"], "#ffb35c", "#1c1008", 9.5, gateZ[0] - 28);
+  board(["BENGALURU · E-COMMERCE", "ADD TO CART", "visits → cart → purchase"], "#ff8fc2", "#1a0b1c", -9.5, gateZ[1] - 24);
+  board(["GURUGRAM · AI", "SHIP IT", "build → test → launch"], "#9fd8ff", "#081222", -9.5, gateZ[3] - 26);
+  // Delhi: an India Gate-style arch on the horizon
+  { const am = new THREE.MeshStandardMaterial({ color: 0x1d2a22, roughness: 0.8 }), arch = new THREE.Group();
+    for (const sx of [-4, 4]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(3, 14, 3), am); leg.position.set(sx, 7, 0); arch.add(leg); }
+    const top = new THREE.Mesh(new THREE.BoxGeometry(11, 3, 3.2), am); top.position.y = 15.5; arch.add(top); const cap = new THREE.Mesh(new THREE.BoxGeometry(6, 1.6, 2.4), am); cap.position.y = 17.8; arch.add(cap);
+    const rim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(11, 3, 3.2)), new THREE.LineBasicMaterial({ color: 0xe8c25a })); rim.position.y = 15.5; arch.add(rim);
+    arch.position.set(-22, 0, gateZ[2] - 52); arch.rotation.y = 0.35; scene.add(arch); }
+  // Gurugram: glass towers outlined in light
+  const edgeM = new THREE.LineBasicMaterial({ color: 0x7fc8ff, transparent: true, opacity: 0.55 });
+  towers.slice(0, 10).forEach((tw) => { const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(tw.w, tw.h, tw.w)), edgeM); e.position.set(tw.x, tw.h / 2, tw.z); scene.add(e); });
+
   // gates
-  const gateZ = chapters.map((_, i) => -(FIRST + i * GAP));
   chapters.forEach((c, i) => {
     const g = new THREE.Group(); g.position.z = gateZ[i];
     const fm = new THREE.MeshStandardMaterial({ color: 0x1b1f22, metalness: 0.7, roughness: 0.35 });
@@ -194,6 +244,7 @@ export function startDrive(canvas: HTMLCanvasElement, chapters: Chapter[], hooks
     yawV += ((-(want * 2.6 - x) * 0.12) - yawV) * Math.min(1, dt * 6);
     car.position.set(x, 0, z); car.rotation.y = yawV; car.rotation.z = Math.sin(t * 30) * 0.004 * (speed / 30);
     buggy.update(dt, t);
+    themeColor(z - 18, "bg", tmpB); (scene.background as THREE.Color).copy(tmpB); (scene.fog as THREE.Fog).color.copy(tmpB); themeColor(z - 18, "hemi", hemi.color);
     if (next < gateZ.length && z < gateZ[next] + 6) { hooks.onGate(next); chapterFx(next); next++; slowT = next === 3 ? 3.6 : 2.8; }
     for (let i = fxs.length - 1; i >= 0; i--) if (!fxs[i].update(dt, t)) fxs.splice(i, 1);
     if (!finale && next >= gateZ.length && z < gateZ[gateZ.length - 1] - 30) { finale = true; hooks.onFinale(); }

@@ -102,7 +102,7 @@ export function startDrive(canvas: HTMLCanvasElement, chapters: Chapter[], hooks
   board(["SRIKAKULAM", "THE START", "a kid who built things"], "#ffcf8a", "#1a1218", -9.5, -22);
   board(["VIT · VELLORE", "BAJA SAE", "Team Kshatriya · AIR 8"], "#ffb35c", "#1c1008", 9.5, gateZ[0] - 28);
   board(["BENGALURU · E-COMMERCE", "ADD TO CART", "visits → cart → purchase"], "#ff8fc2", "#1a0b1c", -9.5, gateZ[1] - 24);
-  board(["GURUGRAM · AI", "SHIP IT", "build → test → launch"], "#9fd8ff", "#081222", -9.5, gateZ[3] - 26);
+  board(["GURUGRAM · AI", "SHIP IT", "build → test → launch"], "#9fd8ff", "#081222", 10.5, gateZ[3] - 40);
   // Delhi: an India Gate-style arch on the horizon
   { const am = new THREE.MeshStandardMaterial({ color: 0x1d2a22, roughness: 0.8 }), arch = new THREE.Group();
     for (const sx of [-4, 4]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(3, 14, 3), am); leg.position.set(sx, 7, 0); arch.add(leg); }

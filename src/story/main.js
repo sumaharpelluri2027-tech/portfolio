@@ -219,28 +219,50 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 (() => {
   const sec = $('#record'), car = $('#rtcar'), pans = $$('.pan'), stops = $$('.st2'), close = $('#rtclose');
   if (!sec || !pans.length) return;
-  const X = [5, 25, 45, 70, 95];
-  const rabbit = pans.filter((p) => p.dataset.stop === '3').map((p) => +p.dataset.i);
-  const carX = (i) => { const st = +pans[i].dataset.stop; if (st !== 3) return X[st]; const k = rabbit.indexOf(i); return 62 + k * 8; };
-  let cur = -1;
+  const X = stops.map((s) => parseFloat(s.style.getPropertyValue('--x')));
+  const carX = (i) => { // panels that share a stop spread out along the road towards the next stop
+    const st = +pans[i].dataset.stop, same = pans.filter((p) => +p.dataset.stop === st), k = same.indexOf(pans[i]);
+    const next = X[st + 1] !== undefined ? X[st + 1] : X[st];
+    return X[st] + (next - X[st]) * 0.7 * (k / Math.max(1, same.length));
+  };
+  let cur = -1, side = false; const seen = new Set();
+  const hlv = $('#hlv'), hxp = $('#hxp'), hsk = $('#hsk'), toast = $('#toast'), lms = $$('.lm'), dust = $('#dust');
+  let tT = 0, goT = 0;
+  const pop = (txt) => { if (!toast) return; toast.querySelector('b').textContent = txt; toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => toast.classList.remove('on'), 2600); };
+  const countUp = (b) => { // count the first number in a stat up from zero
+    const t = b.dataset.t || (b.dataset.t = b.textContent); const m = t.match(/[\d,.]+/); if (!m || still) return;
+    const n = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length, comma = m[0].includes(','), t0 = performance.now();
+    const f = (now) => { const k = Math.min(1, (now - t0) / 900), v = n * (1 - Math.pow(1 - k, 3));
+      let s = v.toFixed(dec); if (comma) s = Number(s).toLocaleString('en-IN'); b.textContent = t.replace(m[0], s); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+  const setSide = (on) => { if (on === side) return; side = on; pans.forEach((p, k) => p.classList.toggle('side', on && k === cur && p.dataset.sq)); };
   const show = (i) => {
-    if (i === cur) return; cur = i;
-    pans.forEach((p, k) => p.classList.toggle('on', k === i));
+    if (i === cur) return; const prev = cur; cur = i; side = null;
+    pans.forEach((p, k) => p.classList.toggle('on', k === i)); setSide(false);
     const st = +pans[i].dataset.stop; stops.forEach((s, k) => { s.classList.toggle('on', k === st); s.classList.toggle('passed', k < st); });
-    car.style.left = carX(i) + '%';
+    const x = carX(i); car.style.left = x + '%'; lms.forEach((l) => l.classList.toggle('lit', +l.dataset.x <= x + 1));
+    if (prev >= 0 && !still) { car.classList.add('go'); clearTimeout(goT); goT = setTimeout(() => car.classList.remove('go'), 500);
+      if (dust) { dust.style.left = x + '%'; for (let k = 0; k < 4; k++) { const d = document.createElement('i'); d.style.left = (-40 - k * 8) + 'px'; d.style.animationDelay = k * 60 + 'ms'; dust.appendChild(d); setTimeout(() => d.remove(), 1000); } } }
     close.classList.toggle('on', i === pans.length - 1);
     $$('mark', pans[i]).forEach((m) => m.classList.add('on'));
+    if (hlv) { hlv.textContent = String(i).padStart(2, '0'); hxp.style.width = ((i + 1) / pans.length * 100) + '%';
+      hsk.innerHTML = pans.slice(0, i + 1).map((p, k) => p.dataset.skill ? `<em class="${k === i && !seen.has(i) ? 'new' : ''}">${p.dataset.skill}</em>` : '').join(''); }
+    const pb = pans[i].querySelector('.pbig b'); if (pb && !seen.has(i)) countUp(pb);
+    if (!seen.has(i) && pans[i].dataset.ach && prev >= 0) { pop(pans[i].dataset.ach);
+      const lf = $('#lflash'); if (lf && !still) { lf.querySelector('b').textContent = 'LEVEL ' + String(i).padStart(2, '0') + ' · ' + (stops[st] ? stops[st].querySelector('em').textContent : ''); lf.classList.remove('on'); void lf.offsetWidth; lf.classList.add('on'); } }
+    seen.add(i);
   };
   const upd = () => {
-    if (innerWidth < 900) return;
+    if (innerWidth < 900 || document.body.classList.contains('speaking')) return;
     const top = sec.getBoundingClientRect().top, span = sec.offsetHeight - innerHeight;
-    const p = Math.max(0, Math.min(0.999, -top / span));
-    show(Math.floor(p * pans.length));
+    const p = Math.max(0, Math.min(0.999, -top / span)), f = p * pans.length, i = Math.floor(f);
+    show(i); setSide(f - i > 0.55);
   };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); if (cur < 0) show(0);
-  const scrollToPanel = (i) => {
+  const scrollToPanel = (i, at = 0.3) => {
     if (innerWidth < 900) { pans[i].scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); return; }
-    const span = sec.offsetHeight - innerHeight; window.scrollTo({ top: sec.offsetTop + span * ((i + 0.5) / pans.length), behavior: still ? 'auto' : 'smooth' });
+    const span = sec.offsetHeight - innerHeight; window.scrollTo({ top: sec.offsetTop + span * ((i + at) / pans.length), behavior: still ? 'auto' : 'smooth' });
   };
 
   // narration: an AI voice for now (the browser's), my own recordings can replace it later
@@ -254,16 +276,18 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     synth.speak(u);
   });
   const bar = $('#brief'), bcap = $('#bcap'), bstep = $('#bstep');
-  const stopStory = () => { token++; if (synth) synth.cancel(); bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>about 90 s</span>'; };
+  const stopStory = () => { token++; if (synth) synth.cancel(); bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>about 4 min</span>'; };
   const playStory = async () => {
     if (document.body.classList.contains('speaking')) { stopStory(); return; }
     const me = ++token; document.body.classList.add('speaking'); $('#playStory').innerHTML = '■ Stop';
     for (let i = 0; i < pans.length; i++) {
       if (me !== token) return;
-      scrollToPanel(i); await new Promise((r) => setTimeout(r, 700)); show(i);
+      scrollToPanel(i); await new Promise((r) => setTimeout(r, 700)); show(i); setSide(false);
       bstep.textContent = (pans[i].querySelector('small').textContent || '').split('·').slice(-1)[0].trim() || 'MY STORY';
       bcap.textContent = pans[i].dataset.say; bar.classList.add('on');
       await say(pans[i].dataset.say);
+      const sq = pans[i].querySelector('.sq');
+      if (sq && me === token) { scrollToPanel(i, 0.8); setSide(true); bstep.textContent = 'SIDE QUEST'; bcap.textContent = sq.dataset.say; await say(sq.dataset.say); }
       await new Promise((r) => setTimeout(r, 300));
     }
     if (me === token) stopStory();

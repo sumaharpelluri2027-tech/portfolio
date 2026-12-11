@@ -1,3 +1,4 @@
+import { MISSIONS } from './missions.js';
 import { playDriveScore } from './score.js';
 // The Sumahar File: identity-scan portrait, declassify-on-scroll, case tabs, voice briefing.
 import * as THREE from 'three';
@@ -79,7 +80,7 @@ const CHAPTERS = [
 function intro() {
   const el = $('#intro');
   let seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; } catch {}
-  if (still || seen || !el) { el && el.classList.add('gone'); scan(); return; }
+  if (still || seen || !el || /^#file-/.test(location.hash)) { el && el.classList.add('gone'); scan(); return; }
   document.documentElement.style.overflow = 'hidden';
   el.style.setProperty('--x', innerWidth / 2 + 'px'); el.style.setProperty('--y', innerHeight / 2 + 'px');
   const full = Math.hypot(innerWidth, innerHeight) / 2 + 40;
@@ -302,12 +303,43 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   if (synth) synth.getVoices();
 })();
 
-/* ---------- side missions: filter by skill, open a file ---------- */
+/* ---------- side missions: filter by skill, open a mission file with the short journey ---------- */
 (() => {
-  const cards = $$('.sm2'); if (!cards.length) return;
+  const grid = $('#sm2grid'); if (!grid) return;
+  grid.innerHTML = MISSIONS.map((m, i) => `<article class="sm2" data-k="${m.k}"><button class="sm2-f" data-open="${i}" aria-haspopup="dialog"><span class="sm2-st">${m.st}</span><small>${m.sub}</small><b>${m.t}</b><span class="sm2-o">${m.o}</span><i class="sm2-x">OPEN MISSION FILE →</i></button></article>`).join('');
+  const cards = $$('.sm2', grid);
   $$('.sm2-fil button').forEach((b) => b.addEventListener('click', () => {
     $$('.sm2-fil button').forEach((x) => x.classList.toggle('on', x === b));
     const f = b.dataset.f; cards.forEach((c) => c.classList.toggle('off', f !== 'all' && !c.dataset.k.split(' ').includes(f)));
   }));
-  cards.forEach((c) => { const t = c.querySelector('.sm2-f'); t.addEventListener('click', () => { const o = c.classList.toggle('open'); t.setAttribute('aria-expanded', o); c.querySelector('.sm2-x').textContent = o ? 'CLOSE FILE −' : 'OPEN FILE +'; }); });
+  const mf = $('#mf'), panel = $('.mf-p', mf), body = $('#mfc'); let cur = -1, opener = null;
+  const render = (i) => {
+    const m = MISSIONS[i]; cur = i;
+    $('#mfn').textContent = `MISSION FILE ${String(i + 1).padStart(2, '0')} / ${MISSIONS.length}`;
+    body.innerHTML = `<span class="st">${m.st}</span><small>${m.sub}</small><h3 id="mft">${m.t}</h3><p class="one">${m.o}</p>
+      <div class="lab">THE PROBLEM</div><p>${m.problem}</p><p class="role">My role: ${m.role}</p>
+      <div class="lab">THE JOURNEY</div><ol class="jr">${m.journey.map((j, k) => `<li style="animation-delay:${0.08 * k + 0.1}s"><i>${k + 1}</i><b>${j[0]}</b><p>${j[1]}</p></li>`).join('')}</ol>
+      <div class="lab">THE OUTCOME</div><div class="oc"><b>${m.outcome[0]}</b><span>${m.outcome[1]}</span></div><p class="sv">${m.solved}</p>${m.next ? `<p class="nx">${m.next}</p>` : ''}
+      <div class="lab">THE PROOF</div>${m.proof ? `${(m.proof.pics || []).map((q) => `<figure class="pf"><button class="pf-z" aria-label="Enlarge: ${q[1].replace(/"/g, '')}"><img src="${q[0]}" alt="${q[1].replace(/"/g, '')}" loading="lazy"></button><figcaption>${q[1]}</figcaption></figure>`).join('')}<div class="pf-l">${(m.proof.links || []).map((l) => `<a class="lk2" href="${l[0]}" target="_blank" rel="noopener">${l[1]} ↗</a>`).join('')}</div>` : `<p class="pf-none">The deck is private to the course. <a href="#contact" data-close>Ask me and I&#x27;ll walk you through it →</a></p>`}
+      <div class="sk">${m.skills.map((x) => `<em>${x}</em>`).join('')}</div>`;
+    $$('[data-close]', body).forEach((x) => x.addEventListener('click', close));
+    $$('.pf-z', body).forEach((b) => b.addEventListener('click', () => b.closest('.pf').classList.toggle('big')));
+    body.scrollTop = 0;
+    if (location.hash !== '#file-' + m.id) history.replaceState(null, '', '#file-' + m.id);
+  };
+  const open = (i, from) => { opener = from || document.activeElement; mf.hidden = false; document.body.classList.add('mf-open'); render(i); panel.focus(); };
+  const close = () => { mf.hidden = true; document.body.classList.remove('mf-open'); history.replaceState(null, '', location.pathname + location.search); if (opener && opener.focus) opener.focus(); };
+  grid.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) open(+b.dataset.open, b); });
+  $$('[data-close]', mf).forEach((x) => x.addEventListener('click', close));
+  $('#mfprev').addEventListener('click', () => render((cur - 1 + MISSIONS.length) % MISSIONS.length));
+  $('#mfnext').addEventListener('click', () => render((cur + 1) % MISSIONS.length));
+  addEventListener('keydown', (e) => {
+    if (mf.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') $('#mfnext').click(); else if (e.key === 'ArrowLeft') $('#mfprev').click();
+    else if (e.key === 'Tab') { const f = $$('button, a[href]', panel); if (!f.length) return; const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+  });
+  const fromHash = () => { const m = location.hash.match(/^#file-(.+)$/); if (!m) return; const i = MISSIONS.findIndex((x) => x.id === m[1]); if (i >= 0) { $('#side').scrollIntoView(); open(i); } };
+  addEventListener('hashchange', fromHash); fromHash();
 })();

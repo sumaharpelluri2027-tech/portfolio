@@ -100,7 +100,7 @@ export function startDrive(canvas: HTMLCanvasElement, chapters: Chapter[], hooks
     for (let k = 0; k < 6; k++) { const lf = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 2.6), leafM); lf.position.set(Math.cos(k) * 0.9 + s * 0.24, 6, Math.sin(k) * 0.9); lf.rotation.set(Math.PI / 2.6, k * 1.05, 0); tree.add(lf); }
     tree.position.set(s * (8 + (i % 3)), 0, tz); scene.add(tree); }
   board(["SRIKAKULAM", "THE START", "a kid who built things"], "#ffcf8a", "#1a1218", -9.5, -22);
-  board(["VIT · VELLORE", "BAJA SAE", "Team Kshatriya · AIR 8"], "#ffb35c", "#1c1008", 9.5, gateZ[0] - 28);
+  board(["VIT · VELLORE", "BAJA BUGGY", "Team Kshatriya · AIR 8"], "#ffb35c", "#1c1008", 9.5, gateZ[0] - 28);
   board(["BENGALURU · E-COMMERCE", "ADD TO CART", "visits → cart → purchase"], "#ff8fc2", "#1a0b1c", -9.5, gateZ[1] - 24);
   board(["GURUGRAM · AI", "SHIP IT", "build → test → launch"], "#9fd8ff", "#081222", 10.5, gateZ[3] - 40);
   // Delhi: an India Gate-style arch on the horizon

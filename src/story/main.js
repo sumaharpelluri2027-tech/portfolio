@@ -72,7 +72,7 @@ function scan() {
 function stamp() { $('#stamp').classList.add('on'); }
 /* ---------- 1b. opening titles: my BAJA buggy drives through four chapter gates, then the page opens ---------- */
 const CHAPTERS = [
-  { word: 'ENGINEER', line: "VIT · MECHANICAL · BAJA SAE INDIA", big: 'All India Rank 8', img: '' },
+  { word: 'ENGINEER', line: "VIT · MECHANICAL · ENDURO STUDENT INDIA", big: 'All India Rank 8', img: '' },
   { word: 'ANALYST', line: 'MYNTRA · CONVERSION-FUNNEL ANALYSIS', big: 'Deck reached the CEO', img: '' },
   { word: 'OPERATOR', line: 'RABBIT INVEST · 2ND HIRE → LEAD', big: '₹2,000 Cr platform', img: '' },
   { word: 'BUILDER', line: "MASTERS' UNION · AI PRODUCTS", big: 'NutriSathi, live', img: '' },
@@ -208,7 +208,7 @@ $$('[data-clip]').forEach((b) => b.addEventListener('click', async () => {
 
 /* ---------- 5. skip to the work ---------- */
 const skip = $('#skip');
-$('#skipBtn').addEventListener('click', () => { skip.classList.add('on'); $('#skipX').focus(); });
+
 $('#skipX').addEventListener('click', () => skip.classList.remove('on'));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { skip.classList.remove('on'); stop(); } });
 
@@ -227,6 +227,74 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     const next = X[st + 1] !== undefined ? X[st + 1] : X[st];
     return X[st] + (next - X[st]) * 0.7 * (k / Math.max(1, same.length));
   };
+  const RY = (x) => 112 + 12 * Math.sin(x * 0.1 + 0.5); // same road curve as the SVG
+  const placeCar = (x) => {
+    const W = car.parentElement.clientWidth || 1000, y = RY(x), sl = (1.2 * Math.cos(x * 0.1 + 0.5)) / (W / 100);
+    car.style.top = (y - 50) + 'px'; car.style.transform = `translateX(-50%) rotate(${Math.atan(sl).toFixed(3)}rad)`;
+    const r = document.getElementById('jdoneR'); if (r) r.style.width = (x * 10) + 'px';
+    $$('.zt').forEach((z) => z.classList.toggle('lit', +z.dataset.a <= x));
+    if (dust) dust.style.top = y + 'px';
+  };
+  const FLOW = () => innerWidth >= 901 && sec.classList.contains('rflow');
+  const stage = sec.querySelector('.stage');
+  const PAL = ['#ff9a5a', '#d9733f', '#c0479a', '#6a5fb0', '#1f9a8e', '#3a78e0', '#e8b65a'];
+  const HEAR = '▶ Hear it <small>in my voice</small>'; let hearing = null;
+  pans.forEach((p, k) => {
+    if (k % 2) p.classList.add('flip'); p.style.setProperty('--tint', PAL[+p.dataset.stop] || '#e8b65a');
+    const t = p.querySelector('.ptx'), md = p.querySelector('.pmed');
+    const toggle = () => { const o = p.classList.toggle('open'); $$('.rd,.rdc', p).forEach((x) => { x.textContent = o ? (x.classList.contains('rd') ? 'Close the file ↑' : 'Close') : (x.classList.contains('rd') ? 'Read the file ↓' : 'Read it'); }); };
+    if (md) {
+      md.dataset.file = 'FILE ' + String(k).padStart(2, '0'); if (md.firstElementChild && md.firstElementChild.tagName === 'IMG') md.classList.add('photo');
+      const bar = document.createElement('div'); bar.className = 'cardbar';
+      if (p.dataset.audio) { const b = document.createElement('button'); b.type = 'button'; b.className = 'hear'; b.innerHTML = HEAR; b.addEventListener('click', () => hear(k, b)); bar.appendChild(b); }
+      const r = document.createElement('button'); r.type = 'button'; r.className = 'rdc'; r.textContent = 'Read it'; r.addEventListener('click', toggle); bar.appendChild(r); md.appendChild(bar);
+    }
+    if (t && t.querySelector('.beats')) { const r = document.createElement('button'); r.type = 'button'; r.className = 'rd'; r.textContent = 'Read the file ↓'; r.addEventListener('click', toggle); t.appendChild(r); }
+  });
+  const NS = 'http://www.w3.org/2000/svg', rsvg = document.createElementNS(NS, 'svg'); rsvg.setAttribute('class', 'fl-road'); rsvg.setAttribute('aria-hidden', 'true');
+  const sLayer = document.createElement('div'); sLayer.setAttribute('aria-hidden', 'true');
+  let rp = null, rlen = 0;
+  const build = () => {
+    if (!FLOW()) return;
+    if (rsvg.parentElement !== stage) { stage.prepend(rsvg); stage.appendChild(sLayer); }
+    if (car.parentElement !== stage) stage.appendChild(car);
+    const W = stage.clientWidth, H = stage.scrollHeight, cx = W / 2, A = Math.min(70, W * 0.05);
+    rsvg.setAttribute('viewBox', `0 0 ${W} ${H}`); rsvg.style.height = H + 'px';
+    const wp = pans.map((p, k) => [cx + (k % 2 ? A : -A), p.offsetTop + p.offsetHeight * 0.42]);
+    const pts = [[cx, 0], ...wp, [cx, H]];
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], h = (y1 - y0) / 2; d += ` C${x0},${y0 + h} ${x1},${y1 - h} ${x1},${y1}`; }
+    rsvg.innerHTML = `<path d="${d}" fill="none" stroke="#070a0b" stroke-width="46" stroke-linecap="round" opacity=".8"/><path d="${d}" fill="none" stroke="#3a4448" stroke-width="34"/><path d="${d}" fill="none" stroke="#182023" stroke-width="30"/><path d="${d}" fill="none" stroke="#4a5458" stroke-width="2" stroke-dasharray="16 16"/><path d="${d}" fill="none" stroke="#e8b65a" stroke-width="30" stroke-opacity=".07" class="fl-wash"/><path class="fl-done" d="${d}" fill="none" stroke="#e8b65a" stroke-width="3.5" style="filter:drop-shadow(0 0 6px rgba(232,182,90,.9))"/>`;
+    rp = rsvg.querySelector('.fl-done'); rlen = rp.getTotalLength(); rp.style.strokeDasharray = rlen + ' ' + rlen;
+    const wash = rsvg.querySelector('.fl-wash'); wash.style.strokeDasharray = rlen + ' ' + rlen;
+    sLayer.innerHTML = ''; let last = -1;
+    pans.forEach((p, k) => {
+      const st = +p.dataset.stop, first = st !== last; last = st; const li = stops[st], img = li && li.querySelector('img');
+      const el = document.createElement('div'); el.className = 'fl-stop' + (first ? '' : ' dot'); el.dataset.k = k;
+      el.style.left = wp[k][0] + 'px'; el.style.top = wp[k][1] + 'px';
+      el.innerHTML = first && li ? `<i>${img ? `<img src="${img.getAttribute('src')}" alt="">` : String(st).padStart(2, '0')}</i><b>${li.querySelector('em').textContent} · ${li.querySelector('b').textContent.replace('→ ', '')}</b>` : '<i></i>';
+      sLayer.appendChild(el);
+    });
+    if (!stage.querySelector('.anno')) { const a1 = document.createElement('div'); a1.className = 'anno a1'; a1.innerHTML = 'start here<svg width="60" height="40" viewBox="0 0 60 40"><path d="M4 4c10 18 26 28 48 30m0 0-9-7m9 7-10 4" fill="none" stroke="#cfa865" stroke-width="2" stroke-linecap="round"/></svg>'; const a2 = document.createElement('div'); a2.className = 'anno a2'; a2.textContent = 'scroll to drive ↓'; stage.append(a1, a2); }
+    const a1 = stage.querySelector('.a1'), a2 = stage.querySelector('.a2'); a1.style.left = (wp[0][0] + 70) + 'px'; a1.style.top = (wp[0][1] - 150) + 'px'; a2.style.left = (cx + 40) + 'px'; a2.style.top = '4px';
+    flowUpd();
+  };
+  const flowUpd = () => {
+    if (!rp) return;
+    const yv = innerHeight * 0.5 - stage.getBoundingClientRect().top;
+    let lo = 0, hi = rlen; for (let n = 0; n < 20; n++) { const mid = (lo + hi) / 2; if (rp.getPointAtLength(mid).y < yv) lo = mid; else hi = mid; }
+    const L = Math.max(0, Math.min(rlen, lo)), P = rp.getPointAtLength(L), Q = rp.getPointAtLength(Math.min(rlen, L + 6));
+    rp.style.strokeDashoffset = rlen - L; rsvg.querySelector('.fl-wash').style.strokeDashoffset = rlen - L;
+    const dx = Q.x - P.x, dy = Q.y - P.y, f = dx < -0.2 ? -1 : 1, tilt = Math.max(-14, Math.min(14, Math.atan2(dy, Math.abs(dx) + 4) * 57.3 * 0.2));
+    car.style.opacity = L > rlen - 30 ? '0' : '1'; car.dataset.f = f; car.style.transform = `translate(${(P.x - 48).toFixed(1)}px,${(P.y - 50).toFixed(1)}px) scaleX(${f}) rotate(${tilt.toFixed(1)}deg)`;
+    sec.classList.toggle('deep', stage.getBoundingClientRect().top < 170);
+    let i = 0; pans.forEach((p, k) => { const t = p.getBoundingClientRect().top; if (t < innerHeight * 0.55) i = k; if (t < innerHeight * 0.85) p.classList.add('seen'); });
+    pans.forEach((p, k) => p.classList.toggle('cur', k === i));
+    sLayer.querySelectorAll('.fl-stop').forEach((e) => { const k = +e.dataset.k; e.classList.toggle('lit', k <= i); e.classList.toggle('here', k === i); });
+    show(i);
+  };
+  if (window.ResizeObserver) { let raf = 0; new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(build); }).observe(stage); }
+  addEventListener('load', build);
   let cur = -1, side = false; const seen = new Set();
   const hlv = $('#hlv'), hxp = $('#hxp'), hsk = $('#hsk'), toast = $('#toast'), lms = $$('.lm'), dust = $('#dust');
   let tT = 0, goT = 0;
@@ -238,16 +306,16 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
       let s = v.toFixed(dec); if (comma) s = Number(s).toLocaleString('en-IN'); b.textContent = t.replace(m[0], s); if (k < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   };
-  const setSide = (on) => { if (on === side) return; side = on; pans.forEach((p, k) => p.classList.toggle('side', on && k === cur && p.dataset.sq)); };
+  const setSide = (on) => { if (FLOW()) return; if (on === side) return; side = on; pans.forEach((p, k) => p.classList.toggle('side', on && k === cur && p.dataset.sq)); };
   const show = (i) => {
     if (i === cur) return; const prev = cur; cur = i; side = null;
-    pans.forEach((p, k) => p.classList.toggle('on', k === i)); setSide(false);
+    pans.forEach((p, k) => { if (FLOW()) { if (k === i) p.classList.add('on'); } else p.classList.toggle('on', k === i); }); setSide(false);
     const st = +pans[i].dataset.stop; stops.forEach((s, k) => { s.classList.toggle('on', k === st); s.classList.toggle('passed', k < st); });
-    const x = carX(i); car.style.left = x + '%';
+    const x = carX(i); if (!FLOW()) { car.style.left = x + '%'; placeCar(x); }
     const vi = Math.min(st, 5), VL = ['STUDENT', 'ENGINEER', 'ANALYST', 'PROJECT ENGINEER', 'OPERATOR', 'BUILDER'];
     $$('.vh', car).forEach((v) => v.classList.toggle('on', +v.dataset.v === vi));
     let vl = car.querySelector('.vlab'); if (!vl) { vl = document.createElement('span'); vl.className = 'vlab'; car.appendChild(vl); } vl.textContent = VL[vi]; lms.forEach((l) => l.classList.toggle('lit', +l.dataset.x <= x + 1));
-    if (prev >= 0 && !still) { car.classList.add('go'); clearTimeout(goT); goT = setTimeout(() => car.classList.remove('go'), 500);
+    if (prev >= 0 && !still && !FLOW()) { car.classList.add('go'); clearTimeout(goT); goT = setTimeout(() => car.classList.remove('go'), 500);
       if (dust) { dust.style.left = x + '%'; for (let k = 0; k < 4; k++) { const d = document.createElement('i'); d.style.left = (-40 - k * 8) + 'px'; d.style.animationDelay = k * 60 + 'ms'; dust.appendChild(d); setTimeout(() => d.remove(), 1000); } } }
     close.classList.toggle('on', i === pans.length - 1);
     $$('mark', pans[i]).forEach((m) => m.classList.add('on'));
@@ -259,13 +327,15 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     seen.add(i);
   };
   const upd = () => {
+    if (FLOW()) { flowUpd(); return; }
     if (innerWidth < 900 || document.body.classList.contains('speaking')) return;
     const top = sec.getBoundingClientRect().top, span = sec.offsetHeight - innerHeight;
-    const p = Math.max(0, Math.min(0.999, -top / span)), f = p * pans.length, i = Math.floor(f);
+    const p = Math.max(0, Math.min(0.999, -top / span)), f = p * pans.length, i = Math.floor(f); sec.classList.toggle('deep', p > 0.015);
     show(i); setSide(f - i > 0.55);
   };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); if (cur < 0) show(0);
   const scrollToPanel = (i, at = 0.3) => {
+    if (FLOW()) { const el = at > 0.5 ? (pans[i].querySelector('.sq') || pans[i]) : (pans[i].querySelector('.ptx') || pans[i]); el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); return; }
     if (innerWidth < 900) { pans[i].scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); return; }
     const span = sec.offsetHeight - innerHeight; window.scrollTo({ top: sec.offsetTop + span * ((i + at) / pans.length), behavior: still ? 'auto' : 'smooth' });
   };
@@ -273,28 +343,54 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   // narration: an AI voice for now (the browser's), my own recordings can replace it later
   const synth = window.speechSynthesis; let token = 0;
   const pickVoice = () => { const v = synth ? synth.getVoices() : []; return v.find((x) => /en-IN/i.test(x.lang)) || v.find((x) => /en-GB/i.test(x.lang)) || v.find((x) => /^en/i.test(x.lang)) || null; };
-  const say = (text) => new Promise((res) => {
+  let cur_audio = null;
+  const speak = (text) => new Promise((res) => {
     if (!synth) { setTimeout(res, Math.max(2500, text.length * 55)); return; }
     const u = new SpeechSynthesisUtterance(text); const v = pickVoice(); if (v) u.voice = v; u.rate = 1; u.pitch = 1;
     let done = false; const fin = () => { if (!done) { done = true; res(); } };
     u.onend = fin; u.onerror = fin; setTimeout(fin, Math.max(4000, text.length * 95));
     synth.speak(u);
   });
+  // my own recorded voice first; captions follow the sentence being spoken; the browser voice only if the file fails
+  const say = (text, src) => new Promise((res) => {
+    if (!src) { speak(text).then(res); return; }
+    const parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text]; const tot = parts.reduce((a, b) => a + b.length, 0);
+    const a = new Audio(src); cur_audio = a; let done = false;
+    const fin = () => { if (!done) { done = true; cur_audio = null; res(); } };
+    a.ontimeupdate = () => { const bt = document.getElementById('btime'); if (bt) bt.textContent = new Date(a.currentTime * 1000).toISOString().slice(14, 19); if (!a.duration) return; const at = (a.currentTime / a.duration) * tot; let c = 0; for (const s of parts) { c += s.length; if (c >= at) { bcap.textContent = s.trim(); break; } } };
+    a.onended = fin; a.onerror = () => { if (!done) speak(text).then(fin); };
+    a.play().catch(() => { if (!done) speak(text).then(fin); });
+  });
   const bar = $('#brief'), bcap = $('#bcap'), bstep = $('#bstep');
-  const stopStory = () => { token++; if (synth) synth.cancel(); bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>about 4 min</span>'; };
+  const stopStory = () => { bar.classList.remove('story'); $$('.hear').forEach((x) => { x.classList.remove('on'); x.innerHTML = HEAR; }); hearing = null; token++; if (synth) synth.cancel(); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>in my voice · 6 min</span>'; };
+  let idx = 0, skipTo = null;
+  const skip = (d) => { if (!document.body.classList.contains('speaking')) return; skipTo = Math.max(0, Math.min(pans.length - 1, idx + d)); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } else if (synth) synth.cancel(); };
   const playStory = async () => {
     if (document.body.classList.contains('speaking')) { stopStory(); return; }
-    const me = ++token; document.body.classList.add('speaking'); $('#playStory').innerHTML = '■ Stop';
-    for (let i = 0; i < pans.length; i++) {
+    stopStory(); const me = ++token; document.body.classList.add('speaking'); bar.classList.add('story'); $('#playStory').innerHTML = '■ Stop';
+    idx = 0; skipTo = null;
+    while (idx < pans.length) {
       if (me !== token) return;
-      scrollToPanel(i); await new Promise((r) => setTimeout(r, 700)); show(i); setSide(false);
-      bstep.textContent = (pans[i].querySelector('small').textContent || '').split('·').slice(-1)[0].trim() || 'MY STORY';
+      const i = idx; scrollToPanel(i); await new Promise((r) => setTimeout(r, 700)); if (me !== token) return; show(i); setSide(false);
+      bstep.textContent = 'FILE ' + String(i).padStart(2, '0') + ' · ' + ((pans[i].querySelector('.ptx small').textContent || '').split('·').slice(-1)[0].trim() || 'MY STORY');
       bcap.textContent = pans[i].dataset.say; bar.classList.add('on');
-      await say(pans[i].dataset.say);
+      await say(pans[i].dataset.say, pans[i].dataset.audio);
+      if (skipTo !== null) { idx = skipTo; skipTo = null; continue; }
       const sq = pans[i].querySelector('.sq');
-      if (sq && me === token) { scrollToPanel(i, 0.8); setSide(true); bstep.textContent = 'SIDE QUEST'; bcap.textContent = sq.dataset.say; await say(sq.dataset.say); }
-      await new Promise((r) => setTimeout(r, 300));
+      if (sq && me === token) { scrollToPanel(i, 0.8); setSide(true); bstep.textContent = 'FILE ' + String(i).padStart(2, '0') + ' · SIDE QUEST'; bcap.textContent = sq.dataset.say; await say(sq.dataset.say, sq.dataset.audio); }
+      if (skipTo !== null) { idx = skipTo; skipTo = null; continue; }
+      await new Promise((r) => setTimeout(r, 300)); idx++;
     }
+    if (me === token) stopStory();
+  };
+  $('#bprev').addEventListener('click', () => skip(-1)); $('#bnext').addEventListener('click', () => skip(1));
+  const hear = async (k, b) => {
+    if (hearing === b) { stopStory(); return; }
+    stopStory(); const me = token; hearing = b; b.classList.add('on'); b.innerHTML = '■ Stop';
+    bar.classList.add('on'); bstep.textContent = 'IN MY VOICE'; bcap.textContent = pans[k].dataset.say;
+    await say(pans[k].dataset.say, pans[k].dataset.audio);
+    const sq = pans[k].querySelector('.sq');
+    if (sq && sq.dataset.audio && me === token) { bstep.textContent = 'SIDE QUEST'; bcap.textContent = sq.dataset.say; await say(sq.dataset.say, sq.dataset.audio); }
     if (me === token) stopStory();
   };
   $('#playStory').addEventListener('click', playStory);

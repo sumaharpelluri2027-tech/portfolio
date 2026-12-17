@@ -3,7 +3,7 @@
 export const MISSIONS = [
   {
     id: 'ai-wing', k: 'lead ai', st: '4 shortlisted', t: 'AI &amp; Analytics Wing', sub: 'VICE PRESIDENT · MASTERS&#x27; UNION · 2026',
-    o: 'Turned a student wing into a place where people design real AI systems, not slides about AI.',
+    o: 'A student wing where members design working AI systems for real business problems.',
     problem: 'Most case teams treat AI as a line in the strategy. The wing needed real problems, a real team, and a reason for people to show up.',
     role: 'Vice President, alongside the President, with a core team of six.',
     journey: [
@@ -14,10 +14,26 @@ export const MISSIONS = [
       ['Wrote for Case Union 4.0', 'Led our problem statements for Masters&#x27; Union&#x27;s national case competition, reworked over several feedback rounds so teams must design actual AI systems.'],
     ],
     outcome: ['4', 'of our problem statements shortlisted in Phase 1 of Case Union 4.0'],
-    solved: 'Case teams now have to build the AI system itself, not just mention AI.',
+    solved: 'Case teams now have to design the AI system itself.',
     next: 'Now: an external event, with NCR company partners being lined up.',
     skills: ['Leadership', 'AI', 'Hiring', 'Events'],
     proof: { pics: [['/assets/img/proof/ai-wing-site.webp', 'The wing&#x27;s website I built']], links: [['https://ai-analytics-club-mu.onrender.com/', 'Open the wing&#x27;s site']] },
+  },
+  {
+    id: 'chrysalis', k: 'case strategy', st: '2nd runner-up', t: 'Chrysalis: where to grow next', sub: 'PRODUCT GROWTH ODC · TEAM 9 · DEC 2026',
+    o: 'One day to work out how ChrysalisAI, an AI and curriculum company for schools, should grow. We finished 2nd runner-up.',
+    problem: 'ChrysalisAI sells AI and curriculum to schools. The brief: find where its next real growth comes from, and make it commercially sensible, in a single day.',
+    role: 'Team 9. Education is the space I&#x27;m most interested in, so I wanted this brief.',
+    journey: [
+      ['Learned the business', 'How a school AI company wins a school, and what makes a school stay.'],
+      ['Listed the levers', 'Product-led growth, AI adoption inside schools, getting into new markets, and keeping the schools it already has.'],
+      ['Checked the money', 'Kept only the ideas that made commercial sense for a company selling to schools.'],
+      ['Pitched it', 'Presented the plan to the panel the same day.'],
+    ],
+    outcome: ['2nd runner-up', 'in the Product Growth one-day challenge at Masters&#x27; Union'],
+    solved: 'A growth plan the judges could see working in an actual school, with the numbers behind it.',
+    skills: ['Growth', 'Product', 'EdTech'],
+    proof: { pics: [['/assets/img/proof/chrysalis-odc.webp', 'The trophy and certificate, 11 Dec 2026']] },
   },
   {
     id: 'arogya', k: 'case ai strategy', st: 'Round 2', t: 'Arogya, at The Ken&#x27;s Great Rewiring', sub: 'CASE COMPETITION · TEAM · SEP 2026',
@@ -71,20 +87,6 @@ export const MISSIONS = [
     outcome: ['6-part', 'go-to-market plan, from need gap to launch'],
     solved: 'A clear position: more protein, less sugar, for a defined age band.',
     skills: ['Marketing', 'Strategy', 'Nutrition'],
-  },
-  {
-    id: 'chrysalis', k: 'case strategy', st: 'Board pitch', t: 'Chrysalis growth bet', sub: 'PRODUCT GROWTH ODC · TEAM 9 · DEC 2026',
-    o: 'How ChrysalisAI, a school AI and curriculum company, should grow next.',
-    problem: 'ChrysalisAI brings AI and curriculum into schools. Which growth bet should it make next?',
-    role: 'Team 9 member; the brief connects to my interest in education.',
-    journey: [
-      ['Studied the business', 'How a school AI company wins schools and keeps them.'],
-      ['Picked the bet', 'Narrowed many growth options to one board-ready bet.'],
-      ['Pitched to the board', 'A board-style pitch on 11 Dec 2026.'],
-    ],
-    outcome: ['1 bet', 'pitched to a board panel'],
-    solved: 'A focused growth call instead of a list of ideas.',
-    skills: ['Growth', 'Product', 'EdTech'],
   },
   {
     id: 'bajaj', k: 'data case', st: 'Done', t: 'Bajaj Auto in 90 minutes', sub: 'FINANCIAL ACCOUNTING CAPSTONE · TEAM OF 4 · 2026',
@@ -152,7 +154,7 @@ export const MISSIONS = [
   },
   {
     id: 'website', k: 'build ai', st: 'Live', t: 'This website', sub: 'SOLO BUILD WITH AI · 2026',
-    o: 'A portfolio that tells one story, instead of a list of everything I&#x27;ve done.',
+    o: 'A portfolio that tells one story from start to finish.',
     problem: 'Faculty feedback on my first version: building is easy now; what are you trying to say? Fix the structure, then build.',
     role: 'Everything: story, design and code, built with AI.',
     journey: [
@@ -163,7 +165,7 @@ export const MISSIONS = [
       ['Made it personal', 'Separate pages for each company I apply to, built around that company&#x27;s own story.'],
     ],
     outcome: ['Live', 'at sumaharpelluri.in, and you&#x27;re on it'],
-    solved: 'A recruiter can see who I am in under a minute, and go deeper if they want.',
+    solved: 'A recruiter gets the gist in a minute, and can open any file to go deeper.',
     skills: ['Build', 'AI', 'Storytelling'],
     proof: { pics: [['/assets/img/proof/website.webp', 'The landing screen, after the intro drive']], links: [['https://sumaharpelluri.in/', 'You&#x27;re on it']] },
   },

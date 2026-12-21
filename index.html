@@ -697,6 +697,66 @@ body.mf-open{overflow:hidden}
 .brief .keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0f10}
 .brief #bstop{color:#c8102e}
 .brief:not(.story) #bprev,.brief:not(.story) #bnext{display:none}
+
+/* v8: read as a page, ask me, chapter dots, trip ticket */
+.navqv{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;opacity:.85}
+.navqv:hover{color:var(--amber)}
+.skip.qv{overflow:auto;padding:0;background:#0b1012}
+.qv-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:56px;max-width:1120px;margin:0 auto;padding:80px 6vw 60px}
+.qv-l{position:sticky;top:60px;align-self:start}
+.qv-k{font:600 11px 'IBM Plex Mono';letter-spacing:.16em;color:var(--amber)}
+.qv-n{display:block;font:800 clamp(34px,4vw,52px)/1 'Big Shoulders Stencil Display';margin:12px 0 6px;color:#efece3}
+.qv-r{font:500 14px 'IBM Plex Mono';color:#9aa3a2}
+.qv-l p{font-size:16px;line-height:1.6;color:#cfd3cf;margin:18px 0}
+.qv-a{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qv-a a:not(.b1){font:600 13px 'IBM Plex Mono';color:#cfa865;text-decoration:none;border-bottom:1px solid #3d4c51;padding:4px 0}
+.qv-m h4{font:600 12px 'IBM Plex Mono';letter-spacing:.16em;color:#7b8584;margin:0 0 14px;text-transform:uppercase}
+.qv-m h4:not(:first-child){margin-top:40px}
+.qv-x{list-style:none;padding:0;margin:0}
+.qv-x li{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:16px;margin:0 -16px;border-radius:12px;transition:background .25s}
+.qv-x li:hover{background:#121a1d}
+.qv-x time{font:500 12px 'IBM Plex Mono';color:#7b8584;padding-top:3px}
+.qv-x b{display:block;color:#efece3;font-size:16px}
+.qv-x span{display:block;font-size:13.5px;color:#9aa3a2;margin-top:2px}
+.qv-x p{font-size:14.5px;line-height:1.55;color:#cfd3cf;margin:8px 0 0}
+.qv-x em{display:inline-block;font:600 11.5px 'IBM Plex Mono';font-style:normal;color:#cfa865;background:rgba(232,182,90,.1);border-radius:999px;padding:4px 10px;margin:10px 6px 0 0}
+.qv-p{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qv-p li{background:#121a1d;border:1px solid #223036;border-radius:12px;padding:12px 14px}
+.qv-p a{text-decoration:none}.qv-p b{color:#efece3;font-size:14.5px}.qv-p span{display:block;font-size:13px;color:#9aa3a2;margin-top:3px}
+@media (max-width:900px){.qv-in{grid-template-columns:1fr;gap:28px;padding:64px 20px 40px}.qv-l{position:static}.qv-p{grid-template-columns:1fr}.qv-x li{grid-template-columns:1fr;gap:4px}}
+.askb{position:fixed;left:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:8px;font:600 13px 'IBM Plex Mono';letter-spacing:.04em;background:#efece3;color:#111;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 14px 30px rgba(0,0,0,.45);cursor:pointer}
+.askb i{width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 rgba(47,191,113,.6);animation:askp 2s infinite}
+@keyframes askp{70%{box-shadow:0 0 0 8px rgba(47,191,113,0)}}
+body.speaking .askb{bottom:110px}
+.askp{position:fixed;left:22px;bottom:80px;z-index:61;width:min(400px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 120px));display:flex;flex-direction:column;background:#10171a;border:1px solid #2a3a40;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.6);overflow:hidden}
+.askp[hidden]{display:none}
+.askh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #223036}
+.askh b{color:#efece3;font-size:15px}.askh button{background:none;border:0;color:#9aa3a2;font-size:16px;cursor:pointer}
+.askq{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px}
+.askq button{font:500 13px 'IBM Plex Sans';color:#efece3;background:#182226;border:1px solid #2a3a40;border-radius:999px;padding:8px 12px;cursor:pointer;text-align:left}
+.askq button.on,.askq button:hover{border-color:var(--amber);color:#ffd99a}
+.aska{padding:4px 16px 18px;overflow:auto}
+.aska p{font-size:14.5px;line-height:1.6;color:#d7dad6;margin:8px 0}
+.aska .askhint{color:#7b8584;font-size:13px}
+.aska .me{display:inline-flex;gap:6px;align-items:center;margin-top:6px;font:600 12px 'IBM Plex Mono';background:var(--amber);color:#111;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+.aska .go{display:inline-block;margin:6px 8px 0 0;font:600 12px 'IBM Plex Mono';color:#cfa865}
+.jdots{display:flex;gap:6px;align-items:center}
+.jdots button{width:10px;height:10px;padding:0;border-radius:50%;border:2px solid #3d4c51;background:transparent;cursor:pointer;position:relative}
+.jdots button.on{background:#3d4c51}.jdots button.here{background:var(--amber);border-color:var(--amber);transform:scale(1.3)}
+.jdots button:hover::after{content:attr(data-t);position:absolute;top:18px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 10px 'IBM Plex Mono';letter-spacing:.08em;color:#111;background:var(--amber);padding:4px 7px;border-radius:5px;z-index:9}
+@media (max-width:900px){.jdots{display:none}}
+.ticket{position:relative;z-index:2;display:grid;grid-template-columns:220px 1fr;margin:40px auto 0;max-width:1000px;background:#efece3;color:#151a1c;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.tk-stub{background:var(--amber);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;border-right:2px dashed #151a1c55}
+.tk-stub small,.tk-row small{font:600 10px 'IBM Plex Mono';letter-spacing:.16em;opacity:.7;display:block}
+.tk-stub b{font:800 26px/1.05 'Big Shoulders Stencil Display'}
+.tk-stub span{font:600 12px 'IBM Plex Mono'}
+.tk-main{padding:20px 24px}
+.tk-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-bottom:14px;border-bottom:1px solid #151a1c22}
+.tk-row.tk-k{grid-template-columns:repeat(3,1fr);padding-top:14px}
+.tk-row b{font:800 24px/1.1 'Big Shoulders Stencil Display'}
+.tk-k b{font-size:30px;color:#a4441f}
+.tk-next{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;font-size:15px}
+@media (max-width:900px){.ticket{grid-template-columns:1fr}.tk-stub{border-right:0;border-bottom:2px dashed #151a1c55}.tk-row{grid-template-columns:1fr 1fr}.tk-row.tk-k{grid-template-columns:1fr}.tk-next{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -711,7 +771,7 @@ body.mf-open{overflow:hidden}
 </div>
 <header class="bar">
  <b>CASE FILE · S. PELLURI</b><span class="sp"></span>
- <nav><a href="#who">Who I am</a><a href="#record">My story</a><a href="#work">What I did</a><a href="#car">The car</a><a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+ <nav><a href="#who">Who I am</a><a href="#record">My story</a><a href="#work">What I did</a><a href="#car">The car</a><button class="navqv" id="qvBtn">Read as a page</button><a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
  <a class="cta" href="#contact">Book a call</a>
 </header>
 
@@ -760,7 +820,7 @@ body.mf-open{overflow:hidden}
 
 <section class="route rflow" id="record" aria-labelledby="rth" style="--n:10">
  <div class="rt-pin">
-  <div class="rt-head"><div><div class="eyebrow" style="color:var(--amber)">02 · MY STORY</div><h2 id="rth">The road <em>so far.</em></h2><span class="rt-sub">How I got here, and why I moved each time.</span></div><div class="rt-hr"><div class="hud" aria-hidden="true"><span class="hud-l">LEVEL <b id="hlv">00</b><i>/09</i></span><span class="hud-xp"><i id="hxp"></i></span><span class="hud-sk" id="hsk"></span></div><button class="b1 play" id="playStory">▶ Play my story <span>in my voice · 6 min</span></button></div></div>
+  <div class="rt-head"><div><div class="eyebrow" style="color:var(--amber)">02 · MY STORY</div><h2 id="rth">The road <em>so far.</em></h2><span class="rt-sub">How I got here, and why I moved each time.</span></div><div class="rt-hr"><div class="hud" aria-hidden="true"><span class="hud-l">LEVEL <b id="hlv">00</b><i>/09</i></span><span class="hud-xp"><i id="hxp"></i></span><span class="hud-sk" id="hsk"></span></div><button class="b1 play" id="playStory">▶ Play my story <span>in my voice · 5 min</span></button></div></div>
   <div class="lflash" id="lflash" aria-hidden="true"><b></b></div><div class="toast" id="toast" aria-live="polite"><span>ACHIEVEMENT UNLOCKED</span><b></b></div><div class="rt-track jstrip"><svg class="jr-svg" viewBox="0 0 1000 178" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="jsky" x1="0" x2="1"><stop offset="0%" stop-color="#ff9a5a"/><stop offset="17%" stop-color="#d9733f"/><stop offset="31%" stop-color="#c0479a"/><stop offset="45%" stop-color="#6a5fb0"/><stop offset="61%" stop-color="#1f9a8e"/><stop offset="82%" stop-color="#3a78e0"/><stop offset="100%" stop-color="#e8b65a"/></linearGradient><linearGradient id="jfade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="jmask"><rect width="1000" height="178" fill="url(#jfade)"/></mask><clipPath id="jdone"><rect id="jdoneR" x="0" y="0" height="178" width="0"/></clipPath></defs>
 <rect width="1000" height="178" fill="url(#jsky)" opacity=".2" mask="url(#jmask)"/>
 <path d="M100 18V150" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="M240 18V150" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="M380 18V150" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="M530 18V150" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="M715.0 18V150" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/><path d="M900 18V150" stroke="#ffffff" stroke-opacity=".06" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>
@@ -835,12 +895,12 @@ body.mf-open{overflow:hidden}
 
 <article class="pan" data-i="9" data-audio="/assets/voice/me/v10.mp3" data-skill="" data-ach="Ready for the next level" data-sq="1" data-stop="6" data-say="Each move came from the last. Building led me to data, and data led me to owning outcomes. Owning outcomes led me to more lenses. Next, I want to bring all of it to a growing company: set up the systems, read the numbers, ship fast, and grow with it.">
  <div class="pmed"><svg viewBox="0 0 320 240" class="viz" aria-label="My route: Srikakulam, Vellore, Bengaluru, Coimbatore, Delhi, Gurugram, and next"><g font-family="IBM Plex Mono" font-size="11" fill="#cfcabd"><path d="M40 214 L70 182 L100 150 L130 118 L160 86 L190 54 L220 22" stroke="#e8b65a" stroke-width="2" fill="none" class="gd"/><circle cx="40" cy="214" r="5" fill="#e8b65a"/><text x="54" y="218">Srikakulam <tspan fill="#7b8584">· school</tspan></text><circle cx="70" cy="182" r="5" fill="#e8b65a"/><text x="84" y="186">Vellore <tspan fill="#7b8584">· VIT</tspan></text><circle cx="100" cy="150" r="5" fill="#e8b65a"/><text x="114" y="154">Bengaluru <tspan fill="#7b8584">· Myntra</tspan></text><circle cx="130" cy="118" r="5" fill="#e8b65a"/><text x="144" y="122">Coimbatore <tspan fill="#7b8584">· Wipro</tspan></text><circle cx="160" cy="86" r="5" fill="#e8b65a"/><text x="174" y="90">Delhi <tspan fill="#7b8584">· Rabbit Invest</tspan></text><circle cx="190" cy="54" r="5" fill="#e8b65a"/><text x="204" y="58">Gurugram <tspan fill="#7b8584">· MU</tspan></text><circle cx="220" cy="22" r="8" fill="none" stroke="#e8b65a" stroke-width="2"/><text x="236" y="26" fill="#e8b65a">next: you</text></g></svg></div>
- <div class="ptx"><i class="lvl" aria-hidden="true">09</i><small>NEXT · YOUR COMPANY</small><h3>Each move came from the last one</h3><p class="hook">Each move came from the last one.</p>
+ <div class="ptx"><i class="lvl" aria-hidden="true">09</i><small>NEXT · YOUR COMPANY</small><h3>Each move came from the last one</h3><p class="hook">Building led me to data, and data to owning the outcome.</p>
  <ol class="beats"><li><span>THE THREAD</span><p>I liked building, and that got me into data. Data put me close to the results, and I wanted to own them. Owning them showed me how much I didn&#x27;t know about the rest of a business, so I came to MU.</p></li><li><span>WHAT I BRING</span><p>I can set up an operations function from nothing and make its numbers something people trust. I did it at Rabbit, from week one to ₹2,000 Cr. And I build small tools fast with AI.</p></li><li><span>WHAT I WANT</span><p>A growing company where I can own outcomes, and grow with it.</p></li></ol>
  <div class="pbig"><b>Chase · Hustle · Achieve</b><span>the line on my Instagram</span></div></div><aside class="sq" data-audio="/assets/voice/me/v17.mp3" data-say="16 states, 6 home cities, an 8-hour trek, and a gym streak since 2022. Same person at work: curious, consistent, and happy on a hard route."><div class="sq-h"><span>SIDE QUEST · player stats</span><b>The player, in numbers</b></div><div class="sq-stats"><div><b>16</b><span>states &amp; UTs lived in or explored</span></div><div><b>6</b><span>cities I&#x27;ve called home</span></div><div><b>8 hrs</b><span>longest trek</span></div><div><b>40 kg</b><span>dumbbells, each side</span></div><div><b>2022</b><span>gym streak since</span></div></div><p class="sq-w"><span>AND AT WORK →</span>I usually pick the harder route, at work too.</p></aside></article>
 
   </div>
-  <p class="rt-close" id="rtclose">From building things, to data, to owning outcomes. <b>Next: your company.</b></p>
+  <div class="ticket" id="rtclose"><div class="tk-stub"><small>TRIP COMPLETE</small><b>SRIKAKULAM<br>→ GURUGRAM</b><span>2018 – 2026</span></div><div class="tk-main"><div class="tk-row"><div><small>STOPS</small><b>5</b></div><div><small>HOME CITIES</small><b>6</b></div><div><small>STATES &amp; UTS</small><b>16</b></div><div><small>PROMOTED</small><b>To Lead</b></div></div><div class="tk-row tk-k"><div><small>SALES CONVERSION</small><b>10% → 50%</b></div><div><small>AUM DATA ACCURACY</small><b>50% → 95%</b></div><div><small>AUM ON THE PLATFORM</small><b>₹2,000 Cr</b></div></div><div class="tk-next"><span>From building things, to data, to owning outcomes. <b>Next stop: your company.</b></span><a class="b1" href="https://wa.me/918331957491?text=Hi%20Sumahar%2C%20I%20saw%20your%20portfolio.%20Let%27s%20talk." target="_blank" rel="noopener">Book the next leg →</a></div></div></div>
  </div>
 </section>
 <section class="ops" id="work" aria-labelledby="workh">
@@ -956,15 +1016,44 @@ body.mf-open{overflow:hidden}
 
 <div class="brief" id="brief" role="status" aria-live="polite"><div class="w" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="cap"><div class="lcd"><small id="bstep">BRIEFING</small><b id="btime">00:00</b></div><span id="bcap"></span></div><div class="keys"><button id="bprev" aria-label="Previous chapter">⏮</button><button id="bstop" aria-label="Stop">■</button><button id="bnext" aria-label="Next chapter">⏭</button></div></div>
 
-<div class="skip" id="skip" role="dialog" aria-label="All my work as a list"><button class="x" id="skipX">CLOSE ✕</button><h3>The work, as a plain list</h3><ol>
- <li><b>Rabbit Invest: from B2C app to ₹2,000 Cr B2B2C platform</b><span>Built ops from zero, data accuracy 50% → 95%, conversion 10% → 50%, ~80% of manual ops automated.</span></li>
- <li><b>NutriSathi: food-label checker</b><span>Solo build, live at <a href="https://nutrisathi.app">nutrisathi.app</a>.</span></li>
- <li><b>Decco Store: D2C home decor</b><span>Team of 7, about ₹2 lakh in revenue, A grade. <a href="https://decco-store.lovable.app">Store</a>.</span></li>
- <li><b>BoardIQ: AI investment decisions you can check</b><span>Solo build, live. <a href="https://investment-analysis-engine.onrender.com">Open</a>.</span></li>
- <li><b>Myntra: conversion-funnel analysis</b><span>Traced a ~5% yearly add-to-cart → purchase drop; the deck reached the CEO.</span></li>
- <li><b>VP, AI &amp; Analytics Wing, Masters' Union</b><span>Four problem statements shortlisted for Case Union 4.0; built the Wing's website.</span></li>
- <li><b>Everything else</b><span><a href="/assets/Sumahar-Pelluri-CV.pdf">CV (PDF)</a></span></li>
-</ol></div>
+<div class="skip qv" id="skip" role="dialog" aria-modal="true" aria-label="Read it as a page"><button class="x" id="skipX">CLOSE ✕</button>
+<div class="qv-in">
+ <aside class="qv-l">
+  <span class="qv-k">READ IT AS A PAGE · 2 MIN</span>
+  <b class="qv-n">Sumahar Pelluri</b>
+  <span class="qv-r">Founder&#x27;s office · Growth &amp; operations</span>
+  <p>I joined a week-old fintech as its second hire, built its operations from scratch, and stayed while it grew to ₹2,000 Cr. Now in the PGP in Technology and Business Management at Masters&#x27; Union, Gurugram.</p>
+  <div class="qv-a"><a class="b1" href="https://wa.me/918331957491?text=Hi%20Sumahar%2C%20I%20saw%20your%20portfolio.%20Let%27s%20talk." target="_blank" rel="noopener">Book a call</a><a href="mailto:sumahar.pelluri2027@mastersunion.org">Email</a><a href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn</a><a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
+ </aside>
+ <div class="qv-m">
+  <h4>Experience</h4>
+  <ol class="qv-x">
+   <li><time>2024–26</time><div><b>Lead, Operations &amp; Automation · Rabbit Invest</b><span>New Delhi · joined as the second hire, promoted from Senior Associate</span><p>Built operations from zero, made the case for moving from B2C to B2B2C, and automated the data across CAMS, KFin and AMFI.</p><em>10% → 50% sales conversion</em><em>50% → 95% AUM data accuracy</em><em>5 days → half a day turnaround</em><em>50+ distributors · ₹2,000 Cr AUM</em></div></li>
+   <li><time>2022–23</time><div><b>Project Engineer · Wipro</b><span>Coimbatore · full-time</span><p>Analysed acquisition and retention funnels, helped seniors deliver on their metrics, and set up Zoho CRM for small business customers.</p><em>100+ CRM set-ups</em></div></li>
+   <li><time>2022</time><div><b>Data Analyst Intern · Myntra</b><span>Bengaluru · final semester at VIT</span><p>Traced a fall in add-to-cart to purchase of about 5% a year by category, product and region. The deck went to the director, and from him to the CEO.</p></div></li>
+  </ol>
+  <h4>Education</h4>
+  <ol class="qv-x">
+   <li><time>2026–</time><div><b>PGP in Technology and Business Management · Masters&#x27; Union</b><span>Gurugram · Vice President, AI &amp; Analytics Wing</span></div></li>
+   <li><time>2018–22</time><div><b>B.Tech, Mechanical Engineering · VIT Vellore</b><span>Brakes engineer, Team Kshatriya · All India Rank 8, Enduro Student India 2020</span></div></li>
+  </ol>
+  <h4>Built and won</h4>
+  <ul class="qv-p">
+   <li><a href="https://nutrisathi.app" target="_blank" rel="noopener"><b>NutriSathi ↗</b></a><span>AI app for food and nutrition, launched on Product Hunt</span></li>
+   <li><a href="https://sumaharpelluri2027-tech.github.io/sharesafe/" target="_blank" rel="noopener"><b>ShareSafe ↗</b></a><span>Mac app, built in about 48 hours with AI coding agents</span></li>
+   <li><a href="https://investment-analysis-engine.onrender.com" target="_blank" rel="noopener"><b>BoardIQ ↗</b></a><span>AI investment advice you can check before you trust it</span></li>
+   <li><a href="https://decco-store.lovable.app" target="_blank" rel="noopener"><b>Decco Store ↗</b></a><span>Team of seven, over ₹2 lakh in 2 months</span></li>
+   <li><b>Chrysalis</b><span>2nd runner-up, Product Growth one-day challenge</span></li>
+   <li><b>Arogya</b><span>Round 2, The Ken&#x27;s case competition</span></li>
+  </ul>
+ </div>
+</div></div>
+<button class="askb" id="askb" aria-expanded="false" aria-controls="askp"><i></i>Ask me</button>
+<div class="askp" id="askp" role="dialog" aria-label="Ask me" hidden>
+ <div class="askh"><b>Ask me something</b><button id="askx" aria-label="Close">✕</button></div>
+ <div class="askq" id="askq"></div>
+ <div class="aska" id="aska" aria-live="polite"><p class="askhint">Pick a question. The answers are mine, written ahead of time. Some you can hear in my voice.</p></div>
+</div>
 <script type="module" src="/src/story/main.js"></script>
 <div class="mf" id="mf" hidden><div class="mf-bg" data-close></div>
  <aside class="mf-p" role="dialog" aria-modal="true" aria-labelledby="mft" tabindex="-1">

@@ -210,6 +210,7 @@ $$('[data-clip]').forEach((b) => b.addEventListener('click', async () => {
 const skip = $('#skip');
 
 $('#skipX').addEventListener('click', () => skip.classList.remove('on'));
+const qvb = document.getElementById('qvBtn'); if (qvb) qvb.addEventListener('click', () => { skip.classList.add('on'); skip.scrollTop = 0; $('#skipX').focus(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { skip.classList.remove('on'); stop(); } });
 
 /* ---------- 6. top-bar section highlight ---------- */
@@ -251,6 +252,9 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     }
     if (t && t.querySelector('.beats')) { const r = document.createElement('button'); r.type = 'button'; r.className = 'rd'; r.textContent = 'Read the file ↓'; r.addEventListener('click', toggle); t.appendChild(r); }
   });
+  const jd = document.createElement('nav'); jd.className = 'jdots'; jd.setAttribute('aria-label', 'Jump to a chapter');
+  pans.forEach((p, k) => { const b = document.createElement('button'); b.type = 'button'; const t = (p.querySelector('.ptx h3') || {}).textContent || ''; b.dataset.t = String(k).padStart(2, '0') + ' · ' + ((p.querySelector('.ptx small') || {}).textContent || '').split('·').slice(-1)[0].trim(); b.setAttribute('aria-label', 'Chapter ' + k + ': ' + t); b.addEventListener('click', () => (p.querySelector('.ptx') || p).scrollIntoView({ behavior: 'smooth', block: 'center' })); jd.appendChild(b); });
+  const rhr = sec.querySelector('.rt-hr'); if (rhr) rhr.prepend(jd);
   const NS = 'http://www.w3.org/2000/svg', rsvg = document.createElementNS(NS, 'svg'); rsvg.setAttribute('class', 'fl-road'); rsvg.setAttribute('aria-hidden', 'true');
   const sLayer = document.createElement('div'); sLayer.setAttribute('aria-hidden', 'true');
   let rp = null, rlen = 0;
@@ -290,6 +294,7 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     sec.classList.toggle('deep', stage.getBoundingClientRect().top < 170);
     let i = 0; pans.forEach((p, k) => { const t = p.getBoundingClientRect().top; if (t < innerHeight * 0.55) i = k; if (t < innerHeight * 0.85) p.classList.add('seen'); });
     pans.forEach((p, k) => p.classList.toggle('cur', k === i));
+    jd.querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k < i); b.classList.toggle('here', k === i); });
     sLayer.querySelectorAll('.fl-stop').forEach((e) => { const k = +e.dataset.k; e.classList.toggle('lit', k <= i); e.classList.toggle('here', k === i); });
     show(i);
   };
@@ -362,7 +367,7 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     a.play().catch(() => { if (!done) speak(text).then(fin); });
   });
   const bar = $('#brief'), bcap = $('#bcap'), bstep = $('#bstep');
-  const stopStory = () => { bar.classList.remove('story'); $$('.hear').forEach((x) => { x.classList.remove('on'); x.innerHTML = HEAR; }); hearing = null; token++; if (synth) synth.cancel(); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>in my voice · 6 min</span>'; };
+  const stopStory = () => { bar.classList.remove('story'); $$('.hear').forEach((x) => { x.classList.remove('on'); x.innerHTML = HEAR; }); hearing = null; token++; if (synth) synth.cancel(); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>in my voice · 5 min</span>'; };
   let idx = 0, skipTo = null;
   const skip = (d) => { if (!document.body.classList.contains('speaking')) return; skipTo = Math.max(0, Math.min(pans.length - 1, idx + d)); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } else if (synth) synth.cancel(); };
   const playStory = async () => {
@@ -438,4 +443,35 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   });
   const fromHash = () => { const m = location.hash.match(/^#file-(.+)$/); if (!m) return; const i = MISSIONS.findIndex((x) => x.id === m[1]); if (i >= 0) { $('#side').scrollIntoView(); open(i); } };
   addEventListener('hashchange', fromHash); fromHash();
+})();
+
+/* ---------- ask me: questions answered in my own words ---------- */
+(() => {
+  const btn = document.getElementById('askb'), pane = document.getElementById('askp'); if (!btn || !pane) return;
+  const WA = 'https://wa.me/918331957491?text=Hi%20Sumahar%2C%20I%20saw%20your%20portfolio.%20Let%27s%20talk.';
+  const QA = [
+    ['Why founder\'s office?', ['At Wipro I helped other people hit their numbers. I wanted to own the outcome myself, so I joined Rabbit Invest as its second hire, a week after it started.', 'There I set up operations, fixed the data, and made the case for a new business model. That mix of operations, data and the founder\'s next problem is the work I want, and I want to grow as the company grows.'], '/assets/voice/me/v10.mp3'],
+    ['What did you own at Rabbit Invest?', ['Operations, from day one. I picked the exchange, benchmarked the KYC flows and built our fund recommendation engine in 2 to 3 days.', 'Later I automated the data across CAMS, KFin and AMFI, wrote the SOPs, built the team, and was promoted from Senior Associate to Lead.'], '/assets/voice/me/v05.mp3'],
+    ['Your biggest result?', ['AUM data accuracy went from 50% to 95%, and turnaround from 5 days to half a day. Sales conversion went from 10% to 50%.', 'The B2B2C platform I made the case for reached 50+ distributors and ₹2,000 Cr AUM.'], '/assets/voice/me/v07.mp3'],
+    ['Why an MBA after a job that was going well?', ['I knew operations and data. I wanted other lenses: other functions and other industries. Masters\' Union teaches by doing, which is how I learn best.'], '/assets/voice/me/v08.mp3'],
+    ['What are you building now?', ['NutriSathi, an AI app for food and nutrition, live on Product Hunt. ShareSafe, a Mac app I built in about 48 hours. And I am VP of the AI & Analytics Wing.', 'Our team also came 2nd runner-up in the Product Growth one-day challenge.'], '/assets/voice/me/v09.mp3'],
+    ['Can you work with data?', ['Yes. At Myntra I traced a fall in add-to-cart to purchase by category, product and region, and the deck went to the CEO.', 'At Rabbit I automated the data pipelines in Python and built the dashboards that took conversion from 10% to 50%.'], null],
+    ['How do I reach you?', ['WhatsApp is fastest. Bring a problem, and I will come back with where I would look first.'], 'contact'],
+  ];
+  const qs = document.getElementById('askq'), an = document.getElementById('aska'); let au = null;
+  const stopAu = () => { if (au) { au.pause(); au = null; } };
+  QA.forEach(([q, a, src], k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = q;
+    b.addEventListener('click', () => {
+      stopAu(); qs.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      an.innerHTML = a.map((t) => `<p>${t}</p>`).join('');
+      if (src === 'contact') an.insertAdjacentHTML('beforeend', `<a class="go" href="${WA}" target="_blank" rel="noopener">WhatsApp ↗</a><a class="go" href="mailto:sumahar.pelluri2027@mastersunion.org">Email ↗</a><a class="go" href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn ↗</a>`);
+      else if (src) { const h = document.createElement('button'); h.className = 'me'; h.type = 'button'; h.textContent = '▶ Hear it in my voice'; h.addEventListener('click', () => { if (au) { stopAu(); h.textContent = '▶ Hear it in my voice'; return; } au = new Audio(src); au.play().catch(() => {}); h.textContent = '■ Stop'; au.onended = () => { au = null; h.textContent = '▶ Hear it in my voice'; }; }); an.appendChild(h); }
+    });
+    qs.appendChild(b);
+  });
+  const open = (o) => { pane.hidden = !o; btn.setAttribute('aria-expanded', String(o)); if (!o) stopAu(); else qs.querySelector('button').focus(); };
+  btn.addEventListener('click', () => open(pane.hidden));
+  document.getElementById('askx').addEventListener('click', () => open(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pane.hidden) open(false); });
 })();

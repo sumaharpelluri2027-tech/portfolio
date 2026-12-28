@@ -174,6 +174,8 @@ const BRIEF = [
   { k: 'story-5', step: 'THE BIG ONE', t: 'At Rabbit Invest, I built ops from zero and made the case for B2B2C. The platform grew to two thousand crore in assets.', go: '#work', tab: 0 },
   { k: 'story-6', step: 'NOW', t: "Now at Masters' Union: shipping AI products, and leading the AI Wing.", go: '#work', tab: 1 },
   { k: 'tour-5b', step: 'SELLING', t: 'I also sold for our D2C brand, Decco Store.', go: '#work', tab: 3 },
+  { k: 'me/v07', step: 'RABBIT INVEST', t: 'Then I owned the outcome: AUM accuracy 50% to 95%, turnaround 5 days to half a day, ₹2,000 crore AUM.' },
+  { k: 'me/v08', step: 'DECCO STORE', t: "Seven of us set up a Decco Store stall in Gurugram. Over ₹2 lakh in 2 months." },
   { k: 'tour-6a', step: 'YOUR MOVE', t: 'And my CV, email and WhatsApp are here.', go: '#contact' },
 ];
 const bar = $('#brief'), cap = $('#bcap'), stepEl = $('#bstep');
@@ -349,6 +351,11 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   const synth = window.speechSynthesis; let token = 0;
   const pickVoice = () => { const v = synth ? synth.getVoices() : []; return v.find((x) => /en-IN/i.test(x.lang)) || v.find((x) => /en-GB/i.test(x.lang)) || v.find((x) => /^en/i.test(x.lang)) || null; };
   let cur_audio = null;
+  // soft original music bed under my voice: dips while I speak
+  const bed = new Audio('/assets/voice/bed.mp3'); bed.loop = true; bed.volume = 0; let bedT = 0;
+  const bedTo = (v, ms = 600) => { clearInterval(bedT); const s = bed.volume, t0 = performance.now(); bedT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); bed.volume = s + (v - s) * k; if (k >= 1) { clearInterval(bedT); if (v === 0) bed.pause(); } }, 30); };
+  const bedOn = () => { if (bed.paused) bed.play().catch(() => {}); bedTo(0.32); };
+  const bedOff = () => bedTo(0, 900);
   const speak = (text) => new Promise((res) => {
     if (!synth) { setTimeout(res, Math.max(2500, text.length * 55)); return; }
     const u = new SpeechSynthesisUtterance(text); const v = pickVoice(); if (v) u.voice = v; u.rate = 1; u.pitch = 1;
@@ -360,14 +367,14 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   const say = (text, src) => new Promise((res) => {
     if (!src) { speak(text).then(res); return; }
     const parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text]; const tot = parts.reduce((a, b) => a + b.length, 0);
-    const a = new Audio(src); cur_audio = a; let done = false;
-    const fin = () => { if (!done) { done = true; cur_audio = null; res(); } };
+    const a = new Audio(src); cur_audio = a; let done = false; bedOn(); bedTo(0.11, 400);
+    const fin = () => { if (!done) { done = true; cur_audio = null; bedTo(0.3, 500); res(); } };
     a.ontimeupdate = () => { const bt = document.getElementById('btime'); if (bt) bt.textContent = new Date(a.currentTime * 1000).toISOString().slice(14, 19); if (!a.duration) return; const at = (a.currentTime / a.duration) * tot; let c = 0; for (const s of parts) { c += s.length; if (c >= at) { bcap.textContent = s.trim(); break; } } };
     a.onended = fin; a.onerror = () => { if (!done) speak(text).then(fin); };
     a.play().catch(() => { if (!done) speak(text).then(fin); });
   });
   const bar = $('#brief'), bcap = $('#bcap'), bstep = $('#bstep');
-  const stopStory = () => { bar.classList.remove('story'); $$('.hear').forEach((x) => { x.classList.remove('on'); x.innerHTML = HEAR; }); hearing = null; token++; if (synth) synth.cancel(); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>in my voice · 5 min</span>'; };
+  const stopStory = () => { bedOff(); bar.classList.remove('story'); $$('.hear').forEach((x) => { x.classList.remove('on'); x.innerHTML = HEAR; }); hearing = null; token++; if (synth) synth.cancel(); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>in my voice · 5 min</span>'; };
   let idx = 0, skipTo = null;
   const skip = (d) => { if (!document.body.classList.contains('speaking')) return; skipTo = Math.max(0, Math.min(pans.length - 1, idx + d)); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } else if (synth) synth.cancel(); };
   const playStory = async () => {
@@ -454,7 +461,7 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     ['What did you own at Rabbit Invest?', ['Operations, from day one. I picked the exchange, benchmarked the KYC flows and built our fund recommendation engine in 2 to 3 days.', 'Later I automated the data across CAMS, KFin and AMFI, wrote the SOPs, built the team, and was promoted from Senior Associate to Lead.'], '/assets/voice/me/v05.mp3'],
     ['Your biggest result?', ['AUM data accuracy went from 50% to 95%, and turnaround from 5 days to half a day. Sales conversion went from 10% to 50%.', 'The B2B2C platform I made the case for reached 50+ distributors and ₹2,000 Cr AUM.'], '/assets/voice/me/v07.mp3'],
     ['Why an MBA after a job that was going well?', ['I knew operations and data. I wanted other lenses: other functions and other industries. Masters\' Union teaches by doing, which is how I learn best.'], '/assets/voice/me/v08.mp3'],
-    ['What are you building now?', ['NutriSathi, an AI app for food and nutrition, live on Product Hunt. ShareSafe, a Mac app I built in about 48 hours. And I am VP of the AI & Analytics Wing.', 'Our team also came 2nd runner-up in the Product Growth one-day challenge.'], '/assets/voice/me/v09.mp3'],
+    ['What are you building now?', ['Fund X-Ray, a mutual fund analyst that explains every number: 305 funds screened, 10 X-rayed. NutriSathi, an AI app for food and nutrition, live on Product Hunt. ShareSafe, a Mac app I built in about 48 hours. And I am VP of the AI & Analytics Wing.', 'Our team also came 2nd runner-up in the Product Growth one-day challenge.'], '/assets/voice/me/v09.mp3'],
     ['Can you work with data?', ['Yes. At Myntra I traced a fall in add-to-cart to purchase by category, product and region, and the deck went to the CEO.', 'At Rabbit I automated the data pipelines in Python and built the dashboards that took conversion from 10% to 50%.'], null],
     ['How do I reach you?', ['WhatsApp is fastest. Bring a problem, and I will come back with where I would look first.'], 'contact'],
   ];
@@ -474,4 +481,28 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   btn.addEventListener('click', () => open(pane.hidden));
   document.getElementById('askx').addEventListener('click', () => open(false));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pane.hidden) open(false); });
+})();
+
+/* ---------- photos grow big when you point at them (tap on touch screens) ---------- */
+(() => {
+  const SEL = '.pmed img, .sq-pics img, .wall img, .mf img, .who img, .life img, .qv img, .gallery img, figure img';
+  const SKIP = '.plogo, .lrail, .pin, .fl-stop, .orbit, .vh, .msel, .lg, .askp';
+  const z = document.createElement('div'); z.className = 'zoomv'; z.setAttribute('aria-hidden', 'true');
+  z.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>'; document.body.appendChild(z);
+  const zi = z.querySelector('img'), zc = z.querySelector('figcaption');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let t = 0, curEl = null;
+  const ok = (el) => el && el.matches && el.matches(SEL) && !el.closest(SKIP) && el.naturalWidth > 120;
+  const cap = (el) => { const f = el.closest('figure'); const c = f && f.querySelector('figcaption'); return (c && c.textContent.trim()) || el.alt || ''; };
+  const show = (el) => { curEl = el; zi.src = el.currentSrc || el.src; zc.textContent = cap(el); z.classList.add('on'); };
+  const hide = () => { clearTimeout(t); curEl = null; z.classList.remove('on'); };
+  if (fine) {
+    document.addEventListener('mouseover', (e) => { const el = e.target; if (!ok(el) || el === curEl) return; clearTimeout(t); t = setTimeout(() => show(el), 160); });
+    document.addEventListener('mouseout', (e) => { if (e.target === curEl || ok(e.target)) hide(); });
+    addEventListener('scroll', hide, { passive: true });
+  } else {
+    z.classList.add('touch');
+    document.addEventListener('click', (e) => { if (z.classList.contains('on')) { hide(); e.preventDefault(); return; } const el = e.target; if (ok(el) && !el.closest('a,button')) { e.preventDefault(); show(el); } }, true);
+  }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 })();

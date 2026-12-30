@@ -217,8 +217,10 @@ const qvb = document.getElementById('qvBtn'); if (qvb) qvb.addEventListener('cli
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { skip.classList.remove('on'); stop(); } });
 
 /* ---------- 6. top-bar section highlight ---------- */
-const links = $$('.bar nav a');
-const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+const links = $$('.bar nav a'), hl = $('.bar .hl');
+const slide = () => { const a = links.find((x) => x.classList.contains('on')); if (!hl) return; hl.style.width = a ? a.offsetWidth + 'px' : '0'; if (a) hl.style.transform = `translateX(${a.offsetLeft}px)`; };
+addEventListener('resize', slide);
+const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); slide(); }), { rootMargin: '-45% 0px -50% 0px' });
 ['who', 'record', 'work', 'car'].forEach((id) => { const e = $('#' + id); if (e) so.observe(e); });
 
 /* ---------- 7. my story: the buggy drives the chapters as you scroll; "Play my story" narrates them ---------- */
@@ -265,7 +267,7 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     if (!FLOW()) return;
     if (rsvg.parentElement !== stage) { stage.prepend(rsvg); stage.appendChild(sLayer); }
     if (car.parentElement !== stage) stage.appendChild(car);
-    const W = stage.clientWidth, H = stage.scrollHeight, cx = W / 2, A = Math.min(70, W * 0.05);
+    const W = stage.clientWidth, H = stage.clientHeight, cx = W / 2, A = Math.min(70, W * 0.05);
     rsvg.setAttribute('viewBox', `0 0 ${W} ${H}`); rsvg.style.height = H + 'px';
     const wp = pans.map((p, k) => [cx + (k % 2 ? A : -A), p.offsetTop + p.offsetHeight * 0.42]);
     const pts = [[cx, 0], ...wp, [cx, H]];
@@ -416,7 +418,8 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 /* ---------- side missions: filter by skill, open a mission file with the short journey ---------- */
 (() => {
   const grid = $('#sm2grid'); if (!grid) return;
-  grid.innerHTML = MISSIONS.map((m, i) => `<article class="sm2" data-k="${m.k}"><button class="sm2-f" data-open="${i}" aria-haspopup="dialog"><span class="sm2-st">${m.st}</span><small>${m.sub}</small><b>${m.t}</b><span class="sm2-o">${m.o}</span><i class="sm2-x">OPEN MISSION FILE →</i></button></article>`).join('');
+  const nice = (t) => t.replace(/&#x27;/g, "'").split(' ').map((w) => /[a-z]/.test(w) || /^(VIT|AI|ODC|101)$/.test(w) || !/[A-Z]/.test(w) ? w : w === 'OF' ? 'of' : w.split('–').map((x) => x[0] + x.slice(1).toLowerCase()).join('–')).join(' ');
+  grid.innerHTML = MISSIONS.map((m, i) => `<article class="sm2" data-k="${m.k}"><button class="sm2-f" data-open="${i}" aria-haspopup="dialog"><span class="sm2-st">${m.st}</span><small>${nice(m.sub)}</small><b>${m.t}</b><span class="sm2-o">${m.o}</span><i class="sm2-x">Open the file →</i></button></article>`).join('');
   const cards = $$('.sm2', grid);
   $$('.sm2-fil button').forEach((b) => b.addEventListener('click', () => {
     $$('.sm2-fil button').forEach((x) => x.classList.toggle('on', x === b));
@@ -427,10 +430,10 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     const m = MISSIONS[i]; cur = i;
     $('#mfn').textContent = `MISSION FILE ${String(i + 1).padStart(2, '0')} / ${MISSIONS.length}`;
     body.innerHTML = `<span class="st">${m.st}</span><small>${m.sub}</small><h3 id="mft">${m.t}</h3><p class="one">${m.o}</p>
-      <div class="lab">THE PROBLEM</div><p>${m.problem}</p><p class="role">My role: ${m.role}</p>
-      <div class="lab">THE JOURNEY</div><ol class="jr">${m.journey.map((j, k) => `<li style="animation-delay:${0.08 * k + 0.1}s"><i>${k + 1}</i><b>${j[0]}</b><p>${j[1]}</p></li>`).join('')}</ol>
-      <div class="lab">THE OUTCOME</div><div class="oc"><b>${m.outcome[0]}</b><span>${m.outcome[1]}</span></div><p class="sv">${m.solved}</p>${m.next ? `<p class="nx">${m.next}</p>` : ''}
-      <div class="lab">THE PROOF</div>${m.proof ? `${(m.proof.pics || []).map((q) => `<figure class="pf"><button class="pf-z" aria-label="Enlarge: ${q[1].replace(/"/g, '')}"><img src="${q[0]}" alt="${q[1].replace(/"/g, '')}" loading="lazy"></button><figcaption>${q[1]}</figcaption></figure>`).join('')}<div class="pf-l">${(m.proof.links || []).map((l) => `<a class="lk2" href="${l[0]}" target="_blank" rel="noopener">${l[1]} ↗</a>`).join('')}</div>` : `<p class="pf-none">The deck is private to the course. <a href="#contact" data-close>Ask me and I&#x27;ll walk you through it →</a></p>`}
+      ${m.problem ? `<div class="lab">THE PROBLEM</div><p>${m.problem}</p>` : ''}<p class="role">My role: ${m.role}</p>
+      ${m.journey ? `<div class="lab">THE JOURNEY</div><ol class="jr">${m.journey.map((j, k) => `<li style="animation-delay:${0.08 * k + 0.1}s"><i>${k + 1}</i><b>${j[0]}</b><p>${j[1]}</p></li>`).join('')}</ol>
+      <div class="lab">THE OUTCOME</div><div class="oc"><b>${m.outcome[0]}</b><span>${m.outcome[1]}</span></div>` : ''}${m.solved ? `<p class="sv">${m.solved}</p>` : ''}${m.next ? `<p class="nx">${m.next}</p>` : ''}
+      <div class="lab">THE PROOF</div>${m.proof ? `${(m.proof.pics || []).map((q) => `<figure class="pf"><button class="pf-z" aria-label="Enlarge: ${q[1].replace(/"/g, '')}"><img src="${q[0]}" alt="${q[1].replace(/"/g, '')}" loading="lazy"></button><figcaption>${q[1]}</figcaption></figure>`).join('')}<div class="pf-l">${(m.proof.links || []).map((l) => `<a class="lk2" href="${l[0]}" target="_blank" rel="noopener">${l[1]} ↗</a>`).join('')}</div>` : `<p class="pf-none">${m.none || 'The deck is private to the course.'} <a href="#contact" data-close>Ask me and I&#x27;ll walk you through it →</a></p>`}
       <div class="sk">${m.skills.map((x) => `<em>${x}</em>`).join('')}</div>`;
     $$('[data-close]', body).forEach((x) => x.addEventListener('click', close));
     $$('.pf-z', body).forEach((b) => b.addEventListener('click', () => b.closest('.pf').classList.toggle('big')));
@@ -604,16 +607,18 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   const sel = document.querySelector('#work .msel'); if (!sel) return;
   const cards = [...sel.querySelectorAll('.m')];
   const wide = matchMedia('(min-width:901px)');
-  let cur = Math.max(0, cards.findIndex(c => c.getAttribute('aria-selected') === 'true')), shown = false;
+  let cur = Math.max(0, cards.findIndex(c => c.getAttribute('aria-selected') === 'true')), shown = false, turn = 0;
   const lay = () => {
     if (!wide.matches) { cards.forEach(c => { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; }); return; }
-    const W = sel.clientWidth, n = cards.length, mid = (n - 1) / 2, step = Math.min(215, W / (n + 0.4));
+    const n = cards.length, k0 = Math.min(1.06, sel.clientWidth / 1180);
+    const POS = { 0: [0, 90, 0, 1], 1: [310, -110, 24, 1], 2: [545, -330, 38, .8], 3: [0, -640, 0, .35] };
     cards.forEach((c, k) => {
-      const o = k - mid, a = Math.abs(o), on = k === cur;
-      c.style.zIndex = on ? 20 : 10 - Math.round(a);
-      if (!shown) { c.style.transform = `translateX(${o * step}px) translateY(170px) rotateX(55deg) translateZ(-220px)`; c.style.opacity = 0; return; }
-      c.style.opacity = 1;
-      c.style.transform = `translateX(${o * step}px) translateZ(${a * a * 26 + (on ? 60 : 0)}px) rotateY(${-o * 15}deg) translateY(${on ? -16 : 0}px)`;
+      let o = (k - cur - turn) % n; if (o > n / 2) o -= n; if (o <= -n / 2) o += n;
+      const a = Math.abs(o), sg = Math.sign(o), [x, z, ry, op] = POS[a];
+      c.style.zIndex = 20 - a * 4;
+      if (!shown) { c.style.transform = 'translateY(190px) rotateX(55deg) translateZ(-300px)'; c.style.opacity = 0; return; }
+      c.style.opacity = op;
+      c.style.transform = `translateX(${sg * x * k0}px) translateY(${a === 3 ? -70 : a * -8}px) translateZ(${z}px) rotateY(${-sg * ry}deg)`;
     });
   };
   window.__arc = i => { cur = i; lay(); };
@@ -621,10 +626,13 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     if (!e.isIntersecting) return; ob.disconnect();
     cards.forEach((c, k) => { c.style.transitionDelay = (k * 90) + 'ms'; });
     shown = true; lay();
-    setTimeout(() => cards.forEach(c => c.style.transitionDelay = ''), 1400);
+    setTimeout(() => { cards.forEach(c => c.style.transitionDelay = '');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let t = 0; const spin = setInterval(() => { turn = ++t; if (t >= cards.length) { turn = 0; clearInterval(spin); } lay(); }, 420); // one lap, so every card is seen
+    }, 1300);
   }, { threshold: 0.35 }).observe(sel);
   addEventListener('resize', lay); lay();
-  const els = document.querySelectorAll('#work .eyebrow, #work h2, #work .lead, .mp-wrap, .side2-h, #car .eyebrow, #car h2, #contact .eyebrow, #contact h2, #contact .lead, #contact .btns, .vis');
+  const els = document.querySelectorAll('.whov .pwrap, .htabs, #desk, #work .eyebrow, #work h2, #work .lead, .mp-wrap, .side2-h, #car .eyebrow, #car h2, #contact .eyebrow, #contact h2, #contact .lead, #contact .btns, .vis');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   els.forEach((el, i) => { el.classList.add('pop'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
@@ -638,3 +646,30 @@ document.querySelectorAll('.seework').forEach((b) => b.addEventListener('click',
   const i = MISSIONS.findIndex((m) => m.id === b.dataset.goto), c = document.querySelector(`#sm2grid [data-open="${i}"]`);
   if (c) c.click();
 }));
+
+// v17: the ring turns with arrows, keys and a drag; cards lean towards the pointer
+(() => {
+  const sel = document.querySelector('#work .msel'); if (!sel) return;
+  const cards = [...sel.querySelectorAll('.m')], at = () => cards.findIndex((c) => c.getAttribute('aria-selected') === 'true');
+  const step = (d) => cards[(at() + d + cards.length) % cards.length].click();
+  const r = document.createElement('div'); r.className = 'ring'; r.innerHTML = '<button type="button" aria-label="Previous mission">←</button><button type="button" aria-label="Next mission">→</button>';
+  sel.after(r); r.children[0].onclick = () => step(-1); r.children[1].onclick = () => step(1);
+  let x0 = null; sel.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  sel.addEventListener('dragstart', (e) => e.preventDefault());
+  addEventListener('pointerup', (e) => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (innerWidth > 900 && Math.abs(d) > 60) { step(d < 0 ? 1 : -1); addEventListener('click', (c) => { c.stopPropagation(); c.preventDefault(); }, { capture: true, once: true }); } });
+  if (!still) sel.addEventListener('pointermove', (e) => { const b = sel.getBoundingClientRect(); sel.style.perspectiveOrigin = `${50 + (e.clientX - b.left - b.width / 2) / b.width * 40}% ${50 + (e.clientY - b.top - b.height / 2) / b.height * 40}%`; });
+})();
+
+// v17: three problems, each fixed live; moves on by itself until the visitor picks one
+(() => {
+  const desk = document.getElementById('desk'); if (!desk) return;
+  const box = document.querySelector('.htabs'), tabs = [...box.querySelectorAll('button')], sc = [...desk.querySelectorAll('.hscene')];
+  let i = 0, auto = !still, seen = false, tm = 0;
+  const go = (k) => { i = k; clearTimeout(tm); tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === k); t.tabIndex = n === k ? 0 : -1; }); sc.forEach((s) => s.classList.remove('on')); void desk.offsetWidth; sc[k].classList.add('on'); if (auto && seen) tm = setTimeout(() => go((i + 1) % sc.length), 7500); };
+  const stop = () => { auto = false; clearTimeout(tm); box.classList.remove('auto'); };
+  tabs.forEach((t, k) => { t.addEventListener('click', () => { stop(); go(k); }); t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { stop(); go((k + d + 3) % 3); tabs[i].focus(); } }); });
+  desk.addEventListener('pointerenter', stop);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; if (auto) box.classList.add('auto'); go(i); } else if (!e.isIntersecting && seen) { seen = false; clearTimeout(tm); } }, { threshold: 0.35 }).observe(desk);
+  const ph = document.querySelector('#who .photo'), who = document.getElementById('who');
+  if (ph && !still && matchMedia('(pointer:fine)').matches) who.addEventListener('pointermove', (e) => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; ph.style.transform = `perspective(700px) rotate(-2.5deg) rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`; });
+})();

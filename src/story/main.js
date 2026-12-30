@@ -176,7 +176,7 @@ const BRIEF = [
   { k: 'story-6', step: 'NOW', t: "Now at Masters' Union: shipping AI products, and leading the AI Wing.", go: '#work', tab: 1 },
   { k: 'tour-5b', step: 'SELLING', t: 'I also sold for our D2C brand, Decco Store.', go: '#work', tab: 3 },
   { k: 'me/v07', step: 'RABBIT INVEST', t: 'Then I owned the outcome: AUM accuracy 50% to 95%, turnaround 5 days to half a day, ₹2,000 crore AUM.' },
-  { k: 'me/v08', step: 'DECCO STORE', t: "Seven of us set up a Decco Store stall in Gurugram. Over ₹2 lakh in 2 months." },
+  { k: 'me/v08', step: 'DECCO STORE', t: "Seven of us set up a Decco Store stall in Gurugram. ₹4 lakh in revenue." },
   { k: 'tour-6a', step: 'YOUR MOVE', t: 'And my CV, email and WhatsApp are here.', go: '#contact' },
 ];
 const bar = $('#brief'), cap = $('#bcap'), stepEl = $('#bstep');

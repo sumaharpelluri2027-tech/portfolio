@@ -4,13 +4,13 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { createBuggy, type PartId } from "../scene/buggy";
 
 export const PARTS: Record<PartId, { name: string; skill: string; big: string; label: string; text: string; go: { tab?: number; id: string } }> = {
-  brakes: { name: "Brakes", skill: "Data trust", big: "50% → 95%", label: "data accuracy at Rabbit Invest", text: "I designed the braking system on our BAJA car. At Rabbit Invest I built the same thing for data: checks across CAMS, KFin and AMFI that stop bad rows before they move.", go: { tab: 0, id: "work" } },
-  engine: { name: "Engine", skill: "Operations", big: "~80%", label: "of recurring manual ops automated", text: "Built the operations function from zero: SOPs, KPI tracking, then Python and Apps Script for the repeat work.", go: { tab: 0, id: "work" } },
-  accelerator: { name: "Accelerator", skill: "Growth", big: "10% → 50%", label: "sales conversion", text: "Dashboards on sales KPIs and an automated marketing lead flow showed where leads dropped off, and fixed it.", go: { tab: 0, id: "work" } },
-  steering: { name: "Steering", skill: "Strategy", big: "₹2,000 Cr", label: "AUM after the B2B2C pivot", text: "A competitor teardown and a cost-vs-revenue case for selling the platform to mutual fund distributors. Live May 2025: 55 distributors, 5,000 investors.", go: { tab: 0, id: "work" } },
-  fuel: { name: "Fuel tank", skill: "Finance", big: "~₹2.5 Cr", label: "AUM in the B2C app's first year", text: "Researched the B2C MVP with the founder and built the fund recommendation engine in 2–3 days.", go: { tab: 0, id: "work" } },
-  nav: { name: "Navigation", skill: "AI products", big: "9 steps", label: "objective to board memo, live", text: "BoardIQ: an AI that checks the data first and shows every step of its reasoning.", go: { tab: 3, id: "work" } },
-  cluster: { name: "Gauges", skill: "Reporting", big: "~5%", label: "yearly drop I traced at Myntra", text: "Where the data habit started: add-to-cart to purchase was falling about 5% a year. I cut the funnel by category and SKU, and the deck reached the CEO.", go: { id: "record" } },
+  brakes: { name: "Brakes", skill: "Data trust", big: "SQL + Python", label: "to check data at the source", text: "Daily checks that stop bad rows before they reach a report.", go: { tab: 0, id: "work" } },
+  engine: { name: "Engine", skill: "Operations", big: "SOPs + KPIs", label: "so work doesn't depend on memory", text: "Every repeat task gets an owner, clear steps and a number. Then I automate it.", go: { tab: 0, id: "work" } },
+  accelerator: { name: "Accelerator", skill: "Growth", big: "Zoho CRM + Looker", label: "to see where leads drop off", text: "Funnel dashboards first, then automating the follow-up.", go: { tab: 0, id: "work" } },
+  steering: { name: "Steering", skill: "Strategy", big: "Teardowns", label: "before anyone commits money", text: "How competitors sell, and what our version would cost against what it could earn.", go: { tab: 0, id: "work" } },
+  fuel: { name: "Fuel tank", skill: "Finance", big: "Mutual funds", label: "from KYC to registrars", text: "I know how fund data moves between investors, distributors and registrars.", go: { tab: 1, id: "work" } },
+  nav: { name: "Navigation", skill: "AI products", big: "AI coding agents", label: "to ship small tools fast", text: "Next.js, Supabase, Swift and Gemini, picked by what the job needs.", go: { tab: 3, id: "work" } },
+  cluster: { name: "Gauges", skill: "Reporting", big: "Apps Script + Sheets", label: "for numbers people open", text: "Simple reports a founder can read without asking me what they mean.", go: { tab: 5, id: "work" } },
 };
 
 export function startQBranch(canvas: HTMLCanvasElement, onPick: (p: PartId) => void) {

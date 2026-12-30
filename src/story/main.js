@@ -161,7 +161,7 @@ function showPart(id) {
 const qo = new IntersectionObserver(async ([e]) => {
   if (!e.isIntersecting) return; qo.disconnect();
   const mod = await import('./qbranch.ts'); PARTS = mod.PARTS;
-  try { qb = mod.startQBranch($('#buggy'), showPart); } catch { $('#buggy').style.display = 'none'; }
+  showPart('brakes'); try { qb = mod.startQBranch($('#buggy'), showPart); } catch { $('#buggy').style.display = 'none'; }
 }, { rootMargin: '400px' });
 qo.observe($('#car'));
 $$('.chips button').forEach((b) => b.addEventListener('click', async () => { if (!PARTS) PARTS = (await import('./qbranch.ts')).PARTS; showPart(b.dataset.p); }));
@@ -251,7 +251,7 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
       md.dataset.file = 'FILE ' + String(k).padStart(2, '0'); if (md.firstElementChild && md.firstElementChild.tagName === 'IMG') md.classList.add('photo');
       const bar = document.createElement('div'); bar.className = 'cardbar';
       if (p.dataset.audio) { const b = document.createElement('button'); b.type = 'button'; b.className = 'hear'; b.innerHTML = HEAR; b.addEventListener('click', () => hear(k, b)); bar.appendChild(b); }
-      const r = document.createElement('button'); r.type = 'button'; r.className = 'rdc'; r.textContent = 'Read it'; r.addEventListener('click', toggle); bar.appendChild(r); md.appendChild(bar);
+      if (t && t.querySelector('.beats')) { const r = document.createElement('button'); r.type = 'button'; r.className = 'rdc'; r.textContent = 'Read it'; r.addEventListener('click', toggle); bar.appendChild(r); } md.appendChild(bar);
     }
     if (t && t.querySelector('.beats')) { const r = document.createElement('button'); r.type = 'button'; r.className = 'rd'; r.textContent = 'Read the file ↓'; r.addEventListener('click', toggle); t.appendChild(r); }
   });
@@ -375,7 +375,7 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     a.play().catch(() => { if (!done) speak(text).then(fin); });
   });
   const bar = $('#brief'), bcap = $('#bcap'), bstep = $('#bstep');
-  const stopStory = () => { bedOff(); bar.classList.remove('story'); $$('.hear').forEach((x) => { x.classList.remove('on'); x.innerHTML = HEAR; }); hearing = null; token++; if (synth) synth.cancel(); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>in my voice · 5 min</span>'; };
+  const stopStory = () => { bedOff(); bar.classList.remove('story'); $$('.hear').forEach((x) => { x.classList.remove('on'); x.innerHTML = HEAR; }); hearing = null; token++; if (synth) synth.cancel(); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } bar.classList.remove('on'); document.body.classList.remove('speaking'); $('#playStory').innerHTML = '▶ Play my story <span>in my voice · 4 min</span>'; };
   let idx = 0, skipTo = null;
   const skip = (d) => { if (!document.body.classList.contains('speaking')) return; skipTo = Math.max(0, Math.min(pans.length - 1, idx + d)); if (cur_audio) { cur_audio.pause(); cur_audio.onended && cur_audio.onended(); } else if (synth) synth.cancel(); };
   const playStory = async () => {
@@ -388,6 +388,7 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
       bstep.textContent = 'FILE ' + String(i).padStart(2, '0') + ' · ' + ((pans[i].querySelector('.ptx small').textContent || '').split('·').slice(-1)[0].trim() || 'MY STORY');
       bcap.textContent = pans[i].dataset.say; bar.classList.add('on');
       await say(pans[i].dataset.say, pans[i].dataset.audio);
+      for (const [src, txt] of JSON.parse(pans[i].dataset.seq || '[]')) { if (me !== token || skipTo !== null) break; bcap.textContent = txt; await say(txt, src); }
       if (skipTo !== null) { idx = skipTo; skipTo = null; continue; }
       const sq = pans[i].querySelector('.sq');
       if (sq && me === token) { scrollToPanel(i, 0.8); setSide(true); bstep.textContent = 'FILE ' + String(i).padStart(2, '0') + ' · SIDE QUEST'; bcap.textContent = sq.dataset.say; await say(sq.dataset.say, sq.dataset.audio); }
@@ -629,26 +630,11 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   els.forEach((el, i) => { el.classList.add('pop'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
 })();
 
-// v15: scroll film — real photos as prints, one stage at a time
-(() => {
-  const f = document.getElementById('film'); if (!f) return;
-  const sc = [...f.querySelectorAll('.fs')], n = sc.length, no = document.getElementById('fno'), pr = document.getElementById('fpr');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const upd = () => {
-    const r = f.getBoundingClientRect(), span = Math.max(1, f.offsetHeight - innerHeight);
-    document.body.classList.toggle('infilm', r.top < innerHeight * .4 && r.bottom > innerHeight * .6);
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = Math.min(1, Math.max(0, -r.top / span)), x = p * (n - 1), cur = Math.round(x);
-    pr.style.width = p * 100 + '%'; no.textContent = '0' + (cur + 1) + ' / 0' + n;
-    sc.forEach((s, i) => {
-      const d = x - i, o = still ? +(cur === i) : Math.min(1, Math.max(0, 2.6 - Math.abs(d) * 4.2));
-      s.style.opacity = o; s.style.visibility = o > 0 ? 'visible' : 'hidden'; s.style.zIndex = cur === i ? 1 : 0;
-      const m = still ? 0 : d;
-      s.querySelector('.fbg').style.transform = `scale(${1 + Math.abs(m) * .08})`;
-      s.querySelector('.fa').style.transform = `translate(0,calc(-50% + ${-m * 170}px)) rotate(calc(var(--r) + ${m * -5}deg)) scale(${1 - Math.abs(m) * .1})`;
-      const b = s.querySelector('.fb'); if (b) b.style.transform = `translate(0,calc(-50% + ${-m * 340}px)) rotate(calc(var(--r) + ${m * 9}deg))`;
-      s.querySelector('.fcap').style.transform = `translateY(${-m * 60}px)`;
-    });
-  };
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-})();
+
+// v16: each chapter hands over to its proof instead of repeating it
+document.querySelectorAll('.seework').forEach((b) => b.addEventListener('click', () => {
+  const go = (el) => el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+  if (b.dataset.tab) { openTab(+b.dataset.tab); go(document.getElementById('work')); return; }
+  const i = MISSIONS.findIndex((m) => m.id === b.dataset.goto), c = document.querySelector(`#sm2grid [data-open="${i}"]`);
+  if (c) c.click();
+}));

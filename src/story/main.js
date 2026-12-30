@@ -486,7 +486,7 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 
 /* ---------- photos grow big when you point at them (tap on touch screens) ---------- */
 (() => {
-  const SEL = '.pmed img, .sq-pics img, .wall img, .mf img, .who img, .life img, .qv img, .gallery img, figure img';
+  const SEL = '.fp img, .pmed img, .sq-pics img, .wall img, .mf img, .who img, .life img, .qv img, .gallery img, figure img';
   const SKIP = '.plogo, .lrail, .pin, .fl-stop, .orbit, .vh, .msel, .lg, .askp';
   const z = document.createElement('div'); z.className = 'zoomv'; z.setAttribute('aria-hidden', 'true');
   z.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>'; document.body.appendChild(z);
@@ -629,39 +629,25 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   els.forEach((el, i) => { el.classList.add('pop'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
 })();
 
-// v13: scroll film — scenes cross-fade with a slow push-in as you scroll
+// v15: scroll film — real photos as prints, one stage at a time
 (() => {
   const f = document.getElementById('film'); if (!f) return;
-  const ims = [...f.querySelectorAll('.fl')], caps = [...f.querySelectorAll('.fcap')], n = ims.length;
-  const no = document.getElementById('fno'), pr = document.getElementById('fpr');
+  const sc = [...f.querySelectorAll('.fs')], n = sc.length, no = document.getElementById('fno'), pr = document.getElementById('fpr');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cv = document.getElementById('fcv'), cx = cv.getContext('2d'), N = 50, frames = []; let loaded = 0, lastF = -1;
-  const draw = i => { const im = frames[i]; if (!im || !im.complete || !im.naturalWidth) return;
-    const W = cv.width = cv.clientWidth * Math.min(2, devicePixelRatio), H = cv.height = cv.clientHeight * Math.min(2, devicePixelRatio);
-    const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
-    cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); lastF = i; };
-  new IntersectionObserver(([e], ob) => { if (!e.isIntersecting) return; ob.disconnect();
-    for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `/assets/film/f/${String(i + 1).padStart(3, '0')}.webp`; im.onload = () => { loaded++; if (i === 0 || loaded === N) { lastF = -1; upd(); } }; frames[i] = im; }
-  }, { rootMargin: '600px' }).observe(f);
   const upd = () => {
-    const r = f.getBoundingClientRect(), span = f.offsetHeight - innerHeight;
+    const r = f.getBoundingClientRect(), span = Math.max(1, f.offsetHeight - innerHeight);
     document.body.classList.toggle('infilm', r.top < innerHeight * .4 && r.bottom > innerHeight * .6);
     if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = Math.min(1, Math.max(0, -r.top / span)), sc = p * (n - 1);
-    pr.style.width = (p * 100) + '%';
-    no.textContent = String(Math.min(n, Math.round(sc) + 1)).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
-    const seq = loaded > 0 && !still;
-    if (seq) { const fi = Math.round(Math.min(1, sc) * (N - 1)); let j = fi; while (j > 0 && !(frames[j] && frames[j].complete)) j--; if (j !== lastF) draw(j); }
-    cv.style.opacity = seq ? Math.max(0, Math.min(1, 1 - (sc - 1) * 3)) : 0;
-    ims.forEach((im, i) => {
-      const d = sc - i, o = Math.max(0, 1 - Math.abs(d) * 1.25);
-      im.style.opacity = still ? (Math.round(sc) === i ? 1 : 0) : o;
-      const z = 1.16 - Math.min(1, Math.max(0, (d + 1) / 2)) * 0.16;
-      im.style.transform = `scale(${z}) translate(${-d * 1.2}%, ${d * 0.6}%)`;
-    });
-    caps.forEach((c, i) => {
-      const d = sc - i, o = Math.max(0, 1 - Math.abs(d) * 2.2);
-      c.style.opacity = o; c.style.transform = `translateY(${d * -40}px)`;
+    const p = Math.min(1, Math.max(0, -r.top / span)), x = p * (n - 1), cur = Math.round(x);
+    pr.style.width = p * 100 + '%'; no.textContent = '0' + (cur + 1) + ' / 0' + n;
+    sc.forEach((s, i) => {
+      const d = x - i, o = still ? +(cur === i) : Math.min(1, Math.max(0, 2.6 - Math.abs(d) * 4.2));
+      s.style.opacity = o; s.style.visibility = o > 0 ? 'visible' : 'hidden'; s.style.zIndex = cur === i ? 1 : 0;
+      const m = still ? 0 : d;
+      s.querySelector('.fbg').style.transform = `scale(${1 + Math.abs(m) * .08})`;
+      s.querySelector('.fa').style.transform = `translate(0,calc(-50% + ${-m * 170}px)) rotate(calc(var(--r) + ${m * -5}deg)) scale(${1 - Math.abs(m) * .1})`;
+      const b = s.querySelector('.fb'); if (b) b.style.transform = `translate(0,calc(-50% + ${-m * 340}px)) rotate(calc(var(--r) + ${m * 9}deg))`;
+      s.querySelector('.fcap').style.transform = `translateY(${-m * 60}px)`;
     });
   };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();

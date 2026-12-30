@@ -861,8 +861,6 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 .fbar{position:absolute;right:6vw;top:80px;width:min(260px,40vw);z-index:2;display:flex;align-items:center;gap:14px;font:600 12px 'IBM Plex Mono';color:#cfcabd;letter-spacing:.08em}
 .fbar i{flex:1;height:2px;background:rgba(255,255,255,.18);position:relative}
 .fbar i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--amber)}
-.fnote{position:absolute;right:6vw;bottom:13vh;z-index:2;font:500 11px 'IBM Plex Mono';color:rgba(239,236,227,.6)}
-@media (max-width:900px){.fnote{left:6vw;right:auto;bottom:9.5vh}}
 .ftop{position:absolute;top:84px;left:6vw;z-index:2;font:600 12px 'IBM Plex Mono';letter-spacing:.14em;color:#cfcabd}
 @media (prefers-reduced-motion:reduce){.film{height:auto}.film-st{position:relative;height:70vh}}
 
@@ -870,7 +868,29 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 .hpic img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 90%,transparent)}
 body.infilm .askb{opacity:0;pointer-events:none}
 body.infilm .dock{transform:translate(-50%,140%)}
-@media (max-width:900px){.film .ftop{top:78px}.film .fbar{left:6vw;right:6vw;width:auto;top:102px}.film .fnote{bottom:6vh}}
+@media (max-width:900px){.film .ftop{top:78px}.film .fbar{left:6vw;right:6vw;width:auto;top:102px}}
+
+/* v15: real-photo film */
+.fs{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.film-st .fbg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:brightness(.42) saturate(.85)}
+.film-st::after{z-index:0;background:linear-gradient(90deg,rgba(7,9,10,.72),rgba(7,9,10,.15) 60%,rgba(7,9,10,.35))}
+.fs .fcap{opacity:1;transform:none;bottom:auto;top:50%;translate:0 -50%;max-width:34vw}
+.fs .fcap p{font-size:clamp(30px,3.9vw,58px)}
+.fp{position:absolute;margin:0;background:#f1ede3;padding:10px 10px 0;border-radius:3px;box-shadow:0 30px 70px rgba(0,0,0,.6);will-change:transform}
+.fp img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fp figcaption{font:500 12px 'IBM Plex Mono';color:#4a463c;padding:8px 2px 10px}
+.fa{width:min(46vw,86vh);right:7vw;top:50%;--r:1.4deg}
+.duo .fa{width:min(42vw,80vh);right:6vw;top:46%}.duo .fa figcaption{text-align:right}
+.tall .fa{right:12vw!important}
+.tall .fa{width:min(29vw,54vh);right:7vw;top:50%}
+.fb{width:min(20vw,38vh);right:41vw;top:76%;--r:-4deg}
+.tall .fb{right:32vw;top:72%;width:min(23vw,42vh)}
+@media (max-width:900px){
+.film-st::after{background:linear-gradient(180deg,rgba(7,9,10,.35),transparent 40%,rgba(7,9,10,.8))}
+.fs .fcap{top:auto;bottom:9vh;translate:none;max-width:88vw}
+.fa,.duo .fa{width:82vw;right:9vw;top:40%}.tall .fa{width:66vw;right:17vw!important;top:41%}
+.fb{width:42vw;right:52vw;top:62%}.tall .fb{width:46vw;right:49vw;top:57%}}
+@media (prefers-reduced-motion:reduce){.fs{transition:none}}
 </style>
 </head>
 <body>
@@ -936,7 +956,7 @@ body.infilm .dock{transform:translate(-50%,140%)}
 </section>
 
 <section class="film" id="film" aria-label="My path in five scenes">
- <div class="film-st"><canvas id="fcv" aria-hidden="true"></canvas><img class="fl" src="/assets/film/s1.webp" alt="" loading="lazy" decoding="async"><img class="fl" src="/assets/film/s2.webp" alt="" loading="lazy" decoding="async"><img class="fl" src="/assets/film/s3.webp" alt="" loading="lazy" decoding="async"><img class="fl" src="/assets/film/s4.webp" alt="" loading="lazy" decoding="async"><img class="fl" src="/assets/film/s5.webp" alt="" loading="lazy" decoding="async"><div class="ftop">THE PATH · SCROLL TO PLAY</div><div class="fnote">AI-made scenes. The real photos are on the road below.</div><div class="fcap"><small>01 · THE COAST</small><p>Grew up on the Andhra coast, <em>taking things apart.</em></p></div><div class="fcap"><small>02 · VIT · TEAM KSHATRIYA</small><p>Built a buggy. Found I liked <em>the numbers</em> more.</p></div><div class="fcap"><small>03 · MYNTRA · WIPRO</small><p>Followed one funnel <em>all the way to the CEO.</em></p></div><div class="fcap"><small>04 · RABBIT INVEST</small><p>Second hire. Built ops from zero. <em>₹2,000 Cr.</em></p></div><div class="fcap"><small>05 · MASTERS&#x27; UNION</small><p>More lenses. <em>Next: your company.</em></p></div><div class="fbar"><span id="fno">01 / 05</span><i><b id="fpr"></b></i></div></div>
+ <div class="film-st"><div class="fs tall"><img class="fbg" src="/assets/film/home-bg.webp" alt="" loading="lazy"><figure class="fp fa"><img src="/assets/film/home.webp" alt="Srikakulam Road station" width="860" height="1054" loading="lazy" decoding="async"><figcaption>Srikakulam Road station</figcaption></figure><div class="fcap"><small>01 · AMADALAVALASA, SRIKAKULAM</small><p>Grew up here, <em>taking things apart.</em></p></div></div><div class="fs duo"><img class="fbg" src="/assets/film/vit-bg.webp" alt="" loading="lazy"><figure class="fp fa"><img src="/assets/film/vit.webp" alt="Convocation, 2022" width="1260" height="777" loading="lazy" decoding="async"><figcaption>Convocation, 2022</figcaption></figure><figure class="fp fb"><img src="/assets/film/workshop.webp" alt="The team, in the workshop" width="682" height="509" loading="lazy" decoding="async"><figcaption>The team, in the workshop</figcaption></figure><div class="fcap"><small>02 · VIT · TEAM KSHATRIYA</small><p>Built a buggy. Found I liked <em>the numbers</em> more.</p></div></div><div class="fs"><img class="fbg" src="/assets/film/myntra-bg.webp" alt="" loading="lazy"><figure class="fp fa"><img src="/assets/film/myntra.webp" alt="My Myntra kit" width="873" height="867" loading="lazy" decoding="async"><figcaption>My Myntra kit</figcaption></figure><div class="fcap"><small>03 · MYNTRA · WIPRO</small><p>Followed one funnel <em>all the way to the CEO.</em></p></div></div><div class="fs"><img class="fbg" src="/assets/film/rabbit-bg.webp" alt="" loading="lazy"><figure class="fp fa"><img src="/assets/film/rabbit.webp" alt="The office" width="1500" height="1125" loading="lazy" decoding="async"><figcaption>The office</figcaption></figure><div class="fcap"><small>04 · RABBIT INVEST</small><p>Second hire. Built ops from zero. <em>₹2,000 Cr.</em></p></div></div><div class="fs duo"><img class="fbg" src="/assets/film/mu-bg.webp" alt="" loading="lazy"><figure class="fp fa"><img src="/assets/film/mu.webp" alt="AI &amp; Analytics Wing" width="1500" height="1125" loading="lazy" decoding="async"><figcaption>AI &amp; Analytics Wing</figcaption></figure><figure class="fp fb"><img src="/assets/film/stall.webp" alt="Decco stall" width="1500" height="844" loading="lazy" decoding="async"><figcaption>Decco stall</figcaption></figure><div class="fcap"><small>05 · MASTERS&#x27; UNION</small><p>More lenses. <em>Next: your company.</em></p></div></div><div class="ftop">THE PATH · SCROLL TO PLAY</div><div class="fbar"><span id="fno">01 / 05</span><i><b id="fpr"></b></i></div></div>
 </section>
 <section class="route rflow" id="record" aria-labelledby="rth" style="--n:10">
  <div class="rt-pin">

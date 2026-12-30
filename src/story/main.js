@@ -1,4 +1,5 @@
 import { MISSIONS } from './missions.js';
+import { startHost } from './host.js';
 import { playDriveScore } from './score.js';
 // The Sumahar File: identity-scan portrait, declassify-on-scroll, case tabs, voice briefing.
 import * as THREE from 'three';
@@ -305,10 +306,10 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   };
   if (window.ResizeObserver) { let raf = 0; new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(build); }).observe(stage); }
   addEventListener('load', build);
-  let cur = -1, side = false; const seen = new Set();
+  let cur = -1, side = false, host = null; const seen = new Set();
   const hlv = $('#hlv'), hxp = $('#hxp'), hsk = $('#hsk'), toast = $('#toast'), lms = $$('.lm'), dust = $('#dust');
   let tT = 0, goT = 0;
-  const pop = (txt) => { if (!toast) return; toast.querySelector('b').textContent = txt; toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => toast.classList.remove('on'), 2600); };
+  const pop = (txt) => { if (!toast || (host && host.badge(txt))) return; toast.querySelector('b').textContent = txt; toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => toast.classList.remove('on'), 2600); };
   const countUp = (b) => { // count the first number in a stat up from zero
     const t = b.dataset.t || (b.dataset.t = b.textContent); const m = t.match(/[\d,.]+/); if (!m || still) return;
     const n = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length, comma = m[0].includes(','), t0 = performance.now();
@@ -332,6 +333,7 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     if (hlv) { hlv.textContent = String(i).padStart(2, '0'); hxp.style.width = ((i + 1) / pans.length * 100) + '%';
       hsk.innerHTML = pans.slice(0, i + 1).map((p, k) => p.dataset.skill ? `<em class="${k === i && !seen.has(i) ? 'new' : ''}">${p.dataset.skill}</em>` : '').join(''); }
     const pb = pans[i].querySelector('.pbig b'); if (pb && !seen.has(i)) countUp(pb);
+    if (host) host.chapter(i);
     if (!seen.has(i) && pans[i].dataset.ach && prev >= 0) { pop(pans[i].dataset.ach);
       const lf = $('#lflash'); if (lf && !still) { lf.querySelector('b').textContent = 'LEVEL ' + String(i).padStart(2, '0') + ' · ' + (stops[st] ? stops[st].querySelector('em').textContent : ''); lf.classList.remove('on'); void lf.offsetWidth; lf.classList.add('on'); } }
     seen.add(i);
@@ -370,9 +372,9 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
   const say = (text, src) => new Promise((res) => {
     if (!src) { speak(text).then(res); return; }
     const parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text]; const tot = parts.reduce((a, b) => a + b.length, 0);
-    const a = new Audio(src); cur_audio = a; let done = false; bedOn(); bedTo(0.11, 400);
-    const fin = () => { if (!done) { done = true; cur_audio = null; bedTo(0.3, 500); res(); } };
-    a.ontimeupdate = () => { const bt = document.getElementById('btime'); if (bt) bt.textContent = new Date(a.currentTime * 1000).toISOString().slice(14, 19); if (!a.duration) return; const at = (a.currentTime / a.duration) * tot; let c = 0; for (const s of parts) { c += s.length; if (c >= at) { bcap.textContent = s.trim(); break; } } };
+    const a = new Audio(src); cur_audio = a; let done = false; if (host) host.speak(a, src); bedOn(); bedTo(0.11, 400);
+    const fin = () => { if (!done) { done = true; cur_audio = null; if (host) host.quiet(); bedTo(0.3, 500); res(); } };
+    a.ontimeupdate = () => { const bt = document.getElementById('btime'); if (bt) bt.textContent = new Date(a.currentTime * 1000).toISOString().slice(14, 19); if (!a.duration) return; const at = (a.currentTime / a.duration) * tot; let c = 0; for (const s of parts) { c += s.length; if (c >= at) { bcap.textContent = s.trim(); if (host) host.caption(s.trim()); break; } } };
     a.onended = fin; a.onerror = () => { if (!done) speak(text).then(fin); };
     a.play().catch(() => { if (!done) speak(text).then(fin); });
   });
@@ -409,6 +411,8 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     if (sq && sq.dataset.audio && me === token) { bstep.textContent = 'SIDE QUEST'; bcap.textContent = sq.dataset.say; await say(sq.dataset.say, sq.dataset.audio); }
     if (me === token) stopStory();
   };
+  host = startHost({ sec, pans, still, stop: () => stopStory(), hearChapter: (k) => { const b = pans[k].querySelector('.hear'); if (b) hear(k, b); } });
+  host.chapter(Math.max(0, cur));
   $('#playStory').addEventListener('click', playStory);
   $('#briefBtn').addEventListener('click', () => { sec.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); setTimeout(playStory, 600); });
   $('#bstop').addEventListener('click', stopStory);
@@ -673,3 +677,12 @@ document.querySelectorAll('.seework').forEach((b) => b.addEventListener('click',
   const ph = document.querySelector('#who .photo'), who = document.getElementById('who');
   if (ph && !still && matchMedia('(pointer:fine)').matches) who.addEventListener('pointermove', (e) => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; ph.style.transform = `perspective(700px) rotate(-2.5deg) rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`; });
 })();
+
+// v19: project panels show the picture whole, in a frame that leans towards the pointer
+document.querySelectorAll('.mp .cover').forEach((c) => {
+  const u = (c.style.getPropertyValue('--img').match(/url\(["']?(.*?)["']?\)/) || [])[1]; if (!u) return;
+  const shot = !/rabbit|decco/.test(u), f = document.createElement('figure'), t = (c.querySelector('h3') || {}).textContent || '';
+  f.className = 'shot' + (shot ? ' win' : ''); f.innerHTML = (shot ? '<span><i></i><i></i><i></i></span>' : '') + '<img alt="" loading="lazy" decoding="async">'; f.querySelector('img').src = u; f.querySelector('img').alt = t.split(':')[0];
+  c.querySelector('.ct2').append(c.querySelector('.hero-n')); c.append(f); c.classList.add('split');
+  if (!still && matchMedia('(pointer:fine)').matches) { c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); f.style.transform = `perspective(900px) rotateY(${((e.clientX - r.left) / r.width - .5) * 10}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 8}deg)`; }); c.addEventListener('pointerleave', () => { f.style.transform = ''; }); }
+});

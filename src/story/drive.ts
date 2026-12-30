@@ -217,7 +217,7 @@ export function startDrive(canvas: HTMLCanvasElement, chapters: Chapter[], hooks
   }
   // 4 BUILDER: blueprint wireframes rise up beside the road, one per thing I'm building now
   function fxBuild(z0: number) {
-    const things = [["DECCO", "≈₹2 lakh"], ["AI WING", "VP"], ["NUTRISATHI", "live"]];
+    const things = [["DECCO", "₹4 lakh"], ["AI WING", "VP"], ["NUTRISATHI", "live"]];
     const parts = things.map((tt, i) => { const side = i % 2 ? 1 : -1, h = 3 + i * 1.4;
       const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.4, h, 2.4)), new THREE.LineBasicMaterial({ color: i === 2 ? 0xe8b65a : 0x7fc8ff, transparent: true }));
       box.position.set(side * 6.5, h / 2, z0 - 8 - i * 6); box.scale.y = 0.001; scene.add(box);

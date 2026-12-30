@@ -770,6 +770,107 @@ body.speaking .askb{bottom:110px}
 .zoomv figcaption:empty{display:none}
 @media (hover:hover) and (pointer:fine){.pmed img,.sq-pics img,.wall img,.mf img,figure img{cursor:zoom-in}}
 @media (max-width:900px){.zoomv figure{max-width:94vw}}
+
+/* v10: question hooks, 30s brief, dock */
+.mp .mq{font:italic 500 clamp(16px,1.5vw,19px)/1.35 Georgia,'Times New Roman',serif;color:#f3d9a4;margin-top:10px;max-width:30em;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.b30{position:fixed;inset:0;z-index:75;background:rgba(6,9,10,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.b30.on{display:flex}
+.b30 .card{position:relative;width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#efece3;color:#151515;border-radius:18px;padding:26px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.b30 .top{display:flex;gap:16px;align-items:center}
+.b30 .top img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;background:#d9d3c3}
+.b30 .k{font:600 11px 'IBM Plex Mono';letter-spacing:.1em;color:#8a6a1f}
+.b30 h3{font-size:24px;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.b30 .one{font-size:16.5px;line-height:1.5;margin:16px 0 14px}
+.b30 ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;padding:0}
+.b30 li{background:#fff;border:1px solid #ddd6c6;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.35}
+.b30 li b{display:block;font-size:19px;letter-spacing:-.02em}
+.b30 .want{font-size:14.5px;border-left:3px solid #c9952e;padding-left:12px;margin-bottom:16px}
+.b30 .acts{display:flex;gap:8px;flex-wrap:wrap}
+.b30 .acts a,.b30 .acts button{font:600 13px 'IBM Plex Mono';padding:10px 14px;border-radius:999px;border:1px solid #151515;color:#151515;text-decoration:none;background:none;cursor:pointer}
+.b30 .acts .p{background:#151515;color:#efece3}
+.b30 .x{position:absolute;top:14px;right:14px;font:600 12px 'IBM Plex Mono';border:1px solid #bbb;border-radius:999px;padding:6px 10px;background:none;cursor:pointer}
+.dock{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:54;display:flex;gap:2px;background:rgba(15,20,22,.9);backdrop-filter:blur(8px);border:1px solid #33423f;border-radius:999px;padding:4px;transition:transform .3s;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.dock.on{transform:translate(-50%,0)}
+body.playing .dock{transform:translate(-50%,140%)}
+.dock a{font:600 12px 'IBM Plex Mono';letter-spacing:.03em;color:#cfcabd;text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.dock a.cur{background:#f3c64a;color:#111}
+body:not(.past) .askb{opacity:0;pointer-events:none}.askb{transition:opacity .3s}
+@media (max-width:600px){.b30 ul{grid-template-columns:1fr}.dock a{padding:8px 10px;font-size:11px}.askb{bottom:74px}}
+@media (prefers-reduced-motion:reduce){.dock{transition:none}}
+
+/* v11: tool cursors, visitor cursor, open-to pill */
+.curs{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.tcur{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:2px;will-change:transform;transition:opacity .4s}
+.tcur svg{width:16px;height:16px;flex-shrink:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.tcur span{font:600 11px 'IBM Plex Mono';color:#111;padding:3px 7px;border-radius:4px 10px 10px 10px;margin-top:12px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.tcur span em{font-style:normal;font-weight:500;opacity:.7;margin-left:6px}
+.tcur.me-cur{position:fixed;z-index:80;pointer-events:none;display:none}
+.tcur.me-cur.on{display:flex}
+.opento{display:inline-flex;align-items:center;gap:7px;font:600 11px 'IBM Plex Mono';letter-spacing:.06em;color:#bfe9c9;border:1px solid #2f5b3b;background:#11241a;border-radius:999px;padding:5px 10px;margin-left:14px;white-space:nowrap}
+.opento i{width:7px;height:7px;border-radius:50%;background:#3ddc6a;box-shadow:0 0 0 0 rgba(61,220,106,.6);animation:pulseo 1.8s infinite}
+@keyframes pulseo{70%{box-shadow:0 0 0 7px rgba(61,220,106,0)}100%{box-shadow:0 0 0 0 rgba(61,220,106,0)}}
+.vis{margin:30px auto 0;max-width:560px;border:1px dashed #3d4c51;border-radius:14px;padding:16px 18px}
+.vis b{display:block;font:600 12px 'IBM Plex Mono';letter-spacing:.06em;color:var(--amber);margin-bottom:10px}
+.vis .row{display:flex;gap:8px;flex-wrap:wrap}
+.vis input{flex:1 1 160px;background:#0b0f10;border:1px solid #33423f;color:#efece3;border-radius:8px;padding:10px 12px;font:inherit;font-size:14px}
+.vis button{font:600 12px 'IBM Plex Mono';background:#efece3;color:#111;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+.vis small{display:block;color:#9aa5a2;font-size:12.5px;margin-top:8px}
+@media (max-width:900px){.curs{display:none}.opento{display:none}}
+@media (prefers-reduced-motion:reduce){.curs{display:none}.opento i{animation:none}}
+
+/* v12: magazine hero, mission arc, pop-in, grain */
+body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hpic{position:absolute;right:0;top:0;bottom:0;width:52vw;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.hero.revealed .hpic{opacity:1}
+.hero.revealed #scan{opacity:0;transition:opacity 1.1s ease}
+.hword{position:absolute;left:2%;right:-6%;top:12%;font:800 clamp(110px,13.2vw,240px)/.82 'Big Shoulders Stencil Display',Impact,sans-serif;letter-spacing:-.01em;color:transparent;background:linear-gradient(180deg,#f6c453 0%,#e0902a 55%,#7a3c12 100%);-webkit-background-clip:text;background-clip:text;transform:translateY(40px) scale(1.06);transition:transform 1.4s cubic-bezier(.2,.7,.1,1);text-shadow:none;filter:drop-shadow(0 0 40px rgba(232,150,50,.22))}
+.hword::after{content:"OPERATOR";position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px rgba(255,220,150,.35)}
+.hpic img{position:absolute;bottom:0;right:8%;height:min(84%,800px);width:auto;transform:translateY(60px);transition:transform 1.4s cubic-bezier(.2,.7,.1,1) .1s;filter:drop-shadow(0 30px 60px rgba(0,0,0,.65)) contrast(1.04)}
+.hero.revealed .hword,.hero.revealed .hpic img{transform:none}
+.hpic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,#0e1214)}
+.hpic::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 55% at 60% 55%,rgba(240,150,60,.28),transparent 70%)}
+@media (max-width:900px){.hpic{left:0;right:0;width:auto;top:70px;bottom:auto;height:min(108vw,520px)}.hword{top:6%;font-size:25vw;left:3%;right:auto}.hpic img{right:50%;transform:translate(50%,40px);height:100%}.hero.revealed .hpic img{transform:translate(50%,0)}#scan{height:min(108vw,520px);max-height:none}}
+@media (min-width:901px){
+ #work .board{display:block}
+ #work .msel{position:relative;height:300px;perspective:1500px;margin:10px 0 30px;overflow:visible}
+ #work .msel .m{position:absolute;left:50%;top:30px;width:200px;margin-left:-100px;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#1a2225,#0f1517);border:1px solid #2c3a3f;box-shadow:0 30px 60px rgba(0,0,0,.55);transition:transform .7s cubic-bezier(.2,.75,.15,1),opacity .6s,border-color .3s,box-shadow .3s;transform-style:preserve-3d;cursor:pointer}
+ #work .msel .m img{width:100%;height:130px;filter:grayscale(.6) contrast(1.05) brightness(.85)}
+ #work .msel .m span{padding:12px 14px 4px}
+ #work .msel .m i{position:absolute;top:10px;right:10px;background:#0b0f10cc}
+ #work .msel .m[aria-selected=true]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(243,198,74,.18)}
+ #work .msel .m[aria-selected=true] img{filter:none}
+ #work .msel::after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(243,198,74,.22),transparent);filter:blur(6px)}
+}
+.mp.on{animation:mpIn .6s cubic-bezier(.2,.75,.15,1)}
+@keyframes mpIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.pop{opacity:0;transform:perspective(900px) translateY(50px) rotateX(14deg) scale(.97);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.15,1)}
+.pop.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pop{opacity:1;transform:none;transition:none}.mp.on{animation:none}.hpic,.hword,.hpic img{transition:none}}
+
+/* v13: scroll film */
+.film{position:relative;height:330vh;background:#07090a}
+.film-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.film-st canvas,.film-st .fl{position:absolute;inset:0;width:100%;height:100%}
+.film-st .fl{object-fit:cover;opacity:0;will-change:transform,opacity;z-index:0}
+#fcv{z-index:1;opacity:0}
+.film-st::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,9,10,.55),transparent 30%,transparent 55%,rgba(7,9,10,.85));pointer-events:none}
+.fcap{position:absolute;left:6vw;bottom:13vh;z-index:2;max-width:min(720px,88vw);opacity:0;transform:translateY(24px);will-change:transform,opacity}
+.fcap small{display:block;font:600 12px 'IBM Plex Mono';letter-spacing:.14em;color:var(--amber);margin-bottom:12px}
+.fcap p{font:400 clamp(30px,4.6vw,64px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.02em;color:#f4f2eb;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+.fcap p em{color:#f3d9a4}
+.fbar{position:absolute;right:6vw;top:80px;width:min(260px,40vw);z-index:2;display:flex;align-items:center;gap:14px;font:600 12px 'IBM Plex Mono';color:#cfcabd;letter-spacing:.08em}
+.fbar i{flex:1;height:2px;background:rgba(255,255,255,.18);position:relative}
+.fbar i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--amber)}
+.fnote{position:absolute;right:6vw;bottom:13vh;z-index:2;font:500 11px 'IBM Plex Mono';color:rgba(239,236,227,.6)}
+@media (max-width:900px){.fnote{left:6vw;right:auto;bottom:9.5vh}}
+.ftop{position:absolute;top:84px;left:6vw;z-index:2;font:600 12px 'IBM Plex Mono';letter-spacing:.14em;color:#cfcabd}
+@media (prefers-reduced-motion:reduce){.film{height:auto}.film-st{position:relative;height:70vh}}
+
+/* v14: fixes */
+.hpic img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 90%,transparent)}
+body.infilm .askb{opacity:0;pointer-events:none}
+body.infilm .dock{transform:translate(-50%,140%)}
+@media (max-width:900px){.film .ftop{top:78px}.film .fbar{left:6vw;right:6vw;width:auto;top:102px}.film .fnote{bottom:6vh}}
 </style>
 </head>
 <body>
@@ -783,14 +884,16 @@ body.speaking .askb{bottom:110px}
  <button class="i-skip" id="iskip" aria-hidden="false">SKIP INTRO ›</button>
 </div>
 <header class="bar">
- <b>CASE FILE · S. PELLURI</b><span class="sp"></span>
- <nav><a href="#who">Who I am</a><a href="#record">My story</a><a href="#work">What I did</a><a href="#car">The car</a><button class="navqv" id="qvBtn">Read as a page</button><a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
+ <b>CASE FILE · S. PELLURI</b><span class="opento"><i></i>OPEN TO FOUNDER&#x27;S OFFICE · OPS · GROWTH ROLES</span><span class="sp"></span>
+ <nav><a href="#who">Who I am</a><a href="#record">My story</a><a href="#work">What I did</a><a href="#car">The car</a><button class="navqv" data-b30>30s brief</button><button class="navqv" id="qvBtn">Read as a page</button><a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV ↗</a></nav>
  <a class="cta" href="#contact">Book a call</a>
 </header>
 
 <main>
 <section class="hero" aria-label="Introduction">
+ <div class="curs" data-curs="hero" aria-hidden="true"></div>
  <canvas id="scan" aria-hidden="true"></canvas>
+ <div class="hpic" aria-hidden="true"><span class="hword">OPERATOR</span><img src="/assets/img/hero-cut.webp" alt="" width="896" height="916"></div>
  <div class="txt">
   <div class="tag"><i></i>IDENTITY CHECK · CASE FILE 027</div>
   <h1 class="sten">SUMAHAR<br><span>PELLURI</span></h1>
@@ -800,6 +903,7 @@ body.speaking .askb{bottom:110px}
   <div class="btns">
    <a class="b1" href="#who">Open the file ↓</a>
    <button class="b2" id="briefBtn">▶ Play my story</button>
+   <button class="b2 b30b" data-b30>⏱ 30-second version</button>
   </div>
  </div>
  <div class="stamp" id="stamp">IDENTITY CONFIRMED</div>
@@ -831,6 +935,9 @@ body.speaking .askb{bottom:110px}
  </div>
 </section>
 
+<section class="film" id="film" aria-label="My path in five scenes">
+ <div class="film-st"><canvas id="fcv" aria-hidden="true"></canvas><img class="fl" src="/assets/film/s1.webp" alt="" loading="lazy" decoding="async"><img class="fl" src="/assets/film/s2.webp" alt="" loading="lazy" decoding="async"><img class="fl" src="/assets/film/s3.webp" alt="" loading="lazy" decoding="async"><img class="fl" src="/assets/film/s4.webp" alt="" loading="lazy" decoding="async"><img class="fl" src="/assets/film/s5.webp" alt="" loading="lazy" decoding="async"><div class="ftop">THE PATH · SCROLL TO PLAY</div><div class="fnote">AI-made scenes. The real photos are on the road below.</div><div class="fcap"><small>01 · THE COAST</small><p>Grew up on the Andhra coast, <em>taking things apart.</em></p></div><div class="fcap"><small>02 · VIT · TEAM KSHATRIYA</small><p>Built a buggy. Found I liked <em>the numbers</em> more.</p></div><div class="fcap"><small>03 · MYNTRA · WIPRO</small><p>Followed one funnel <em>all the way to the CEO.</em></p></div><div class="fcap"><small>04 · RABBIT INVEST</small><p>Second hire. Built ops from zero. <em>₹2,000 Cr.</em></p></div><div class="fcap"><small>05 · MASTERS&#x27; UNION</small><p>More lenses. <em>Next: your company.</em></p></div><div class="fbar"><span id="fno">01 / 05</span><i><b id="fpr"></b></i></div></div>
+</section>
 <section class="route rflow" id="record" aria-labelledby="rth" style="--n:10">
  <div class="rt-pin">
   <div class="rt-head"><div><div class="eyebrow" style="color:var(--amber)">02 · MY STORY</div><h2 id="rth">The road <em>so far.</em></h2><span class="rt-sub">How I got here, and why I moved each time.</span></div><div class="rt-hr"><div class="hud" aria-hidden="true"><span class="hud-l">LEVEL <b id="hlv">00</b><i>/09</i></span><span class="hud-xp"><i id="hxp"></i></span><span class="hud-sk" id="hsk"></span></div><button class="b1 play" id="playStory">▶ Play my story <span>in my voice · 5 min</span></button></div></div>
@@ -932,7 +1039,7 @@ body.speaking .askb{bottom:110px}
    </div>
 
    <article class="mp on" id="mp1" role="tabpanel" aria-labelledby="m1">
-    <div class="cover" style="--img:url(/assets/img/rabbit-team.webp)"><div class="ct2"><small>MISSION 01 · OPERATIONS · FOUNDING TEAM</small><h3>From a small B2C app to a ₹2,000 Cr B2B2C platform</h3></div><div class="hero-n"><b>₹2,000 Cr</b><span>AUM on the platform</span></div></div>
+    <div class="cover" style="--img:url(/assets/img/rabbit-team.webp)"><div class="ct2"><small>MISSION 01 · OPERATIONS · FOUNDING TEAM</small><h3>From a small B2C app to a ₹2,000 Cr B2B2C platform</h3><p class="mq">“How do you grow a fintech when its own app has stalled at ₹2.5 Cr?”</p></div><div class="hero-n"><b>₹2,000 Cr</b><span>AUM on the platform</span></div></div>
     <ol class="flow">
      <li><span class="k">01 · THE PROBLEM</span><p>B2C stalled at about ₹2.5 Cr AUM. Investor data was 50% accurate, and ops were manual.</p></li>
      <li><span class="k">02 · WHAT I DID</span><p>Built ops from zero: SOPs, KPIs, data checks. Automated ~80% of repeat work, and made the case for B2B2C.</p></li>
@@ -943,7 +1050,7 @@ body.speaking .askb{bottom:110px}
    </article>
 
    <article class="mp" id="mpF" role="tabpanel" aria-labelledby="mF">
-    <div class="cover" style="--img:url(/assets/img/fundxray.webp)"><div class="ct2"><small>MISSION 02 · FINTECH · MY BUILD</small><h3>Fund X-Ray: a mutual fund analyst that explains every number</h3></div><div class="hero-n"><b>305</b><span>funds screened · 10 X-rayed</span></div></div>
+    <div class="cover" style="--img:url(/assets/img/fundxray.webp)"><div class="ct2"><small>MISSION 02 · FINTECH · MY BUILD</small><h3>Fund X-Ray: a mutual fund analyst that explains every number</h3><p class="mq">“What do my mutual funds actually own, and where do they overlap?”</p></div><div class="hero-n"><b>305</b><span>funds screened · 10 X-rayed</span></div></div>
     <ol class="flow">
      <li><span class="k">01 · THE PROBLEM</span><p>Investors can&#x27;t see what their funds really own, where they overlap, or what they cost.</p></li>
      <li><span class="k">02 · WHAT I DID</span><p>An analyst for Indian equity funds. Ray explains every number, and you can tap any of them to ask.</p></li>
@@ -954,7 +1061,7 @@ body.speaking .askb{bottom:110px}
    </article>
 
    <article class="mp" id="mp2" role="tabpanel" aria-labelledby="m2">
-    <div class="cover" style="--img:url(/assets/img/nutrisathi.webp)"><div class="ct2"><small>MISSION 03 · PRODUCT · SOLO BUILD</small><h3>NutriSathi: a food-label checker people use today</h3></div><div class="hero-n"><b>Live</b><span>nutrisathi.app</span></div></div>
+    <div class="cover" style="--img:url(/assets/img/nutrisathi.webp)"><div class="ct2"><small>MISSION 03 · PRODUCT · SOLO BUILD</small><h3>NutriSathi: a food-label checker people use today</h3><p class="mq">“Is this packet OK for me and my family to eat?”</p></div><div class="hero-n"><b>Live</b><span>nutrisathi.app</span></div></div>
     <ol class="flow">
      <li><span class="k">01 · THE PROBLEM</span><p>Food labels in India are hard to read, and harder to apply to your own health.</p></li>
      <li><span class="k">02 · WHAT I DID</span><p>Built it alone on Next.js, Supabase and Vercel. It reads ingredients against your health context.</p></li>
@@ -965,7 +1072,7 @@ body.speaking .askb{bottom:110px}
    </article>
 
    <article class="mp" id="mpS" role="tabpanel" aria-labelledby="mS">
-    <div class="cover" style="--img:url(/assets/img/sharesafe.webp)"><div class="ct2"><small>MISSION 04 · PRODUCT · SOLO BUILD WITH AI AGENTS</small><h3>ShareSafe: no more WhatsApp popups on the projector</h3></div><div class="hero-n"><b>~48 hrs</b><span>idea to released Mac app</span></div></div>
+    <div class="cover" style="--img:url(/assets/img/sharesafe.webp)"><div class="ct2"><small>MISSION 04 · PRODUCT · SOLO BUILD WITH AI AGENTS</small><h3>ShareSafe: no more WhatsApp popups on the projector</h3><p class="mq">“How do I stop WhatsApp popping up on the class projector?”</p></div><div class="hero-n"><b>~48 hrs</b><span>idea to released Mac app</span></div></div>
     <ol class="flow">
      <li><span class="k">01 · THE PROBLEM</span><p>Private messages pop up on the projector in front of 60 classmates.</p></li>
      <li><span class="k">02 · WHAT I DID</span><p>A Swift menu bar app built with AI agents. One shortcut hides everything, and the same one brings it back.</p></li>
@@ -976,7 +1083,7 @@ body.speaking .askb{bottom:110px}
    </article>
 
    <article class="mp" id="mp3" role="tabpanel" aria-labelledby="m3">
-    <div class="cover" style="--img:url(/assets/img/decco-stall.webp)"><div class="ct2"><small>MISSION 05 · D2C · TEAM OF 7</small><h3>Decco Store: selling to strangers, online and face to face</h3></div><div class="hero-n"><b>≈₹2 lakh</b><span>revenue · A grade</span></div></div>
+    <div class="cover" style="--img:url(/assets/img/decco-stall.webp)"><div class="ct2"><small>MISSION 05 · D2C · TEAM OF 7</small><h3>Decco Store: selling to strangers, online and face to face</h3><p class="mq">“Will strangers pay for something we set up in week two?”</p></div><div class="hero-n"><b>≈₹2 lakh</b><span>revenue · A grade</span></div></div>
     <ol class="flow">
      <li><span class="k">01 · THE PROBLEM</span><p>Launch a decor brand from nothing and get strangers to pay for it.</p></li>
      <li><span class="k">02 · WHAT I DID</span><p>I ran ops: the Shopify store, vendors and flows. We sold online and at stalls.</p></li>
@@ -987,7 +1094,7 @@ body.speaking .askb{bottom:110px}
    </article>
 
    <article class="mp" id="mp4" role="tabpanel" aria-labelledby="m4">
-    <div class="cover" style="--img:url(/assets/img/boardiq.webp)"><div class="ct2"><small>MISSION 06 · AI · SOLO BUILD</small><h3>BoardIQ: AI advice you can check before you trust it</h3></div><div class="hero-n"><b>9 steps</b><span>objective → board memo</span></div></div>
+    <div class="cover" style="--img:url(/assets/img/boardiq.webp)"><div class="ct2"><small>MISSION 06 · AI · SOLO BUILD</small><h3>BoardIQ: AI advice you can check before you trust it</h3><p class="mq">“Can I check an AI&#x27;s investment advice before I trust it?”</p></div><div class="hero-n"><b>9 steps</b><span>objective → board memo</span></div></div>
     <ol class="flow">
      <li><span class="k">01 · THE PROBLEM</span><p>Investors are asked to trust AI verdicts they can&#x27;t inspect.</p></li>
      <li><span class="k">02 · WHAT I DID</span><p>A Gemini platform that checks the data first, then shows every step of its reasoning.</p></li>
@@ -1025,22 +1132,39 @@ body.speaking .askb{bottom:110px}
 
 </main>
 
-<section class="contact" id="contact">
+<section class="contact" id="contact" style="position:relative">
  <div class="eyebrow" style="color:var(--amber)">04 · ACCEPT THE MISSION</div>
  <h2>One 15-minute call. Bring a problem.</h2>
  <p class="lead">I'll come back with where I'd look first. <span class="hand" style="color:var(--amber);font-size:22px">(this file will not self-destruct)</span></p>
  <div class="btns">
   <a class="b1" href="https://wa.me/918331957491?text=Hi%20Sumahar%2C%20I%20saw%20your%20portfolio.%20Let%27s%20talk." target="_blank" rel="noopener">Accept: book a call on WhatsApp</a>
   <a class="b2" href="mailto:sumahar.pelluri2027@mastersunion.org">Email me</a>
+  <button class="b2" id="copyMail" data-mail="sumahar.pelluri2027@mastersunion.org">Copy my email</button>
   <a class="b2" href="https://www.linkedin.com/in/sumaharpelluri" target="_blank" rel="noopener">LinkedIn</a>
   <a class="b2" href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
  </div>
-
+ <form class="vis" id="vis" autocomplete="off"><b>VISITING? TELL ME WHO YOU ARE</b><div class="row"><input id="visN" maxlength="40" placeholder="Your name" aria-label="Your name"><input id="visC" maxlength="50" placeholder="Company or college" aria-label="Company or college"><button type="submit">Say hi</button></div><small id="visM">Your name rides with your cursor, and the WhatsApp button above gets your intro. Nothing is saved on a server.</small></form>
  </section>
 <footer class="foot"><span>© Sumahar Pelluri</span></footer>
 
 <div class="brief" id="brief" role="status" aria-live="polite"><div class="w" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="cap"><div class="lcd"><small id="bstep">BRIEFING</small><b id="btime">00:00</b></div><span id="bcap"></span></div><div class="keys"><button id="bprev" aria-label="Previous chapter">⏮</button><button id="bstop" aria-label="Stop">■</button><button id="bnext" aria-label="Next chapter">⏭</button></div></div>
 
+
+<div class="b30" id="b30" role="dialog" aria-modal="true" aria-label="The 30-second version"><div class="card">
+ <button class="x" id="b30x">CLOSE ✕</button>
+ <div class="top"><img src="/assets/img/me-cut.webp" alt="Sumahar Pelluri"><div><span class="k">THE 30-SECOND VERSION</span><h3>Sumahar Pelluri</h3></div></div>
+ <p class="one">I joined a week-old fintech as its second hire, built its operations from scratch, and stayed while it grew to ₹2,000 Cr AUM. Now at Masters&#x27; Union, building products on the side.</p>
+ <ul>
+  <li><b>50% → 95%</b>investor data accuracy, at Rabbit Invest</li>
+  <li><b>~80%</b>of repeat ops work automated</li>
+  <li><b>5 days → ½ day</b>turnaround, across 50+ distributors</li>
+  <li><b>3 live products</b>NutriSathi, Fund X-Ray, ShareSafe</li>
+ </ul>
+ <p class="want">What I want next: a founder&#x27;s office, operations or growth role at a growing company, where I set up the systems, read the numbers and ship fast.</p>
+ <div class="acts"><a class="p" href="https://wa.me/918331957491?text=Hi%20Sumahar%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp me</a><a href="/assets/Sumahar-Pelluri-CV.pdf" target="_blank" rel="noopener">CV ↗</a><button id="b30full">See the full story ↓</button></div>
+</div></div>
+<div class="me-cur tcur" id="meCur" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z" fill="#f3c64a" stroke="#111" stroke-width="1.2"/></svg><span style="background:#f3c64a"></span></div>
+<nav class="dock" id="dock" aria-label="Jump to section"><a href="#who">Who</a><a href="#record">Story</a><a href="#work">Missions</a><a href="#car">Car</a><a href="#contact">Talk</a></nav>
 <div class="skip qv" id="skip" role="dialog" aria-modal="true" aria-label="Read it as a page"><button class="x" id="skipX">CLOSE ✕</button>
 <div class="qv-in">
  <aside class="qv-l">

@@ -69,7 +69,7 @@ function scan() {
   };
   img.onerror = () => { cv.classList.add('fallback'); stamp(); };
 }
-function stamp() { $('#stamp').classList.add('on'); }
+function stamp() { $('#stamp').classList.add('on'); setTimeout(() => document.querySelector('.hero').classList.add('revealed'), still ? 0 : 600); }
 /* ---------- 1b. opening titles: my BAJA buggy drives through four chapter gates, then the page opens ---------- */
 const CHAPTERS = [
   { word: 'ENGINEER', line: "VIT · MECHANICAL · ENDURO STUDENT INDIA", big: 'All India Rank 8', img: '' },
@@ -142,6 +142,7 @@ const tabs = $$('.m');
 function openTab(i, focus) {
   tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; $('#' + t.getAttribute('aria-controls')).classList.toggle('on', k === i); });
   if (focus) tabs[i].focus();
+  if (window.__arc) window.__arc(i);
   $$('#mp' + (i + 1) + ' mark').forEach((m) => setTimeout(() => m.classList.add('on'), 250));
 }
 tabs.forEach((t, i) => {
@@ -505,4 +506,163 @@ const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
     document.addEventListener('click', (e) => { if (z.classList.contains('on')) { hide(); e.preventDefault(); return; } const el = e.target; if (ok(el) && !el.closest('a,button')) { e.preventDefault(); show(el); } }, true);
   }
   addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+})();
+
+// v10: 30-second brief + section dock
+(() => {
+  const b = document.getElementById('b30'); if (!b) return;
+  const open = () => { b.classList.add('on'); document.getElementById('b30x').focus(); };
+  const close = () => b.classList.remove('on');
+  document.querySelectorAll('[data-b30]').forEach(x => x.addEventListener('click', open));
+  document.getElementById('b30x').addEventListener('click', close);
+  b.addEventListener('click', e => { if (e.target === b) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.getElementById('b30full').addEventListener('click', () => { close(); document.getElementById('record').scrollIntoView({ behavior: 'smooth' }); });
+  const dock = document.getElementById('dock'), links = [...dock.querySelectorAll('a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const hero = document.querySelector('.hero'), brief = document.getElementById('brief');
+  const upd = () => {
+    const past = hero.getBoundingClientRect().bottom < 0;
+    dock.classList.toggle('on', past); document.body.classList.toggle('past', past);
+    document.body.classList.toggle('playing', !!(brief && brief.classList.contains('on')));
+    const y = innerHeight * 0.4; let cur = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < y) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('cur', i === cur));
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); setInterval(upd, 800); upd();
+})();
+
+// v11: tool cursors drifting like collaborators, visitor cursor, copy email
+(() => {
+  const SETS = {
+    hero: [['Python','automating',"#7dd3fc"],['SQL','querying',"#fca5a5"],['SOPs','writing',"#bef264"]],
+    contact: [['Excel','modelling',"#86efac"],['Shopify','shipping',"#f9a8d4"],['Claude Code','pairing',"#fdba74"],['Zoho CRM','onboarding',"#93c5fd"]]
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arrow = c => `<svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z" fill="${c}" stroke="#111" stroke-width="1.2"/></svg>`;
+  // keep clear of the face and the headline: drift in the gap beside the photo or at the right edge
+  const rx = i => i % 2 ? 0.85 + Math.random() * 0.06 : 0.42 + Math.random() * 0.08, ry = () => 0.14 + Math.random() * 0.66;
+  const all = [];
+  document.querySelectorAll('[data-curs]').forEach(box => {
+    (SETS[box.dataset.curs] || []).forEach(([t, v, c], i) => {
+      const el = document.createElement('div'); el.className = 'tcur';
+      el.innerHTML = arrow(c) + `<span style="background:${c}">${t}<em>${v}…</em></span>`;
+      box.appendChild(el);
+      all.push({ el, box, x: rx(i), y: ry(), tx: rx(i), ty: ry(), i, wait: i * 40 });
+    });
+  });
+  if (!reduce && all.length) {
+    let last = 0;
+    const tick = t => {
+      const dt = Math.min(50, t - last); last = t;
+      all.forEach(c => {
+        const r = c.box.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        if (c.wait > 0) { c.wait -= dt / 16; return; }
+        const dx = c.tx - c.x, dy = c.ty - c.y, d = Math.hypot(dx, dy);
+        if (d < 0.01) { c.tx = rx(c.i); c.ty = ry(); c.wait = 40 + Math.random() * 120; return; }
+        const sp = 0.00018 * dt; c.x += dx / d * Math.min(sp, d); c.y += dy / d * Math.min(sp, d);
+        c.el.style.transform = `translate(${c.x * r.width}px,${c.y * r.height}px)`;
+      });
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  // visitor cursor + WhatsApp intro
+  const me = document.getElementById('meCur'), f = document.getElementById('vis');
+  const wa = document.querySelector('#contact a.b1');
+  let who = null; try { who = JSON.parse(localStorage.getItem('sp_vis') || 'null'); } catch (e) {}
+  const apply = () => {
+    if (!who || !who.n) return;
+    me.querySelector('span').textContent = who.n + (who.c ? ' · ' + who.c : '');
+    if (matchMedia('(pointer:fine)').matches) me.classList.add('on');
+    if (wa) wa.href = 'https://wa.me/918331957491?text=' + encodeURIComponent(`Hi Sumahar, I'm ${who.n}${who.c ? ' from ' + who.c : ''}. I saw your portfolio. Let's talk.`);
+    const m = document.getElementById('visM'); if (m) m.textContent = `Hi ${who.n}! The WhatsApp button above now carries your intro.`;
+    const vn = document.getElementById('visN'), vc = document.getElementById('visC'); if (vn) vn.value = who.n; if (vc) vc.value = who.c || '';
+  };
+  addEventListener('pointermove', e => { me.style.transform = `translate(${e.clientX + 2}px,${e.clientY + 2}px)`; }, { passive: true });
+  document.addEventListener('mouseleave', () => me.classList.remove('on'));
+  document.addEventListener('mouseenter', () => { if (who && who.n && matchMedia('(pointer:fine)').matches) me.classList.add('on'); });
+  if (f) f.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('visN').value.trim().slice(0, 40), c = document.getElementById('visC').value.trim().slice(0, 50);
+    if (!n) { document.getElementById('visN').focus(); return; }
+    who = { n, c }; try { localStorage.setItem('sp_vis', JSON.stringify(who)); } catch (err) {}
+    apply();
+  });
+  apply();
+  const cm = document.getElementById('copyMail');
+  if (cm) cm.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(cm.dataset.mail); cm.textContent = 'Copied ✓'; } catch (e) { cm.textContent = cm.dataset.mail; }
+    setTimeout(() => { cm.textContent = 'Copy my email'; }, 2200);
+  });
+})();
+
+// v12: mission arc + pop-in reveals
+(() => {
+  const sel = document.querySelector('#work .msel'); if (!sel) return;
+  const cards = [...sel.querySelectorAll('.m')];
+  const wide = matchMedia('(min-width:901px)');
+  let cur = Math.max(0, cards.findIndex(c => c.getAttribute('aria-selected') === 'true')), shown = false;
+  const lay = () => {
+    if (!wide.matches) { cards.forEach(c => { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; }); return; }
+    const W = sel.clientWidth, n = cards.length, mid = (n - 1) / 2, step = Math.min(215, W / (n + 0.4));
+    cards.forEach((c, k) => {
+      const o = k - mid, a = Math.abs(o), on = k === cur;
+      c.style.zIndex = on ? 20 : 10 - Math.round(a);
+      if (!shown) { c.style.transform = `translateX(${o * step}px) translateY(170px) rotateX(55deg) translateZ(-220px)`; c.style.opacity = 0; return; }
+      c.style.opacity = 1;
+      c.style.transform = `translateX(${o * step}px) translateZ(${a * a * 26 + (on ? 60 : 0)}px) rotateY(${-o * 15}deg) translateY(${on ? -16 : 0}px)`;
+    });
+  };
+  window.__arc = i => { cur = i; lay(); };
+  new IntersectionObserver(([e], ob) => {
+    if (!e.isIntersecting) return; ob.disconnect();
+    cards.forEach((c, k) => { c.style.transitionDelay = (k * 90) + 'ms'; });
+    shown = true; lay();
+    setTimeout(() => cards.forEach(c => c.style.transitionDelay = ''), 1400);
+  }, { threshold: 0.35 }).observe(sel);
+  addEventListener('resize', lay); lay();
+  const els = document.querySelectorAll('#work .eyebrow, #work h2, #work .lead, .mp-wrap, .side2-h, #car .eyebrow, #car h2, #contact .eyebrow, #contact h2, #contact .lead, #contact .btns, .vis');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el, i) => { el.classList.add('pop'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+})();
+
+// v13: scroll film — scenes cross-fade with a slow push-in as you scroll
+(() => {
+  const f = document.getElementById('film'); if (!f) return;
+  const ims = [...f.querySelectorAll('.fl')], caps = [...f.querySelectorAll('.fcap')], n = ims.length;
+  const no = document.getElementById('fno'), pr = document.getElementById('fpr');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = document.getElementById('fcv'), cx = cv.getContext('2d'), N = 50, frames = []; let loaded = 0, lastF = -1;
+  const draw = i => { const im = frames[i]; if (!im || !im.complete || !im.naturalWidth) return;
+    const W = cv.width = cv.clientWidth * Math.min(2, devicePixelRatio), H = cv.height = cv.clientHeight * Math.min(2, devicePixelRatio);
+    const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+    cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); lastF = i; };
+  new IntersectionObserver(([e], ob) => { if (!e.isIntersecting) return; ob.disconnect();
+    for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = 'async'; im.src = `/assets/film/f/${String(i + 1).padStart(3, '0')}.webp`; im.onload = () => { loaded++; if (i === 0 || loaded === N) { lastF = -1; upd(); } }; frames[i] = im; }
+  }, { rootMargin: '600px' }).observe(f);
+  const upd = () => {
+    const r = f.getBoundingClientRect(), span = f.offsetHeight - innerHeight;
+    document.body.classList.toggle('infilm', r.top < innerHeight * .4 && r.bottom > innerHeight * .6);
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = Math.min(1, Math.max(0, -r.top / span)), sc = p * (n - 1);
+    pr.style.width = (p * 100) + '%';
+    no.textContent = String(Math.min(n, Math.round(sc) + 1)).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    const seq = loaded > 0 && !still;
+    if (seq) { const fi = Math.round(Math.min(1, sc) * (N - 1)); let j = fi; while (j > 0 && !(frames[j] && frames[j].complete)) j--; if (j !== lastF) draw(j); }
+    cv.style.opacity = seq ? Math.max(0, Math.min(1, 1 - (sc - 1) * 3)) : 0;
+    ims.forEach((im, i) => {
+      const d = sc - i, o = Math.max(0, 1 - Math.abs(d) * 1.25);
+      im.style.opacity = still ? (Math.round(sc) === i ? 1 : 0) : o;
+      const z = 1.16 - Math.min(1, Math.max(0, (d + 1) / 2)) * 0.16;
+      im.style.transform = `scale(${z}) translate(${-d * 1.2}%, ${d * 0.6}%)`;
+    });
+    caps.forEach((c, i) => {
+      const d = sc - i, o = Math.max(0, 1 - Math.abs(d) * 2.2);
+      c.style.opacity = o; c.style.transform = `translateY(${d * -40}px)`;
+    });
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 })();
